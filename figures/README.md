@@ -1,0 +1,1 @@
+# Chứa image trực quan hóa
