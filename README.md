@@ -9,7 +9,13 @@
 │   ├── clean-data
 │   │   ├── BangkokProcessed
 │   │   │   ├── 19 March, 2025
-│   │   │   │   └── calendar.csv
+│   │   │   │   ├── calendar.csv
+│   │   │   │   ├── listings.csv
+│   │   │   │   ├── listings_gz.csv
+│   │   │   │   ├── neighbourhoods.csv
+│   │   │   │   └── reference
+│   │   │   │       ├── bangkok_neighbourhoods_valid.csv
+│   │   │   │       └── bangkok_neighbourhoods_valid.txt
 │   │   │   ├── 24 June, 2025
 │   │   │   └── 25 December, 2024
 │   │   ├── README.md
@@ -99,9 +105,6 @@
 │       ├── 29 June, 2025
 │       │   ├── calendar.csv.gz
 │       │   ├── File_CSVGZ
-│       │   │   ├── calendar.csv
-│       │   │   ├── listings.csv
-│       │   │   └── reviews.csv
 │       │   ├── listings.csv
 │       │   ├── listings.csv.gz
 │       │   ├── neighbourhoods.csv
@@ -124,7 +127,13 @@
     ├── Bangkok
     │   ├── 19 March, 2025
     │   │   ├── data_processing_bangkok_calendar.ipynb
-    │   │   └── data_processing_bangkok_listings.ipynb
+    │   │   ├── data_processing_bangkok_listings_gz.ipynb
+    │   │   ├── data_processing_bangkok_listings.ipynb
+    │   │   ├── data_processing_bangkok_neighbourhoods_geojson.ipynb
+    │   │   ├── data_processing_bangkok_neighbourhoods.ipynb
+    │   │   ├── data_processing_bangkok_reviews_gz.ipynb
+    │   │   ├── data_processing_bangkok_reviews.ipynb
+    │   │   └── explore_raw_databangkok_19 March 2025.ipynb
     │   ├── 24 June, 2025
     │   └── 25 December, 2024
     ├── data_processing_backup.ipynb
@@ -135,7 +144,8 @@
     │   ├── 25 June, 2025
     │   ├── 28 December, 2024
     │   ├── 28 September, 2025
-    │   └── data_processing_singapore.ipynb
+    │   └── Sep 28th, 2025
+    │       └── data_processing_singapore_calendar.ipynb
     ├── summary_kpi.ipynb
     ├── Taipei
     │   ├── 28 March, 2025
@@ -144,5 +154,7 @@
     │   └── data_processing_tapei.ipynb
     └── visualization.ipynb
 
-48 directories, 93 files
+50 directories, 101 files
 ```
+
+### Update 17-11-2025
