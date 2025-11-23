@@ -13,3 +13,4 @@ WARNING,;price_null_filled,4755,19.68,Bangkok,2025-03-19,listings.csv
 WARNING,;price_too_high,30,0.12,Bangkok,2025-03-19,listings.csv
 PASS,,542435,100.0,Bangkok,2025-03-19,reviews.csv
 PASS,,542435,100.0,Bangkok,2025-03-19,reviews_gz.csv
+WARNING,price_null,10291549,100.0,Bangkok,2025-06-24,calendar.csv
