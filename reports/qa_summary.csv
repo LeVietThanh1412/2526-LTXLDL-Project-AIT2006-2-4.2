@@ -6,11 +6,6 @@ FAIL,price_null;invalid_neighbourhood,4111,14.92,Bangkok,2025-03-19,listings_gz.
 PASS,,4752,17.25,Bangkok,2025-03-19,listings_gz.csv
 WARNING,;price_outlier,5,0.02,Bangkok,2025-03-19,listings_gz.csv
 WARNING,price_null,1279,4.64,Bangkok,2025-03-19,listings_gz.csv
-FAIL,longitude_null;invalid_neighbourhood,137,0.57,Bangkok,2025-03-19,listings.csv
-FAIL,longitude_null;latitude_null;price_null_filled;invalid_neighbourhood,157,0.65,Bangkok,2025-03-19,listings.csv
-PASS,,19084,78.98,Bangkok,2025-03-19,listings.csv
-WARNING,;price_null_filled,4755,19.68,Bangkok,2025-03-19,listings.csv
-WARNING,;price_too_high,30,0.12,Bangkok,2025-03-19,listings.csv
 PASS,,542435,100.0,Bangkok,2025-03-19,reviews_gz.csv
 WARNING,price_null,10291549,100.0,Bangkok,2025-06-24,calendar.csv
 PASS,,50,100.0,Bangkok,2025-06-24,neighbourhoods.csv
@@ -39,3 +34,8 @@ WARNING,;price_too_high,34,0.12,Bangkok,2025-06-24,listings.csv
 PASS,,20425,79.76,Bangkok,2024-12-25,listings.csv
 WARNING,;price_null_filled,5129,20.03,Bangkok,2024-12-25,listings.csv
 WARNING,;price_too_high,55,0.21,Bangkok,2024-12-25,listings.csv
+FAIL,longitude_null;invalid_neighbourhood;invalid_room_type,137,0.57,Bangkok,2025-03-19,listings.csv
+FAIL,longitude_null;latitude_null;price_null_filled;invalid_neighbourhood;invalid_room_type,157,0.65,Bangkok,2025-03-19,listings.csv
+PASS,,19084,78.98,Bangkok,2025-03-19,listings.csv
+WARNING,;price_null_filled,4755,19.68,Bangkok,2025-03-19,listings.csv
+WARNING,;price_too_high,30,0.12,Bangkok,2025-03-19,listings.csv
