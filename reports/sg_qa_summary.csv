@@ -1,0 +1,8 @@
+qa_flag,qa_reason,count,percentage,city,snapshot_date,file_type
+FAIL,;logical_error,1108,0.08,Singapore,28-09-2025,calendar.csv
+PASS,,1329682,98.65,Singapore,28-09-2025,calendar.csv
+WARNING,;maximum_nights_outlier,5475,0.41,Singapore,28-09-2025,calendar.csv
+WARNING,;minimum_nights_outlier,11680,0.87,Singapore,28-09-2025,calendar.csv
+PASS,,2419,65.5,Singapore,28-09-2025,listings.csv
+WARNING,;price_null,1050,28.43,Singapore,28-09-2025,listings.csv
+WARNING,;price_too_high,224,6.07,Singapore,28-09-2025,listings.csv
