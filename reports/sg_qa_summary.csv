@@ -18,3 +18,6 @@ PASS,,2419,65.5,Singapore,28-09-2025,listings.csv
 WARNING,;price_null,1050,28.43,Singapore,28-09-2025,listings.csv
 WARNING,;price_too_high,224,6.07,Singapore,28-09-2025,listings.csv
 PASS,,38350,100.0,Singapore,28-09-2025,reviews.csv
+PASS,,55,100.0,Singapore,28-09-2025,neighbourhoods.csv
+PASS,,47,85.45,Singapore,28-09-2025,neighbourhood_json.csv
+WARNING,;multipolygon_to_polygon,8,14.55,Singapore,28-09-2025,neighbourhood_json.csv
