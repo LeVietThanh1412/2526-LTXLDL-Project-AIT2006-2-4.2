@@ -124,5 +124,14 @@ PASS,,55,100.0,Singapore,28-09-2025,neighbourhoods.csv
 =======
 =======
 PASS,,38350,100.0,Singapore,28-09-2025,reviews.csv
+<<<<<<< HEAD
 >>>>>>> 3ca8186 (xong reviews)
+<<<<<<< HEAD
 >>>>>>> aa9fbec (xong reviews)
+=======
+=======
+PASS,,55,100.0,Singapore,28-09-2025,neighbourhoods.csv
+PASS,,47,85.45,Singapore,28-09-2025,neighbourhood_json.csv
+WARNING,;multipolygon_to_polygon,8,14.55,Singapore,28-09-2025,neighbourhood_json.csv
+>>>>>>> 3041acb (xử lý xong file json)
+>>>>>>> f918090 (xử lý xong file json)
