@@ -31,6 +31,7 @@ PASS,,38350,100.0,Singapore,28-09-2025,reviews.csv
 PASS,,55,100.0,Singapore,28-09-2025,neighbourhoods.csv
 PASS,,47,85.45,Singapore,28-09-2025,neighbourhood_json.csv
 WARNING,;multipolygon_to_polygon,8,14.55,Singapore,28-09-2025,neighbourhood_json.csv
+<<<<<<< HEAD
 PASS,,2485,67.29,Singapore,28-09-2025,listings_gz.csv
 WARNING,;price_outlier,158,4.28,Singapore,28-09-2025,listings_gz.csv
 WARNING,price_null,1050,28.43,Singapore,28-09-2025,listings_gz.csv
@@ -67,3 +68,5 @@ PASS,,55,100.0,Singapore,28-09-2025,neighbourhoods.csv
 =======
 PASS,,38350,100.0,Singapore,28-09-2025,reviews.csv
 >>>>>>> 3d1a503 (xong reviews)
+=======
+>>>>>>> 2bed061 (xử lý xong file json)
