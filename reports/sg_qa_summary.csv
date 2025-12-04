@@ -111,6 +111,7 @@ PASS,,2419,65.5,Singapore,28-09-2025,listings.csv
 WARNING,;price_null,1050,28.43,Singapore,28-09-2025,listings.csv
 WARNING,;price_too_high,224,6.07,Singapore,28-09-2025,listings.csv
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> a6d8ffe (xử lí xong file listings, thay thế logic loại bỏ bằng logic gắn cờ, đã tạo file QA cho Singapore)
 <<<<<<< HEAD
 >>>>>>> 773a0f7 (xử lí xong file listings, thay thế logic loại bỏ bằng logic gắn cờ, đã tạo file QA cho Singapore)
@@ -118,4 +119,10 @@ WARNING,;price_too_high,224,6.07,Singapore,28-09-2025,listings.csv
 =======
 PASS,,55,100.0,Singapore,28-09-2025,neighbourhoods.csv
 >>>>>>> c534130 (làm sạch xong neighbourhoods, sửa lại hàm lưu file)
+<<<<<<< HEAD
 >>>>>>> 7053828 (làm sạch xong neighbourhoods, sửa lại hàm lưu file)
+=======
+=======
+PASS,,38350,100.0,Singapore,28-09-2025,reviews.csv
+>>>>>>> 3ca8186 (xong reviews)
+>>>>>>> aa9fbec (xong reviews)
