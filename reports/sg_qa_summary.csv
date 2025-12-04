@@ -23,6 +23,7 @@ PASS,,38350,100.0,Singapore,28-09-2025,reviews_gz.csv
 PASS,,2419,65.5,Singapore,28-09-2025,listings.csv
 WARNING,;price_null,1050,28.43,Singapore,28-09-2025,listings.csv
 WARNING,;price_too_high,224,6.07,Singapore,28-09-2025,listings.csv
+<<<<<<< HEAD
 =======
 >>>>>>> 372b9b9 (thêm logic xử lý text, hoàn thành làm sạch snapshot 28/09)
 PASS,,38350,100.0,Singapore,28-09-2025,reviews.csv
@@ -59,3 +60,6 @@ PASS,,2419,65.5,Singapore,28-09-2025,listings.csv
 WARNING,;price_null,1050,28.43,Singapore,28-09-2025,listings.csv
 WARNING,;price_too_high,224,6.07,Singapore,28-09-2025,listings.csv
 >>>>>>> bb763e6 (xử lí xong file listings, thay thế logic loại bỏ bằng logic gắn cờ, đã tạo file QA cho Singapore)
+=======
+PASS,,55,100.0,Singapore,28-09-2025,neighbourhoods.csv
+>>>>>>> 2f94ddc (làm sạch xong neighbourhoods, sửa lại hàm lưu file)
