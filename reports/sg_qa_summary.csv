@@ -2,6 +2,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> bb763e6 (xử lí xong file listings, thay thế logic loại bỏ bằng logic gắn cờ, đã tạo file QA cho Singapore)
 qa_flag,qa_reason,count,percentage,city,snapshot_date,file_type
@@ -50,6 +51,8 @@ WARNING,;price_too_high,224,6.07,Singapore,28-09-2025,listings.csv
 >>>>>>> 262c7ed (csv mới aliag)
 =======
 >>>>>>> 773a0f7 (xử lí xong file listings, thay thế logic loại bỏ bằng logic gắn cờ, đã tạo file QA cho Singapore)
+=======
+>>>>>>> f7bf2ed (csv mới aliag)
 qa_flag, qa_reason               , count  , percentage, city     , snapshot_date, file_type
 FAIL   , ;logical_error          ,    1108,       0.08, Singapore, 28-09-2025   , calendar.csv
 PASS   ,                         , 1329682,      98.65, Singapore, 28-09-2025   , calendar.csv
@@ -91,6 +94,8 @@ WARNING,;price_too_high,224,6.07,Singapore,28-09-2025,listings.csv
 >>>>>>> 262c7ed (csv mới aliag)
 =======
 =======
+=======
+>>>>>>> 4a19a2d (csv mới aliag)
 qa_flag,qa_reason,count,percentage,city,snapshot_date,file_type
 FAIL,;logical_error,1108,0.08,Singapore,28-09-2025,calendar.csv
 PASS,,1329682,98.65,Singapore,28-09-2025,calendar.csv
@@ -152,5 +157,29 @@ PASS,,38350,100.0,Singapore,28-09-2025,reviews_gz.csv
 PASS,,2419,65.5,Singapore,28-09-2025,listings.csv
 WARNING,;price_null,1050,28.43,Singapore,28-09-2025,listings.csv
 WARNING,;price_too_high,224,6.07,Singapore,28-09-2025,listings.csv
+<<<<<<< HEAD
 >>>>>>> 5d7956a (thêm logic xử lý text, hoàn thành làm sạch snapshot 28/09)
+<<<<<<< HEAD
 >>>>>>> b7d7fa9 (thêm logic xử lý text, hoàn thành làm sạch snapshot 28/09)
+=======
+=======
+=======
+qa_flag, qa_reason               , count  , percentage, city     , snapshot_date, file_type
+FAIL   , ;logical_error          ,    1108,       0.08, Singapore, 28-09-2025   , calendar.csv
+PASS   ,                         , 1329682,      98.65, Singapore, 28-09-2025   , calendar.csv
+WARNING, ;maximum_nights_outlier ,    5475,       0.41, Singapore, 28-09-2025   , calendar.csv
+WARNING, ;minimum_nights_outlier ,   11680,       0.87, Singapore, 28-09-2025   , calendar.csv
+PASS   ,                         ,   38350,     100.0 , Singapore, 28-09-2025   , reviews.csv
+PASS   ,                         ,      55,     100.0 , Singapore, 28-09-2025   , neighbourhoods.csv
+PASS   ,                         ,      47,      85.45, Singapore, 28-09-2025   , neighbourhood_json.csv
+WARNING, ;multipolygon_to_polygon,       8,      14.55, Singapore, 28-09-2025   , neighbourhood_json.csv
+PASS   ,                         ,    2485,      67.29, Singapore, 28-09-2025   , listings_gz.csv
+WARNING, ;price_outlier          ,     158,       4.28, Singapore, 28-09-2025   , listings_gz.csv
+WARNING, price_null              ,    1050,      28.43, Singapore, 28-09-2025   , listings_gz.csv
+PASS   ,                         ,   38350,     100.0 , Singapore, 28-09-2025   , reviews_gz.csv
+PASS   ,                         ,    2419,      65.5 , Singapore, 28-09-2025   , listings.csv
+WARNING, ;price_null             ,    1050,      28.43, Singapore, 28-09-2025   , listings.csv
+WARNING, ;price_too_high         ,     224,       6.07, Singapore, 28-09-2025   , listings.csv
+>>>>>>> 262c7ed (csv mới aliag)
+>>>>>>> 4a19a2d (csv mới aliag)
+>>>>>>> f7bf2ed (csv mới aliag)
