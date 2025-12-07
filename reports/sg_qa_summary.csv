@@ -3,6 +3,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 >>>>>>> bb763e6 (xử lí xong file listings, thay thế logic loại bỏ bằng logic gắn cờ, đã tạo file QA cho Singapore)
 qa_flag,qa_reason,count,percentage,city,snapshot_date,file_type
@@ -53,6 +54,8 @@ WARNING,;price_too_high,224,6.07,Singapore,28-09-2025,listings.csv
 >>>>>>> 773a0f7 (xử lí xong file listings, thay thế logic loại bỏ bằng logic gắn cờ, đã tạo file QA cho Singapore)
 =======
 >>>>>>> f7bf2ed (csv mới aliag)
+=======
+>>>>>>> 262c7ede25d6fe7fec08764d13fb022472204a9c
 qa_flag, qa_reason               , count  , percentage, city     , snapshot_date, file_type
 FAIL   , ;logical_error          ,    1108,       0.08, Singapore, 28-09-2025   , calendar.csv
 PASS   ,                         , 1329682,      98.65, Singapore, 28-09-2025   , calendar.csv
@@ -69,6 +72,7 @@ PASS   ,                         ,   38350,     100.0 , Singapore, 28-09-2025   
 PASS   ,                         ,    2419,      65.5 , Singapore, 28-09-2025   , listings.csv
 WARNING, ;price_null             ,    1050,      28.43, Singapore, 28-09-2025   , listings.csv
 WARNING, ;price_too_high         ,     224,       6.07, Singapore, 28-09-2025   , listings.csv
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 262c7ed (csv mới aliag)
@@ -183,3 +187,5 @@ WARNING, ;price_too_high         ,     224,       6.07, Singapore, 28-09-2025   
 >>>>>>> 262c7ed (csv mới aliag)
 >>>>>>> 4a19a2d (csv mới aliag)
 >>>>>>> f7bf2ed (csv mới aliag)
+=======
+>>>>>>> 262c7ede25d6fe7fec08764d13fb022472204a9c
