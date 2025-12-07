@@ -532,4 +532,8 @@ After running this notebook:
 - **Main README:** `../README.md`
 - **KPI README:** `../KPI/README.md`
 - **Matplotlib documentation:** https://matplotlib.org/
+<<<<<<< HEAD
 - **Seaborn gallery:** https://seaborn.pydata.org/examples/index.html
+=======
+- **Seaborn gallery:** https://seaborn.pydata.org/examples/index.html
+>>>>>>> a52360c (thêm readme)
