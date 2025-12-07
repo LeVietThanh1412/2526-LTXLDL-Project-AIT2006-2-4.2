@@ -1,0 +1,13 @@
+city   , snapshot_date, room_type      , kpi_value, kpi_name                 , unit, definition
+Bangkok, 2024-12-25   , Entire home/apt,    1998.5, median_price_by_room_type, THB , Median price grouped by room type (Entire home/Private room/Shared room)
+Bangkok, 2024-12-25   , Hotel room     ,    1931.0, median_price_by_room_type, THB , Median price grouped by room type (Entire home/Private room/Shared room)
+Bangkok, 2024-12-25   , Private room   ,    1329.0, median_price_by_room_type, THB , Median price grouped by room type (Entire home/Private room/Shared room)
+Bangkok, 2024-12-25   , Shared room    ,     444.5, median_price_by_room_type, THB , Median price grouped by room type (Entire home/Private room/Shared room)
+Bangkok, 2025-03-19   , Entire home/apt,    1544.0, median_price_by_room_type, THB , Median price grouped by room type (Entire home/Private room/Shared room)
+Bangkok, 2025-03-19   , Hotel room     ,    1723.0, median_price_by_room_type, THB , Median price grouped by room type (Entire home/Private room/Shared room)
+Bangkok, 2025-03-19   , Private room   ,    1170.0, median_price_by_room_type, THB , Median price grouped by room type (Entire home/Private room/Shared room)
+Bangkok, 2025-03-19   , Shared room    ,     400.0, median_price_by_room_type, THB , Median price grouped by room type (Entire home/Private room/Shared room)
+Bangkok, 2025-06-24   , Entire home/apt,    1472.0, median_price_by_room_type, THB , Median price grouped by room type (Entire home/Private room/Shared room)
+Bangkok, 2025-06-24   , Hotel room     ,    1615.5, median_price_by_room_type, THB , Median price grouped by room type (Entire home/Private room/Shared room)
+Bangkok, 2025-06-24   , Private room   ,    1087.0, median_price_by_room_type, THB , Median price grouped by room type (Entire home/Private room/Shared room)
+Bangkok, 2025-06-24   , Shared room    ,     360.0, median_price_by_room_type, THB , Median price grouped by room type (Entire home/Private room/Shared room)
