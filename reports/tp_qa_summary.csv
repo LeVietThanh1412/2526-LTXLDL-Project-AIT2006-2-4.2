@@ -1,3 +1,0 @@
-qa_flag, qa_reason    , count  , percentage, city  , snapshot_date, file_type
-PASS   ,              , 2171753,      99.53, Taipei, 2025-03-28   , calendar.csv
-WARNING, price_outlier,   10221,       0.47, Taipei, 2025-03-28   , calendar.csv
