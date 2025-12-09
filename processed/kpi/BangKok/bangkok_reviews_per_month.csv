@@ -1,4 +1,4 @@
-city   , snapshot_date, kpi_value, kpi_name                , unit         , definition
-Bangkok, 2024-12-25   ,      0.19, median_reviews_per_month, reviews/month, Median number of reviews per month across all listings
-Bangkok, 2025-03-19   ,      0.19, median_reviews_per_month, reviews/month, Median number of reviews per month across all listings
-Bangkok, 2025-06-24   ,      0.18, median_reviews_per_month, reviews/month, Median number of reviews per month across all listings
+city,snapshot_date,kpi_value,kpi_name,unit,definition
+Bangkok,2024-12-25,0.19,median_reviews_per_month,reviews/month,Median number of reviews per month across all listings
+Bangkok,2025-03-19,0.19,median_reviews_per_month,reviews/month,Median number of reviews per month across all listings
+Bangkok,2025-06-24,0.18,median_reviews_per_month,reviews/month,Median number of reviews per month across all listings
