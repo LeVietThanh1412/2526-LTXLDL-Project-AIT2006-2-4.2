@@ -1,0 +1,13 @@
+city,snapshot_date,kpi_name,kpi_value,unit
+Taipei,2024-12-31,median_occupancy_rate,54.79,%
+Taipei,2024-12-31,median_price,2500.0,TWD
+Taipei,2024-12-31,median_reviews_per_month,0.79,reviews/month
+Taipei,2024-12-31,pct_active_listings,95.52,%
+Taipei,2025-03-28,median_occupancy_rate,60.0,%
+Taipei,2025-03-28,median_price,2136.0,TWD
+Taipei,2025-03-28,median_reviews_per_month,0.76,reviews/month
+Taipei,2025-03-28,pct_active_listings,81.95,%
+Taipei,2025-06-29,median_occupancy_rate,52.6,%
+Taipei,2025-06-29,median_price,2017.5,TWD
+Taipei,2025-06-29,median_reviews_per_month,0.71,reviews/month
+Taipei,2025-06-29,pct_active_listings,95.0,%

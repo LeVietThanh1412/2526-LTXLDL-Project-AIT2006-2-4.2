@@ -1,0 +1,4 @@
+city,snapshot_date,kpi_value,kpi_name,unit,definition
+Taipei,2024-12-31,95.52,pct_active_listings,%,Percentage of listings with availability > 0 days
+Taipei,2025-03-28,81.95,pct_active_listings,%,Percentage of listings with availability > 0 days
+Taipei,2025-06-29,95.0,pct_active_listings,%,Percentage of listings with availability > 0 days
