@@ -1,0 +1,16 @@
+city,snapshot_date,neighbourhood,kpi_value,kpi_name,unit,definition
+Bangkok,2024-12-25,Parthum Wan,2400.0,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2024-12-25,Vadhana,2200.0,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2024-12-25,Huai Khwang,1998.5,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2024-12-25,Khlong Sam Wa,1998.5,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2024-12-25,Khlong Toei,1998.5,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2025-03-19,Parthum Wan,2051.5,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2025-03-19,Vadhana,1700.0,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2025-03-19,Khlong Toei,1557.0,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2025-03-19,Nong Chok,1544.0,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2025-03-19,Ratchathewi,1544.0,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2025-06-24,Parthum Wan,1802.5,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2025-06-24,Vadhana,1600.0,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2025-06-24,Bang Rak,1472.0,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2025-06-24,Huai Khwang,1472.0,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
+Bangkok,2025-06-24,Khlong Toei,1472.0,top5_neighbourhood_by_price,THB,Top 5 neighbourhoods with highest median price
