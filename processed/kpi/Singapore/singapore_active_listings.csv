@@ -1,0 +1,5 @@
+city     , snapshot_date       , kpi_value, kpi_name       , unit , definition
+Singapore, "21 March, 2025"    ,      2765, active_listings, count, Number of listings with availability > 0 days
+Singapore, "25 June, 2025"     ,      2695, active_listings, count, Number of listings with availability > 0 days
+Singapore, "28 December, 2024" ,      2743, active_listings, count, Number of listings with availability > 0 days
+Singapore, "28 September, 2025",      2875, active_listings, count, Number of listings with availability > 0 days
