@@ -1,17 +1,17 @@
-city     , snapshot_date       , room_type      , count, total, kpi_value, kpi_name              , unit, definition
-Singapore, "21 March, 2025"    , Entire home/apt,  1562,  3540,     44.12, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "21 March, 2025"    , Hotel room     ,    83,  3540,      2.34, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "21 March, 2025"    , Private room   ,  1836,  3540,     51.86, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "21 March, 2025"    , Shared room    ,    59,  3540,      1.67, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "25 June, 2025"     , Entire home/apt,  1503,  3659,     41.08, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "25 June, 2025"     , Hotel room     ,    83,  3659,      2.27, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "25 June, 2025"     , Private room   ,  2011,  3659,     54.96, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "25 June, 2025"     , Shared room    ,    62,  3659,      1.69, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "28 December, 2024" , Entire home/apt,  1516,  3447,     43.98, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "28 December, 2024" , Hotel room     ,    85,  3447,      2.47, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "28 December, 2024" , Private room   ,  1819,  3447,     52.77, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "28 December, 2024" , Shared room    ,    27,  3447,      0.78, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "28 September, 2025", Entire home/apt,  1479,  3693,     40.05, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "28 September, 2025", Hotel room     ,    83,  3693,      2.25, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "28 September, 2025", Private room   ,  2065,  3693,     55.92, room_type_distribution, %   , Percentage of each room type in total listings
-Singapore, "28 September, 2025", Shared room    ,    66,  3693,      1.79, room_type_distribution, %   , Percentage of each room type in total listings
+city,snapshot_date,room_type,count,total,kpi_value,kpi_name,unit,definition
+Singapore,2024-12-28,Entire home/apt,1516,3447,43.98,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2024-12-28,Hotel room,85,3447,2.47,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2024-12-28,Private room,1819,3447,52.77,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2024-12-28,Shared room,27,3447,0.78,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2025-03-21,Entire home/apt,1562,3540,44.12,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2025-03-21,Hotel room,83,3540,2.34,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2025-03-21,Private room,1836,3540,51.86,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2025-03-21,Shared room,59,3540,1.67,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2025-06-25,Entire home/apt,1503,3659,41.08,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2025-06-25,Hotel room,83,3659,2.27,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2025-06-25,Private room,2011,3659,54.96,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2025-06-25,Shared room,62,3659,1.69,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2025-09-28,Entire home/apt,1479,3693,40.05,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2025-09-28,Hotel room,83,3693,2.25,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2025-09-28,Private room,2065,3693,55.92,room_type_distribution,%,Percentage of each room type in total listings
+Singapore,2025-09-28,Shared room,66,3693,1.79,room_type_distribution,%,Percentage of each room type in total listings
