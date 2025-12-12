@@ -1,5 +1,5 @@
-city     , snapshot_date, kpi_value, kpi_name             , unit, definition
-Singapore, 2024-12-28   ,     13.33, median_occupancy_rate, %   , Median occupancy rate by snapshots in 4 intervals
-Singapore, 2025-03-21   ,      6.67, median_occupancy_rate, %   , Median occupancy rate by snapshots in 4 intervals
-Singapore, 2025-06-25   ,     16.67, median_occupancy_rate, %   , Median occupancy rate by snapshots in 4 intervals
-Singapore, 2025-09-28   ,     23.33, median_occupancy_rate, %   , Median occupancy rate by snapshots in 4 intervals
+city,snapshot_date,kpi_value,kpi_name,unit,definition
+Singapore,2024-12-28,13.33,median_occupancy_rate,%,Median occupancy rate by snapshots in 4 intervals
+Singapore,2025-03-21,6.67,median_occupancy_rate,%,Median occupancy rate by snapshots in 4 intervals
+Singapore,2025-06-25,16.67,median_occupancy_rate,%,Median occupancy rate by snapshots in 4 intervals
+Singapore,2025-09-28,23.33,median_occupancy_rate,%,Median occupancy rate by snapshots in 4 intervals
