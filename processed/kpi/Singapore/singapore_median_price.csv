@@ -1,0 +1,5 @@
+city     , snapshot_date       , kpi_value, kpi_name    , unit, definition
+Singapore, "21 March, 2025"    ,     170.0, median_price, SGD , Median price across all listings
+Singapore, "25 June, 2025"     ,     157.0, median_price, SGD , Median price across all listings
+Singapore, "28 December, 2024" ,     189.5, median_price, SGD , Median price across all listings
+Singapore, "28 September, 2025",     221.0, median_price, SGD , Median price across all listings
