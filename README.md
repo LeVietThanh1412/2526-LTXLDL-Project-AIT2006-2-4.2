@@ -2,7 +2,7 @@
 
 **Môn học:** Lập Trình Xử Lý Dữ Liệu (AIT2006)  
 **Nhóm:** AIT2006-2-4.2 (Bangkok Team)  
-**Thời gian:** Học kỳ 1 năm học 2024-2025  
+**Thời gian:** Học kỳ 1 năm học 2025-2026  
 **Trường:** Đại học Công nghệ - ĐHQGHN
 
 ---
