@@ -11,12 +11,15 @@
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage{longtable}
+\usepackage{caption}
+\usepackage{subcaption}
 
 \geometry{
     a4paper,
-    total={170mm,257mm},
-    left=20mm,
+    left=25mm,
+    right=25mm,
     top=20mm,
+    bottom=20mm,
 }
 
 % Setup for code listings
@@ -47,9 +50,9 @@
 \lstset{style=mystyle}
 
 \title{\textbf{BÁO CÁO PHÂN TÍCH DỮ LIỆU INSIDE AIRBNB}\\
-\large Môn học: Lập trình xử lý dữ liệu (AIT2006)}
+\large Môn học: Lập trình xử lý dữ liệu (AIT2006) - Học kỳ 1, 2025-2026}
 \author{\textbf{Nhóm 4.2 - Bangkok Team}}
-\date{\today}
+\date{Ngày 19 tháng 12 năm 2025}
 
 \begin{document}
 
@@ -58,23 +61,15 @@
 \begin{center}
     \textbf{Thành viên nhóm:}
     \begin{itemize}
-        \item Lê Việt Thành (LeVietThanh1412) - Nhóm trưởng
+        \item Lê Việt Thành (Nhóm trưởng)
         \item Nguyễn Bảo Duy
         \item Nguyễn Minh Đức
     \end{itemize}
-    
+    \vspace{1cm}
     \textbf{Giảng viên hướng dẫn:}
     \begin{itemize}
-        \item TS. Lê Tuấn Phong
+        \item ThS. Nguyễn Tuấn Phong
         \item ThS. Trịnh Ngọc Huỳnh
-    \end{itemize}
-    
-    \vspace{1cm}
-    \textbf{Thông tin nộp bài:}
-    \begin{itemize}
-        \item \textbf{Repository:} \url{https://github.com/LeVietThanh1412/2526-LTXLDL-Project-AIT2006-2-4.2}
-        \item \textbf{Commit Hash:}
-        \item \textbf{Ngày nộp:} 19/12/2025
     \end{itemize}
 \end{center}
 
@@ -82,10 +77,18 @@
 \tableofcontents
 \newpage
 
-\section{Giới thiệu và Dữ liệu}
+\section{Giới thiệu dự án}
 
-\subsection{Tổng quan dự án}
-Dự án này nhằm mục đích phân tích dữ liệu đặt phòng Airbnb tại thành phố \textbf{Bangkok (Thái Lan)} và so sánh với hai thành phố đối chứng là \textbf{Singapore} và \textbf{Taipei (Đài Loan)}. Dữ liệu được thu thập từ dự án Inside Airbnb, cung cấp cái nhìn sâu sắc về thị trường lưu trú ngắn hạn, xu hướng giá cả, và mức độ hoạt động của các cơ sở lưu trú.
+\subsection{Tổng quan}
+Dự án này thực hiện phân tích dữ liệu đặt phòng Airbnb tại thành phố \textbf{Bangkok (Thái Lan)} và so sánh với hai thành phố đối chứng là \textbf{Singapore} và \textbf{Taipei (Đài Loan)}. Dữ liệu được thu thập từ dự án Inside Airbnb, cung cấp cái nhìn sâu sắc về thị trường lưu trú ngắn hạn, xu hướng giá cả, và mức độ hoạt động của các cơ sở lưu trú.
+
+Mục tiêu của dự án bao gồm:
+\begin{itemize}
+    \item Thu thập và làm sạch dữ liệu lớn từ nhiều nguồn.
+    \item Phân tích xu hướng giá và tỷ lệ lấp đầy theo thời gian.
+    \item So sánh hiệu suất thị trường giữa các thành phố du lịch lớn ở Châu Á.
+    \item Trực quan hóa dữ liệu địa lý và thống kê.
+\end{itemize}
 
 \subsection{Phạm vi dữ liệu}
 Dữ liệu bao gồm các snapshot tại các thời điểm khác nhau để phân tích xu hướng theo thời gian (Time Series Analysis):
@@ -102,29 +105,78 @@ Taipei & Đối chứng & 29/06/2025, 28/03/2025, 31/12/2024 \\ \hline
 \caption{Danh sách các snapshot dữ liệu được sử dụng}
 \end{table}
 
-\subsection{Cấu trúc dữ liệu}
-Mỗi snapshot bao gồm các tệp chính:
+\subsection{Tổng quan dữ liệu thô (Raw Data)}
+Bộ dữ liệu gốc cho mỗi thành phố và mỗi mốc thời gian bao gồm 7 tập tin chính, đóng vai trò khác nhau trong quá trình phân tích:
+
 \begin{itemize}
-    \item \texttt{listings.csv}: Thông tin tóm tắt về chỗ ở (giá, vị trí, loại phòng).
-    \item \texttt{listings.csv.gz}: Thông tin chi tiết (mô tả, tiện nghi, review scores).
-    \item \texttt{calendar.csv.gz}: Lịch trình chi tiết từng ngày (trạng thái available, giá).
-    \item \texttt{reviews.csv}: Danh sách các đánh giá từ khách hàng.
-    \item \texttt{neighbourhoods.geojson}: Dữ liệu địa lý ranh giới các quận/huyện.
+    \item \textbf{listings.csv}: File tóm tắt thông tin listing.
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: Chứa các trường quan trọng nhất để trực quan hóa nhanh (giá, vị trí, loại phòng). Dùng cho bước phân tích sơ bộ.
+    \end{itemize}
+
+    \item \textbf{listings.csv.gz}: File chi tiết listing (nén).
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: Chứa đầy đủ hơn 70 trường thông tin, bao gồm mô tả (\texttt{description}), tiện nghi (\texttt{amenities}), điểm đánh giá chi tiết (\texttt{review\_scores\_rating}). Dùng để phân tích sâu về chất lượng phòng.
+    \end{itemize}
+    
+    \item \textbf{reviews.csv}: File tóm tắt đánh giá.
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: Chỉ chứa \texttt{listing\_id} và \texttt{date}, dùng để tính toán tần suất review theo thời gian.
+    \end{itemize}
+
+    \item \textbf{reviews.csv.gz}: File chi tiết đánh giá (nén).
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: Chứa nội dung bình luận (\texttt{comments}) và tên người dùng, có thể dùng cho phân tích cảm xúc (Sentiment Analysis).
+    \end{itemize}
+    
+    \item \textbf{calendar.csv.gz}: Lịch trình chi tiết (nén).
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: Chứa trạng thái (\texttt{available}) và giá (\texttt{price}) cho từng ngày trong tương lai. Đây là file quan trọng nhất để tính toán \texttt{Occupancy Rate} và doanh thu dự kiến.
+    \end{itemize}
+    
+    \item \textbf{neighbourhoods.csv}: Danh sách quận/huyện.
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: Bảng tham chiếu tên các đơn vị hành chính để chuẩn hóa dữ liệu vị trí.
+    \end{itemize}
+
+    \item \textbf{neighbourhoods.geojson}: Bản đồ địa lý (GeoJSON).
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: Chứa tọa độ đa giác (polygons) của các quận, dùng để vẽ bản đồ Choropleth hoặc ranh giới trên Kepler.gl.
+    \end{itemize}
+\end{itemize}
+
+\section{Quy trình xử lý dữ liệu (Data Processing Pipeline)}
+Quy trình xử lý được thực hiện tự động hóa bằng Python (sử dụng thư viện Pandas) để đảm bảo tính nhất quán và khả năng tái lập. Các bước chi tiết như sau:
+
+\subsection{Bước 1: Đọc và Chuẩn hóa kiểu dữ liệu}
+\begin{itemize}
+    \item Dữ liệu được đọc với mã hóa \texttt{UTF-8} để hỗ trợ các ký tự đặc biệt.
+    \item \textbf{Chuyển đổi kiểu số}: Các cột ID (\texttt{listing\_id}, \texttt{host\_id}) được chuyển về \texttt{int64}. Các cột toạ độ và giá được chuyển về \texttt{float64}.
+    \item \textbf{Chuyển đổi thời gian}: Cột \texttt{last\_review} được chuyển sang định dạng \texttt{datetime}.
+    \item \textbf{Xử lý văn bản}: Loại bỏ khoảng trắng thừa (strip) ở các cột văn bản như \texttt{name}, \texttt{neighbourhood}, \texttt{room\_type}.
+\end{itemize}
+
+\subsection{Bước 2: Làm sạch dữ liệu (Data Cleaning)}
+\begin{itemize}
+    \item \textbf{Loại bỏ cột rỗng}: Các cột không chứa thông tin hữu ích hoặc rỗng hoàn toàn (như \texttt{neighbourhood\_group}, \texttt{license} ở một số thành phố) bị loại bỏ để giảm nhiễu và tối ưu bộ nhớ.
+    \item \textbf{Xử lý giá trị thiếu (Missing Values)}:
+    \begin{itemize}
+        \item \textit{reviews\_per\_month}: Các giá trị null được điền bằng 0 (giả định listing chưa có đánh giá nào).
+        \item \textit{price}: Các giá trị null được xử lý bằng phương pháp gán (imputation) sử dụng giá trung vị (median) theo từng loại phòng (\texttt{room\_type}).
+    \end{itemize}
 \end{itemize}
 
 \section{Quy trình Đảm bảo Chất lượng Dữ liệu (QA)}
 
 \subsection{Chiến lược QA}
-Thay vì xóa bỏ dữ liệu ngay lập tức, nhóm áp dụng chiến lược \textbf{"Gắn cờ"} (Flagging) để bảo toàn dữ liệu gốc và minh bạch hóa quá trình xử lý. Hệ thống gắn cờ bao gồm 3 mức độ:
+Nhóm áp dụng chiến lược \textbf{"Gắn cờ"} (Flagging) để bảo toàn dữ liệu gốc và minh bạch hóa quá trình xử lý. Hệ thống gắn cờ bao gồm 3 mức độ:
 \begin{itemize}
     \item \textbf{PASS}: Dữ liệu hợp lệ, đủ điều kiện phân tích.
-    \item \textbf{WARNING}: Dữ liệu có vấn đề nhỏ (ví dụ: giá quá cao nhưng có thể là luxury listing), vẫn được giữ lại nhưng cần lưu ý.
+    \item \textbf{WARNING}: Dữ liệu có vấn đề nhỏ (ví dụ: giá thiếu được điền bằng trung vị), vẫn được sử dụng nhưng cần lưu ý.
     \item \textbf{FAIL}: Dữ liệu lỗi nghiêm trọng (ví dụ: tọa độ null, giá âm), sẽ bị loại bỏ khỏi các tính toán KPI chính.
 \end{itemize}
 
 \subsection{Các quy tắc kiểm tra (Validation Rules)}
-Dưới đây là các quy tắc chính đã được áp dụng:
-
 \begin{longtable}{|p{4cm}|p{6cm}|p{4cm}|}
 \hline
 \textbf{Tên lỗi (Reason)} & \textbf{Mô tả} & \textbf{Hành động} \\ \hline
@@ -132,125 +184,222 @@ Dưới đây là các quy tắc chính đã được áp dụng:
 \texttt{price\_zero\_or\_neg} & Giá $\le 0$. & Gán cờ FAIL. \\ \hline
 \texttt{price\_outlier} & Giá nằm ngoài khoảng $Q3 + 1.5 \times IQR$. & Gán cờ WARNING. \\ \hline
 \texttt{latitude\_null} / \texttt{longitude\_null} & Tọa độ bị thiếu. & Gán cờ FAIL. \\ \hline
-\texttt{invalid\_neighbourhood} & Tên quận không nằm trong danh sách chuẩn (\texttt{neighbourhoods.csv}). & Gán cờ FAIL. \\ \hline
-\texttt{geometry\_invalid} & Dữ liệu GeoJSON bị lỗi hình học. & Gán cờ FAIL. \\ \hline
+\texttt{invalid\_neighbourhood} & Tên quận không nằm trong danh sách chuẩn. & Gán cờ FAIL. \\ \hline
 \end{longtable}
 
-\subsection{Kết quả QA (Tóm tắt)}
-Dựa trên file \texttt{reports/qa\_summary.csv}:
+\subsection{Kết quả QA}
+Dựa trên quá trình xử lý, chất lượng dữ liệu của các thành phố như sau (số liệu chi tiết xem trong các file \texttt{qa\_summary.csv}):
+
 \begin{itemize}
-    \item \textbf{Listings (Tóm tắt):} Tỷ lệ dữ liệu hợp lệ (PASS) đạt khoảng 79-80\%. Khoảng 20\% bị cảnh báo do thiếu giá (\texttt{price\_null\_filled}) nhưng đã được xử lý điền khuyết.
-    \item \textbf{Listings (Chi tiết):} Có tỷ lệ FAIL khá cao (~63\%) với lỗi \texttt{invalid\_neighbourhood}. Nguyên nhân chủ yếu do sự không đồng nhất giữa tên quận trong file chi tiết do người dùng nhập và danh sách chuẩn hành chính.
-    \item \textbf{Calendar:} Hơn 99\% dữ liệu lịch trình hợp lệ.
+    \item \textbf{Bangkok:} 
+    \begin{itemize}
+        \item Tỷ lệ dữ liệu hợp lệ (PASS) trong file \texttt{listings.csv} đạt khoảng \textbf{79\%}.
+        \item Vấn đề lớn nhất là \texttt{price\_null\_filled} chiếm khoảng \textbf{19.7\%}, cho thấy gần 1/5 số lượng listing thiếu thông tin giá và phải dùng biện pháp điền khuyết.
+        \item File chi tiết \texttt{listings\_gz.csv} có tỷ lệ lỗi \texttt{invalid\_neighbourhood} rất cao (63\%), do tên quận huyện trong file này không khớp với bảng tham chiếu chuẩn. Điều này dẫn đến số lượng listing khả dụng cho phân tích chuyên sâu giảm mạnh (từ hơn 24,000 xuống còn khoảng 6,000 listing).
+    \end{itemize}
+
+    \item \textbf{Singapore:} 
+    \begin{itemize}
+        \item Tỷ lệ PASS thấp hơn, chỉ đạt khoảng \textbf{69\%}.
+        \item Lỗi thiếu giá (\texttt{price\_null}) chiếm tỷ trọng lớn (\textbf{24.8\%}).
+        \item Đặc biệt, có khoảng \textbf{6.2\%} listing bị gắn cờ \texttt{price\_too\_high} (giá quá cao, có thể là dữ liệu ảo hoặc listing hạng sang đặc biệt).
+    \end{itemize}
+
+    \item \textbf{Taipei:} 
+    \begin{itemize}
+        \item File tóm tắt \texttt{listings.csv} có tỷ lệ PASS cao (\textbf{88.5\%}) và lỗi thiếu giá thấp (\textbf{11.2\%}).
+        \item Tuy nhiên, file chi tiết \texttt{listings\_gz.csv} gặp lỗi \texttt{invalid\_neighbourhood} rất nghiêm trọng (chiếm tới \textbf{86.6\%}).
+        \item \textbf{Lưu ý quan trọng:} Do lỗi trên, kích thước mẫu khả dụng cho các phân tích chi tiết tại Taipei rất nhỏ (chỉ khoảng 140 listing), thấp hơn nhiều so với Bangkok và Singapore. Các chỉ số của Taipei cần được tham khảo với sự thận trọng.
+    \end{itemize}
 \end{itemize}
 
 \section{Phân tích KPI (Key Performance Indicators)}
 
-Các chỉ số KPI được tính toán dựa trên dữ liệu đã qua bước làm sạch (chỉ lấy các bản ghi không bị FAIL).
+Các chỉ số KPI được tính toán dựa trên dữ liệu đã qua bước làm sạch (loại bỏ bản ghi FAIL). Kết quả tính toán được lưu trữ trong thư mục \texttt{processed/kpi/} dưới dạng các file CSV để phục vụ cho việc báo cáo và trực quan hóa.
+
+\subsection{Giải thích các file kết quả KPI}
+Hệ thống sinh ra các file báo cáo chi tiết sau cho mỗi thành phố:
+
+\begin{itemize}
+    \item \textbf{kpi\_summary.csv}: Bảng tổng hợp các chỉ số chính theo từng snapshot (ngày thu thập).
+    \begin{itemize}
+        \item \textit{Các cột chính}: \texttt{median\_price} (Giá trung vị), \texttt{median\_occupancy\_rate} (Tỷ lệ lấp đầy), \texttt{pct\_active\_listings} (Tỷ lệ listing hoạt động).
+        \item \textit{Ý nghĩa}: Cung cấp cái nhìn toàn cảnh về sức khỏe thị trường tại thời điểm snapshot.
+    \end{itemize}
+
+    \item \textbf{occupancy\_by\_month.csv}: Tỷ lệ lấp đầy dự báo theo tháng.
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: Phân tích tính mùa vụ (Seasonality). Ví dụ: Cho thấy tháng 12 có tỷ lệ đặt phòng cao hơn tháng 6.
+    \end{itemize}
+
+    \item \textbf{price\_by\_room\_type.csv}: Phân khúc giá theo loại phòng.
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: So sánh giá giữa \textit{Entire home/apt}, \textit{Private room}, v.v. Giúp hiểu rõ cơ cấu giá của thị trường.
+    \end{itemize}
+
+    \item \textbf{active\_listings.csv}: Thống kê số lượng listing đang hoạt động.
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: Đo lường nguồn cung thực tế của thị trường, loại bỏ các listing "ma" (không hoạt động).
+    \end{itemize}
+    
+    \item \textbf{top5\_neighbourhoods.csv}: Top 5 quận có số lượng listing hoặc giá cao nhất.
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: Xác định các điểm nóng du lịch (Hotspots).
+    \end{itemize}
+\end{itemize}
 
 \subsection{Định nghĩa KPI}
+Các chỉ số hiệu suất chính (KPI) được định nghĩa cụ thể như sau để đảm bảo tính nhất quán trong phân tích:
+
 \begin{enumerate}
-    \item \textbf{Median Price (THB):} Giá trung vị của các listing. Dùng trung vị để tránh ảnh hưởng của các outlier giá quá cao.
-    \item \textbf{Occupancy Rate (\%):} Tỷ lệ lấp đầy phòng, được tính bằng công thức:
-    \[ \text{Occupancy Rate} = \frac{365 - \text{availability}_{365}}{365} \times 100 \]
-    \item \textbf{Active Listings Rate (\%):} Tỷ lệ các listing có ít nhất 1 ngày available trong năm hoặc có review trong 12 tháng qua.
-    \item \textbf{Reviews per Month:} Số lượng đánh giá trung bình mỗi tháng, phản ánh mức độ hoạt động thực tế.
+    \item \textbf{Median Price (Giá trung vị):}
+    \begin{itemize}
+        \item \textit{Định nghĩa}: Giá trị đứng giữa trong danh sách giá của tất cả các listing được sắp xếp từ thấp đến cao.
+        \item \textit{Ý nghĩa}: Phản ánh mức giá điển hình của thị trường, loại bỏ ảnh hưởng của các listing siêu sang (outliers) làm lệch số trung bình.
+    \end{itemize}
+
+    \item \textbf{Occupancy Rate (Tỷ lệ lấp đầy):}
+    \begin{itemize}
+        \item \textit{Định nghĩa}: Tỷ lệ phần trăm số ngày được đặt phòng trên tổng số ngày có sẵn để đặt trong tương lai (thường xét trong 30 ngày tới).
+        \item \textit{Ý nghĩa}: Chỉ số quan trọng nhất để đo lường nhu cầu (Demand). Tỷ lệ cao chứng tỏ thị trường đang sôi động.
+    \end{itemize}
+
+    \item \textbf{Active Listings Rate (Tỷ lệ listing hoạt động):}
+    \begin{itemize}
+        \item \textit{Định nghĩa}: Tỷ lệ phần trăm các listing có số ngày sẵn sàng đón khách (\texttt{availability} > 0) hoặc có ít nhất 1 đánh giá trong 12 tháng qua.
+        \item \textit{Ý nghĩa}: Đo lường nguồn cung thực tế (Real Supply), loại bỏ các listing "ma" hoặc đã ngừng kinh doanh nhưng chưa xóa khỏi nền tảng.
+    \end{itemize}
+
+    \item \textbf{Reviews per Month (Số đánh giá mỗi tháng):}
+    \begin{itemize}
+        \item \textit{Định nghĩa}: Số lượng review trung bình mà một listing nhận được trong một tháng.
+        \item \textit{Ý nghĩa}: Phản ánh tần suất khách lưu trú và mức độ phổ biến của listing.
+    \end{itemize}
+    
+    \item \textbf{Multi-host Rate (Tỷ lệ chủ nhà chuyên nghiệp):}
+    \begin{itemize}
+        \item \textit{Định nghĩa}: Tỷ lệ phần trăm các chủ nhà (hosts) quản lý từ 2 listing trở lên.
+        \item \textit{Ý nghĩa}: Giúp phân biệt giữa mô hình "chia sẻ nhà" truyền thống (Home Sharing) và mô hình kinh doanh lưu trú chuyên nghiệp (Commercial Operators).
+    \end{itemize}
 \end{enumerate}
 
-\subsection{Kết quả phân tích cho Bangkok}
+\subsection{Kết quả phân tích Bangkok}
+Dữ liệu cho thấy tính mùa vụ rõ rệt tại Bangkok:
 
-\subsubsection{Xu hướng theo thời gian}
 \begin{table}[H]
 \centering
 \begin{tabular}{|l|c|c|c|c|}
 \hline
 \textbf{Metric} & \textbf{Dec 2024} & \textbf{Mar 2025} & \textbf{Jun 2025} & \textbf{Xu hướng} \\ \hline
-Median Price & 1,750 THB & 1,425 THB & 1,332 THB & $\downarrow$ Giảm mạnh \\ \hline
-Occupancy Rate & 27.67\% & 26.03\% & 18.08\% & $\downarrow$ Giảm \\ \hline
-Active Listings & 87.89\% & 88.55\% & 89.46\% & $\uparrow$ Tăng nhẹ \\ \hline
-Reviews/Month & 0.19 & 0.19 & 0.18 & $\leftrightarrow$ Ổn định \\ \hline
+Median Price & 1,843.5 THB & 1,500.0 THB & 1,400.0 THB & $\downarrow$ Giảm mạnh \\ \hline
+Occupancy Rate & 70.00\% & 50.00\% & 30.00\% & $\downarrow$ Giảm mạnh \\ \hline
+Active Listings & 88.84\% & 88.22\% & 88.85\% & $\leftrightarrow$ Ổn định \\ \hline
+Reviews/Month & 0.42 & 0.43 & 0.39 & $\leftrightarrow$ Ổn định \\ \hline
 \end{tabular}
-\caption{Tổng hợp KPI của Bangkok qua 3 snapshots}
+\caption{Tổng hợp KPI của Bangkok qua các thời điểm}
 \end{table}
 
 \textbf{Nhận xét:}
 \begin{itemize}
-    \item \textbf{Giá giảm mạnh (-23.9\%):} Từ tháng 12 (mùa cao điểm du lịch, mát mẻ) sang tháng 6 (mùa mưa, thấp điểm), giá phòng giảm đáng kể để kích cầu.
-    \item \textbf{Tỷ lệ lấp đầy thấp:} Occupancy rate của Bangkok khá thấp (dưới 30\%) và giảm sâu vào tháng 6 (chỉ còn 18\%). Điều này cho thấy nguồn cung đang vượt quá nhu cầu hoặc tính mùa vụ rất cao.
+    \item \textbf{Giá cả:} Giá phòng cao nhất vào tháng 12 (mùa du lịch cao điểm) đạt 1,843 THB và giảm dần vào tháng 3 và tháng 6 (còn 1,400 THB).
+    \item \textbf{Tỷ lệ lấp đầy:} Tương ứng với giá, tỷ lệ lấp đầy giảm mạnh từ 70\% (tháng 12) xuống còn 30\% (tháng 6), cho thấy sự sụt giảm nhu cầu đáng kể trong mùa thấp điểm.
+    \item \textbf{Nguồn cung:} Tỷ lệ listing hoạt động duy trì ổn định ở mức cao (~88\%), cho thấy các chủ nhà vẫn duy trì listing dù nhu cầu giảm.
 \end{itemize}
 
-\subsubsection{Phân tích theo loại phòng (Room Type)}
-\begin{itemize}
-    \item \textbf{Entire home/apt:} Chiếm tỷ trọng lớn nhất và có giá cao nhất (Median ~1,500 - 2,000 THB).
-    \item \textbf{Private room:} Phổ biến thứ hai, giá mềm hơn (~1,100 - 1,300 THB).
-    \item \textbf{Shared room:} Giá rẻ nhất (~360 - 450 THB) nhưng số lượng ít.
-\end{itemize}
+\section{So sánh liên thành phố (Cross-City Comparison)}
 
-\subsubsection{Top khu vực đắt đỏ nhất (Top 5 Neighbourhoods)}
-Dựa trên dữ liệu tháng 12/2024:
-\begin{enumerate}
-    \item \textbf{Parthum Wan:} ~2,400 THB (Trung tâm thương mại, Siam).
-    \item \textbf{Vadhana:} ~2,200 THB (Khu Sukhumvit, người nước ngoài).
-    \item \textbf{Huai Khwang / Khlong Toei:} ~2,000 THB.
-\end{enumerate}
-Các khu vực trung tâm du lịch và thương mại luôn giữ mức giá cao hơn mặt bằng chung.
-
-\section{Trực quan hóa Dữ liệu}
-
-Nhóm đã thực hiện hơn 10 biểu đồ trực quan hóa (lưu trong thư mục \texttt{figures/}), bao gồm:
-\begin{itemize}
-    \item \textbf{Biểu đồ đường (Line Chart):} Thể hiện xu hướng giá và occupancy theo thời gian.
-    \item \textbf{Biểu đồ cột (Bar Chart):} So sánh giá giữa các loại phòng và top các quận.
-    \item \textbf{Heatmap:} Phân bố giá trị KPI theo quận và thời gian.
-    \item \textbf{Scatter Plot:} Tương quan giữa giá và tỷ lệ lấp đầy.
-\end{itemize}
-
-\textit{(Các hình ảnh chi tiết được lưu trong thư mục \texttt{figures/BangKok/} của repository)}
-
-\section{So sánh với Thành phố đối chứng}
-
-\subsection{Bangkok vs. Taipei}
-Dựa trên báo cáo so sánh (\texttt{bangkok\_taipei\_comparison.csv}):
+\subsection{Bangkok vs. Singapore}
+So sánh giữa Bangkok (đơn vị THB) và Singapore (đơn vị SGD). Lưu ý tỷ giá ước tính: 1 SGD $\approx$ 26 THB.
 
 \begin{table}[H]
 \centering
-\begin{tabular}{|l|c|c|c|}
+\begin{tabular}{|l|c|c|c|c|}
 \hline
-\textbf{KPI Trung bình} & \textbf{Bangkok} & \textbf{Taipei} & \textbf{Chênh lệch} \\ \hline
-Median Price & ~1,502 THB & ~2,218 TWD & Taipei đắt hơn đáng kể \\ \hline
-Occupancy Rate & ~23.9\% & ~55.8\% & Taipei cao gấp đôi \\ \hline
-Reviews/Month & 0.19 & 0.75 & Taipei tương tác cao hơn \\ \hline
+\textbf{Metric} & \textbf{BKK (Dec)} & \textbf{BKK (Jun)} & \textbf{SIN (Dec)} & \textbf{SIN (Jun)} \\ \hline
+Median Price & 1,843 THB & 1,400 THB & 189.5 SGD & 157.0 SGD \\ \hline
+Occupancy Rate & 70.0\% & 30.0\% & 13.3\% & 16.7\% \\ \hline
+Active Listings & 88.8\% & 88.9\% & 88.2\% & 87.7\% \\ \hline
 \end{tabular}
-\caption{So sánh chỉ số trung bình giữa Bangkok và Taipei}
+\caption{So sánh Bangkok và Singapore (Dữ liệu từ \texttt{bangkok\_singapore\_comparison.csv})}
 \end{table}
 
 \textbf{Phân tích:}
 \begin{itemize}
-    \item \textbf{Mức giá:} Taipei có mức giá trung bình cao hơn Bangkok (lưu ý tỷ giá 1 TWD $\approx$ 1.15 THB).
-    \item \textbf{Hiệu suất hoạt động:} Taipei có hiệu suất tốt hơn hẳn với tỷ lệ lấp đầy trung bình trên 50\%, trong khi Bangkok chỉ đạt khoảng 24\%. Điều này có thể do Bangkok có quá nhiều nguồn cung hoặc Taipei là thị trường nội địa/quốc tế sôi động hơn trong giai đoạn này (mùa hoa anh đào tháng 3).
-    \item \textbf{Tính mùa vụ:} Cả hai thành phố đều có xu hướng giảm giá từ tháng 12 sang tháng 6, nhưng Taipei giữ giá tốt hơn.
+    \item \textbf{Mức giá:} Quy đổi ra cùng đơn vị, giá tại Singapore (khoảng 4,000 - 5,000 THB) cao gấp 2-3 lần so với Bangkok.
+    \item \textbf{Hiệu suất:} Bangkok có tỷ lệ lấp đầy cao hơn hẳn Singapore (70\% vs 13\% vào tháng 12). Điều này có thể do quy định nghiêm ngặt về lưu trú ngắn hạn tại Singapore hạn chế lượng khách hoặc nguồn cung.
+    \item \textbf{Reviews:} Singapore có lượng review cực thấp (gần như bằng 0), cho thấy thị trường này có thể ít năng động hơn hoặc người dùng ít tương tác hơn so với Bangkok.
 \end{itemize}
 
-\subsection{Bangkok vs. Singapore}
-(Dữ liệu chi tiết trong \texttt{bangkok\_singapore\_comparison.csv})
+\subsection{Bangkok vs. Taipei}
+So sánh giữa Bangkok (THB) và Taipei (TWD). Tỷ giá ước tính: 1 TWD $\approx$ 1.1 THB (mức giá tương đương nhau về mặt con số nhưng Taipei đắt hơn về giá trị thực).
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Metric} & \textbf{BKK (Dec)} & \textbf{BKK (Jun)} & \textbf{TPE (Dec)} & \textbf{TPE (Mar)} \\ \hline
+Median Price & 1,843 THB & 1,400 THB & 2,305 TWD & 1,992 TWD \\ \hline
+Occupancy Rate & 70.0\% & 30.0\% & 53.3\% & 76.7\% \\ \hline
+Active Listings & 88.8\% & 88.9\% & 91.0\% & 85.4\% \\ \hline
+\end{tabular}
+\caption{So sánh Bangkok và Taipei (Dữ liệu từ \texttt{bangkok\_taipei\_comparison.csv})}
+\end{table}
+
+\textbf{Phân tích chi tiết:}
 \begin{itemize}
-    \item Singapore có mức giá cao hơn rất nhiều so với Bangkok (gấp 3-4 lần).
-    \item Quy định về Airbnb tại Singapore khắt khe hơn (số đêm tối thiểu cao), dẫn đến số lượng listing ít hơn nhưng hoạt động ổn định.
+    \item \textbf{Mức giá:} Taipei có mức giá trung vị cao hơn Bangkok đáng kể. Vào tháng 12, giá tại Taipei là 2,305 TWD (tương đương khoảng 2,500 THB), cao hơn mức 1,843 THB của Bangkok. Cả hai thành phố đều có xu hướng giảm giá vào giữa năm.
+    
+    \item \textbf{Tính mùa vụ đối nghịch:} 
+    \begin{itemize}
+        \item \textbf{Bangkok}: Đạt đỉnh cao về tỷ lệ lấp đầy vào tháng 12 (70\%) - mùa khô, mát mẻ, thích hợp du lịch.
+        \item \textbf{Taipei}: Tỷ lệ lấp đầy tháng 12 chỉ đạt 53\%, nhưng tăng vọt lên 76.7\% vào tháng 3. Điều này cho thấy mùa cao điểm của Taipei có thể rơi vào mùa xuân (ngắm hoa anh đào) thay vì cuối năm như Bangkok.
+    \end{itemize}
+
+    \item \textbf{Chất lượng nguồn cung:} Taipei có tỷ lệ Active Listings rất cao (lên tới 95\% vào tháng 6), cho thấy thị trường hoạt động rất hiệu quả, ít listing ảo hơn so với Bangkok.
 \end{itemize}
+
+\section{Trực quan hóa dữ liệu}
+
+Dự án đã thực hiện các trực quan hóa sau (xem thư mục \texttt{figures/}) để làm rõ các xu hướng và phân bố:
+
+\begin{enumerate}
+    \item \textbf{Biểu đồ xu hướng giá (Line Chart):} 
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: Thể hiện sự biến động giá trung vị qua các mốc thời gian, giúp nhận diện tính mùa vụ (ví dụ: giá tăng cao vào tháng 12 tại Bangkok).
+    \end{itemize}
+
+    \item \textbf{Phân bố loại phòng (Bar Chart):} 
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: So sánh cơ cấu nguồn cung giữa các thành phố. Bangkok và Taipei có tỷ lệ phòng riêng (\textit{Private room}) cao, phản ánh đặc thù du lịch bụi hoặc ngân sách thấp, trong khi Singapore chủ yếu là căn hộ nguyên căn hoặc phòng khách sạn đắt đỏ.
+    \end{itemize}
+
+    \item \textbf{Bản đồ nhiệt tương tác (Interactive Heatmap - Kepler.gl):}
+    \begin{itemize}
+        \item \textit{Ý nghĩa}: Sử dụng thang màu "Global Warming" (Tím $\to$ Vàng) để hiển thị mật độ listing và mức độ tập trung của giá cả. Khu vực màu vàng sáng thể hiện nơi có mật độ cao hoặc giá cao.
+        \item \texttt{bangkok\_heatmap\_by\_price.html}: Hiển thị sự tập trung dày đặc tại các quận trung tâm như Watthana, Khlong Toei (khu vực Sukhumvit).
+        \item \texttt{singapore\_heatmap\_by\_price.html}: Tập trung chủ yếu tại khu vực Downtown Core và Orchard.
+        \item \texttt{taipei\_heatmap\_by\_price.html}: Phân bố tập trung tại quận Xinyi (trung tâm tài chính) và Da'an.
+    \end{itemize}
+\end{enumerate}
 
 \section{Kết luận và Đề xuất}
 
 \subsection{Kết luận chính}
-\begin{enumerate}
-    \item \textbf{Thị trường Bangkok:} Là điểm đến giá rẻ, nguồn cung dồi dào (đặc biệt là căn hộ nguyên căn). Tuy nhiên, tỷ lệ lấp đầy thấp là một thách thức lớn cho các chủ nhà.
-    \item \textbf{Tính mùa vụ:} Rất rõ rệt. Mùa cao điểm là cuối năm (tháng 12), giá và lượng khách giảm mạnh khi bước vào mùa hè (tháng 6).
-    \item \textbf{So sánh khu vực:} Taipei cho thấy một thị trường hiệu quả hơn với tỷ lệ lấp đầy cao gấp đôi Bangkok, dù giá phòng cao hơn.
-\end{enumerate}
-
-\subsection{Giới hạn và Đề xuất}
 \begin{itemize}
-    \item \textbf{Giới hạn:} Dữ liệu \texttt{availability\_365} không phân biệt được giữa "đã được đặt" và "chủ nhà khóa lịch", dẫn đến sai số trong tính toán Occupancy Rate.
-    \item \textbf{Đề xuất:} Cần kết hợp thêm dữ liệu review để lọc ra các booking thực tế chính xác hơn. Nên mở rộng phân tích thêm các yếu tố như tiện nghi (amenities) ảnh hưởng thế nào đến giá.
+    \item \textbf{Tính mùa vụ:} Bangkok chịu ảnh hưởng mạnh mẽ của tính mùa vụ, với sự chênh lệch lớn về giá và tỷ lệ lấp đầy giữa tháng 12 và tháng 6.
+    \item \textbf{Phân khúc giá:} Bangkok là điểm đến có chi phí hợp lý nhất trong 3 thành phố, thu hút lượng khách lớn (thể hiện qua Occupancy Rate cao vào mùa cao điểm).
+    \item \textbf{Chất lượng dữ liệu:} Dữ liệu Bangkok và Taipei khá sạch, trong khi Singapore cần xử lý nhiều vấn đề về giá trị thiếu và ngoại lai.
+\end{itemize}
+
+\subsection{Hạn chế và Đề xuất}
+\begin{itemize}
+    \item \textbf{Hạn chế:} 
+    \begin{itemize}
+        \item Dữ liệu chỉ là các snapshot tại một thời điểm, có thể không phản ánh chính xác biến động hàng ngày.
+        \item Việc điền khuyết giá (imputation) có thể làm giảm độ chính xác của phân tích giá tại Singapore.
+        \item \textbf{Kích thước mẫu Taipei:} Do vấn đề không đồng bộ dữ liệu địa lý, số lượng listing chi tiết của Taipei rất thấp (~140), làm giảm độ tin cậy thống kê của các chỉ số so sánh cho thành phố này.
+    \end{itemize}
+    \item \textbf{Đề xuất:} Cần thu thập thêm dữ liệu lịch sử liên tục để phân tích chuỗi thời gian chính xác hơn. Nên tích hợp thêm dữ liệu về sự kiện/lễ hội địa phương để giải thích các biến động bất thường.
 \end{itemize}
 
 \end{document}
