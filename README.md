@@ -147,17 +147,20 @@ Dữ liệu địa lý (tọa độ ranh giới) để vẽ bản đồ.
 .
 ├── figures
 │   ├── BangKok
-│   │   ├── 10_kpi_dashboard.pdf
-│   │   ├── 11_reviews_per_month.pdf
+│   │   ├── 10_top5_heatmap.pdf
+│   │   ├── 11_price_vs_occupancy.pdf
+│   │   ├── 12_kpi_dashboard.pdf
 │   │   ├── 1_median_price_trend.pdf
-│   │   ├── 2_occupancy_rate_trend.pdf
+│   │   ├── 2_price_by_room_type.pdf
 │   │   ├── 3_active_listings_trend.pdf
-│   │   ├── 4_price_by_room_type.pdf
-│   │   ├── 5_room_type_distribution.pdf
-│   │   ├── 6_top2_neighbourhoods.pdf
-│   │   ├── 7_top5_comparison.pdf
-│   │   ├── 8_top5_heatmap.pdf
-│   │   └── 9_price_vs_occupancy.pdf
+│   │   ├── 4_room_type_distribution.pdf
+│   │   ├── 5_multi_host_rate.pdf
+│   │   ├── 6_occupancy_rate_trend.pdf
+│   │   ├── 7_occupancy_rate_trend_by_month.pdf
+│   │   ├── 8_reviews_per_month.pdf
+│   │   ├── 9_top5_comparison.pdf
+│   │   ├── bangkok_heatmap_by_price.html
+│   │   └── heatmap_bangkok.pdf
 │   ├── Compare
 │   │   ├── Bangkok_Singapore
 │   │   │   ├── 1_price_comparison.pdf
@@ -183,18 +186,24 @@ Dữ liệu địa lý (tọa độ ranh giới) để vẽ bản đồ.
 │   │   ├── 6_occupancy_rate_trend.pdf
 │   │   ├── 7_occupancy_rate_trend_by_month.pdf
 │   │   ├── 8_reviews_per_month.pdf
-│   │   └── 9_top5_comparison.pdf
+│   │   ├── 9_top5_comparison.pdf
+│   │   ├── heatmap_singapore.pdf
+│   │   └── singapore_heatmap_by_price.html
 │   └── Taipei
-│       ├── 10_reviews_per_month.pdf
+│       ├── 10_top5_heatmap.pdf
+│       ├── 11_price_vs_occupancy.pdf
+│       ├── 12_kpi_dashboard.pdf
 │       ├── 1_median_price_trend.pdf
-│       ├── 2_occupancy_rate_trend.pdf
+│       ├── 2_price_by_room_type.pdf
 │       ├── 3_active_listings_trend.pdf
-│       ├── 4_price_by_room_type.pdf
-│       ├── 5_room_type_distribution.pdf
-│       ├── 6_top5_heatmap.pdf
-│       ├── 7_top5_comparison.pdf
-│       ├── 8_price_vs_occupancy.pdf
-│       └── 9_kpi_dashboard.pdf
+│       ├── 4_room_type_distribution.pdf
+│       ├── 5_multi_host_rate.pdf
+│       ├── 6_occupancy_rate_trend.pdf
+│       ├── 7_occupancy_rate_trend_by_month.pdf
+│       ├── 8_reviews_per_month.pdf
+│       ├── 9_top5_comparison.pdf
+│       ├── heatmap_taipei.pdf
+│       └── taipei_heatmap_by_price.html
 ├── processed
 │   ├── clean-data
 │   │   ├── BangkokProcessed
@@ -296,11 +305,14 @@ Dữ liệu địa lý (tọa độ ranh giới) để vẽ bản đồ.
 │   │   │   ├── bangkok_active_listings.csv
 │   │   │   ├── bangkok_kpi_summary.csv
 │   │   │   ├── bangkok_median_price.csv
+│   │   │   ├── bangkok_multi_host_rate.csv
+│   │   │   ├── bangkok_occupancy_by_month.csv
 │   │   │   ├── bangkok_occupancy_rate.csv
 │   │   │   ├── bangkok_price_by_room_type.csv
 │   │   │   ├── bangkok_reviews_per_month.csv
 │   │   │   ├── bangkok_room_type_distribution.csv
-│   │   │   └── bangkok_top5_neighbourhoods.csv
+│   │   │   ├── bangkok_top5_neighbourhoods.csv
+│   │   │   └── kepler_heatmap.csv
 │   │   ├── Singapore
 │   │   │   ├── kepler_heatmap.csv
 │   │   │   ├── singapore_active_listings.csv
@@ -314,9 +326,12 @@ Dữ liệu địa lý (tọa độ ranh giới) để vẽ bản đồ.
 │   │   │   ├── singapore_room_type_distribution.csv
 │   │   │   └── singapore_top5_neighbourhoods.csv
 │   │   └── Taipei
+│   │       ├── kepler_heatmap.csv
 │   │       ├── taipei_active_listings.csv
 │   │       ├── taipei_kpi_summary.csv
 │   │       ├── taipei_median_price.csv
+│   │       ├── taipei_multi_host_rate.csv
+│   │       ├── taipei_occupancy_by_month.csv
 │   │       ├── taipei_occupancy_rate.csv
 │   │       ├── taipei_price_by_room_type.csv
 │   │       ├── taipei_reviews_per_month.csv
@@ -413,7 +428,15 @@ Dữ liệu địa lý (tọa độ ranh giới) để vẽ bản đồ.
 │   ├── bangkok_singapore_comparison.csv
 │   ├── bangkok_taipei_comparison.csv
 │   ├── LaTeX_reqort
-│   │   └── Reports.tex
+│   │   ├── Reports.aux
+│   │   ├── Reports.fdb_latexmk
+│   │   ├── Reports.fls
+│   │   ├── Reports.log
+│   │   ├── Reports.out
+│   │   ├── Reports.pdf
+│   │   ├── Reports.synctex.gz
+│   │   ├── Reports.tex
+│   │   └── Reports.toc
 │   ├── qa_summary.csv
 │   ├── sg_qa_summary.csv
 │   └── tp_qa_summary.csv
@@ -451,27 +474,22 @@ Dữ liệu địa lý (tọa độ ranh giới) để vẽ bản đồ.
     │   │   ├── explore_raw_databangkok_25 December 2025.ipynb
     │   │   └── README.md
     │   ├── KPI
-    │   │   ├── Bangkok_Kpi.ipynb
-    │   │   └── README.md
+    │   │   └── bk_kpi_calculation.ipynb
     │   ├── run_19_03_2025.py
     │   ├── run_24_06_2025.py
     │   ├── run_25_12_2024.py
     │   ├── run_kpi.py
     │   ├── run_visualization.py
     │   └── Visualization
-    │       ├── BangKok_Visualization_19 March, 2025.ipynb
-    │       ├── BangKok_Visualization_24 June, 2025.ipynb
-    │       ├── Bangkok_Visualization_25 December, 2025.ipynb
-    │       ├── Bangkok_Visualization.ipynb
-    │       └── README.md
+    │       ├── heatmap.ipynb
+    │       └── visualization.ipynb
     ├── CompareBangkokSingapore
     │   ├── Bangkok_Singapore.ipynb
     │   └── README.md
     ├── CompareBangKokTaipei
     │   ├── Bangkok_Taipei.ipynb
     │   └── README.md
-    ├── data_processing_backup.ipynb
-    ├── explore_raw_data.ipynb
+    ├── Kepler.py
     ├── README.md
     ├── Singapore
     │   ├── 21 March, 2025
@@ -514,52 +532,49 @@ Dữ liệu địa lý (tọa độ ranh giới) để vẽ bản đồ.
     │   ├── run_28_12_2024.py
     │   ├── run_kpi.py
     │   ├── run_visualization.py
-    │   └── visualization_code
-    │       └── visualization.ipynb
-    ├── summary_kpi.ipynb
-    ├── Taipei
-    │   ├── 28 March, 2025
-    │   │   ├── data_processing_taipei_calendar.ipynb
-    │   │   ├── data_processing_taipei_listings_gz.ipynb
-    │   │   ├── data_processing_taipei_listings.ipynb
-    │   │   ├── data_processing_taipei_neighbourhoods_geojson.ipynb
-    │   │   ├── data_processing_taipei_neighbourhoods.ipynb
-    │   │   ├── data_processing_taipei_reviews_gz.ipynb
-    │   │   ├── data_processing_taipei_reviews.ipynb
-    │   │   └── explore_raw_datataipei_28 March 2025.ipynb
-    │   ├── 29 June, 2025
-    │   │   ├── data_processing_taipei_calendar.ipynb
-    │   │   ├── data_processing_taipei_listings_gz.ipynb
-    │   │   ├── data_processing_taipei_listings.ipynb
-    │   │   ├── data_processing_taipei_neighbourhoods_geojson.ipynb
-    │   │   ├── data_processing_taipei_neighbourhoods.ipynb
-    │   │   ├── data_processing_taipei_reviews_gz.ipynb
-    │   │   ├── data_processing_taipei_reviews.ipynb
-    │   │   └── explore_raw_datataipei_29 June 2025.ipynb
-    │   ├── 31 December, 2024
-    │   │   ├── data_processing_taipei_calendar.ipynb
-    │   │   ├── data_processing_taipei_listings_gz.ipynb
-    │   │   ├── data_processing_taipei_listings.ipynb
-    │   │   ├── data_processing_taipei_neighbourhoods_geojson.ipynb
-    │   │   ├── data_processing_taipei_neighbourhoods.ipynb
-    │   │   ├── data_processing_taipei_reviews_gz.ipynb
-    │   │   ├── data_processing_taipei_reviews.ipynb
-    │   │   └── explore_raw_datataipei_31 December 2024.ipynb
-    │   ├── KPI
-    │   │   ├── README.md
-    │   │   └── Taipei_Kpi.ipynb
-    │   ├── run_28_03_2025.py
-    │   ├── run_29_06_2025.py
-    │   ├── run_31_12_2024.py
-    │   ├── run_kpi.py
-    │   ├── run_visualization.py
     │   └── Visualization
-    │       ├── README.md
-    │       └── Taipei_Visualization.ipynb
-    └── visualization.ipynb
+    │       ├── heatmap.ipynb
+    │       └── visualization.ipynb
+    └── Taipei
+        ├── 28 March, 2025
+        │   ├── data_processing_taipei_calendar.ipynb
+        │   ├── data_processing_taipei_listings_gz.ipynb
+        │   ├── data_processing_taipei_listings.ipynb
+        │   ├── data_processing_taipei_neighbourhoods_geojson.ipynb
+        │   ├── data_processing_taipei_neighbourhoods.ipynb
+        │   ├── data_processing_taipei_reviews_gz.ipynb
+        │   ├── data_processing_taipei_reviews.ipynb
+        │   └── explore_raw_datataipei_28 March 2025.ipynb
+        ├── 29 June, 2025
+        │   ├── data_processing_taipei_calendar.ipynb
+        │   ├── data_processing_taipei_listings_gz.ipynb
+        │   ├── data_processing_taipei_listings.ipynb
+        │   ├── data_processing_taipei_neighbourhoods_geojson.ipynb
+        │   ├── data_processing_taipei_neighbourhoods.ipynb
+        │   ├── data_processing_taipei_reviews_gz.ipynb
+        │   ├── data_processing_taipei_reviews.ipynb
+        │   └── explore_raw_datataipei_29 June 2025.ipynb
+        ├── 31 December, 2024
+        │   ├── data_processing_taipei_calendar.ipynb
+        │   ├── data_processing_taipei_listings_gz.ipynb
+        │   ├── data_processing_taipei_listings.ipynb
+        │   ├── data_processing_taipei_neighbourhoods_geojson.ipynb
+        │   ├── data_processing_taipei_neighbourhoods.ipynb
+        │   ├── data_processing_taipei_reviews_gz.ipynb
+        │   ├── data_processing_taipei_reviews.ipynb
+        │   └── explore_raw_datataipei_31 December 2024.ipynb
+        ├── KPI
+        │   └── tp_kpi_calculation.ipynb
+        ├── run_28_03_2025.py
+        ├── run_29_06_2025.py
+        ├── run_31_12_2024.py
+        ├── run_kpi.py
+        ├── run_visualization.py
+        └── Visualization
+            ├── heatmap.ipynb
+            └── visualization.ipynb
 
-65 directories, 348 files
-
+65 directories, 364 files
 ---
 ```
 
@@ -601,6 +616,7 @@ pip install -r requirements.txt
 - `matplotlib` - Vẽ biểu đồ
 - `seaborn` - Visualization nâng cao
 - `scikit-learn` - Machine learning (tùy chọn)
+- `keplergl`
 
 ### Bước 4: Cài đặt Jupyter Notebook (nếu chưa có)
 
@@ -657,6 +673,12 @@ python run_kpi.py
 
 ```bash
 python run_visualization.py
+```
+
+### 1.4. Heatmap
+```bash
+cd src
+python Kepler.py
 ```
 
 **Output:**
