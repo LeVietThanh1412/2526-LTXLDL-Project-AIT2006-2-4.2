@@ -1,67 +1,67 @@
-qa_flag,qa_reason,count,percentage,city,snapshot_date,file_type
-PASS,,55,100.0,Singapore,21-03-2025,neighbourhoods.csv
-PASS,,47,85.45,Singapore,21-03-2025,neighbourhood_json.csv
-WARNING,multipolygon_to_polygon,8,14.55,Singapore,21-03-2025,neighbourhood_json.csv
-PASS,,2441,68.95,Singapore,21-03-2025,listings.csv
-WARNING,price_null,879,24.83,Singapore,21-03-2025,listings.csv
-WARNING,price_too_high,219,6.19,Singapore,21-03-2025,listings.csv
-WARNING,price_zero_or_negative,1,0.03,Singapore,21-03-2025,listings.csv
-PASS,,2492,70.4,Singapore,21-03-2025,listings_gz.csv
-WARNING,price_null,879,24.83,Singapore,21-03-2025,listings_gz.csv
-WARNING,price_outlier,169,4.77,Singapore,21-03-2025,listings_gz.csv
-PASS,,38425,100.0,Singapore,21-03-2025,reviews.csv
-PASS,,38425,100.0,Singapore,21-03-2025,reviews_gz.csv
-FAIL,logical_error,7643,0.59,Singapore,21-03-2025,calendar.csv
-FAIL,price_outlier;logical_error,53,0.0,Singapore,21-03-2025,calendar.csv
-PASS,,1190725,92.38,Singapore,21-03-2025,calendar.csv
-WARNING,maximum_nights_outlier,5475,0.42,Singapore,21-03-2025,calendar.csv
-WARNING,minimum_nights_outlier,9177,0.71,Singapore,21-03-2025,calendar.csv
-WARNING,minimum_nights_outlier;price_outlier,1095,0.08,Singapore,21-03-2025,calendar.csv
-WARNING,price_outlier,74772,5.8,Singapore,21-03-2025,calendar.csv
-PASS,,55,100.0,Singapore,25-06-2025,neighbourhoods.csv
-PASS,,47,85.45,Singapore,25-06-2025,neighbourhood_json.csv
-WARNING,multipolygon_to_polygon,8,14.55,Singapore,25-06-2025,neighbourhood_json.csv
-PASS,,2463,67.31,Singapore,25-06-2025,listings.csv
-WARNING,price_null,994,27.17,Singapore,25-06-2025,listings.csv
-WARNING,price_too_high,202,5.52,Singapore,25-06-2025,listings.csv
-PASS,,2483,67.86,Singapore,25-06-2025,listings_gz.csv
-WARNING,price_null,994,27.17,Singapore,25-06-2025,listings_gz.csv
-WARNING,price_outlier,182,4.97,Singapore,25-06-2025,listings_gz.csv
-PASS,,37904,100.0,Singapore,25-06-2025,reviews.csv
-PASS,,37904,100.0,Singapore,25-06-2025,reviews_gz.csv
-FAIL,logical_error,2124,0.16,Singapore,25-06-2025,calendar.csv
-PASS,,1317351,98.64,Singapore,25-06-2025,calendar.csv
-WARNING,maximum_nights_outlier,5475,0.41,Singapore,25-06-2025,calendar.csv
-WARNING,minimum_nights_outlier,10585,0.79,Singapore,25-06-2025,calendar.csv
-PASS,,55,100.0,Singapore,28-09-2025,neighbourhoods.csv
-PASS,,47,85.45,Singapore,28-09-2025,neighbourhood_json.csv
-WARNING,multipolygon_to_polygon,8,14.55,Singapore,28-09-2025,neighbourhood_json.csv
-PASS,,2419,65.5,Singapore,28-09-2025,listings.csv
-WARNING,price_null,1050,28.43,Singapore,28-09-2025,listings.csv
-WARNING,price_too_high,224,6.07,Singapore,28-09-2025,listings.csv
-PASS,,2485,67.29,Singapore,28-09-2025,listings_gz.csv
-WARNING,price_null,1050,28.43,Singapore,28-09-2025,listings_gz.csv
-WARNING,price_outlier,158,4.28,Singapore,28-09-2025,listings_gz.csv
-PASS,,38350,100.0,Singapore,28-09-2025,reviews.csv
-PASS,,38350,100.0,Singapore,28-09-2025,reviews_gz.csv
-FAIL,logical_error,1108,0.08,Singapore,28-09-2025,calendar.csv
-PASS,,1329682,98.65,Singapore,28-09-2025,calendar.csv
-WARNING,maximum_nights_outlier,5475,0.41,Singapore,28-09-2025,calendar.csv
-WARNING,minimum_nights_outlier,11680,0.87,Singapore,28-09-2025,calendar.csv
-PASS,,55,100.0,Singapore,28-12-2024,neighbourhoods.csv
-PASS,,47,85.45,Singapore,28-12-2024,neighbourhood_json.csv
-WARNING,multipolygon_to_polygon,8,14.55,Singapore,28-12-2024,neighbourhood_json.csv
-PASS,,2422,70.26,Singapore,28-12-2024,listings.csv
-WARNING,price_null,791,22.95,Singapore,28-12-2024,listings.csv
-WARNING,price_too_high,234,6.79,Singapore,28-12-2024,listings.csv
-PASS,,2475,71.8,Singapore,28-12-2024,listings_gz.csv
-WARNING,price_null,791,22.95,Singapore,28-12-2024,listings_gz.csv
-WARNING,price_outlier,181,5.25,Singapore,28-12-2024,listings_gz.csv
-PASS,,37961,100.0,Singapore,28-12-2024,reviews.csv
-PASS,,37961,100.0,Singapore,28-12-2024,reviews_gz.csv
-FAIL,logical_error,9022,0.72,Singapore,28-12-2024,calendar.csv
-PASS,,1158795,92.17,Singapore,28-12-2024,calendar.csv
-WARNING,maximum_nights_outlier,4015,0.32,Singapore,28-12-2024,calendar.csv
-WARNING,minimum_nights_outlier,9542,0.76,Singapore,28-12-2024,calendar.csv
-WARNING,minimum_nights_outlier;price_outlier,1095,0.09,Singapore,28-12-2024,calendar.csv
-WARNING,price_outlier,74804,5.95,Singapore,28-12-2024,calendar.csv
+qa_flag, qa_reason                           , count  , percentage, city     , snapshot_date, file_type
+PASS   ,                                     ,      55,     100.0 , Singapore, 21-03-2025   , neighbourhoods.csv
+PASS   ,                                     ,      47,      85.45, Singapore, 21-03-2025   , neighbourhood_json.csv
+WARNING, multipolygon_to_polygon             ,       8,      14.55, Singapore, 21-03-2025   , neighbourhood_json.csv
+PASS   ,                                     ,    2441,      68.95, Singapore, 21-03-2025   , listings.csv
+WARNING, price_null                          ,     879,      24.83, Singapore, 21-03-2025   , listings.csv
+WARNING, price_too_high                      ,     219,       6.19, Singapore, 21-03-2025   , listings.csv
+WARNING, price_zero_or_negative              ,       1,       0.03, Singapore, 21-03-2025   , listings.csv
+PASS   ,                                     ,    2492,      70.4 , Singapore, 21-03-2025   , listings_gz.csv
+WARNING, price_null                          ,     879,      24.83, Singapore, 21-03-2025   , listings_gz.csv
+WARNING, price_outlier                       ,     169,       4.77, Singapore, 21-03-2025   , listings_gz.csv
+PASS   ,                                     ,   38425,     100.0 , Singapore, 21-03-2025   , reviews.csv
+PASS   ,                                     ,   38425,     100.0 , Singapore, 21-03-2025   , reviews_gz.csv
+FAIL   , logical_error                       ,    7643,       0.59, Singapore, 21-03-2025   , calendar.csv
+FAIL   , price_outlier;logical_error         ,      53,       0.0 , Singapore, 21-03-2025   , calendar.csv
+PASS   ,                                     , 1190725,      92.38, Singapore, 21-03-2025   , calendar.csv
+WARNING, maximum_nights_outlier              ,    5475,       0.42, Singapore, 21-03-2025   , calendar.csv
+WARNING, minimum_nights_outlier              ,    9177,       0.71, Singapore, 21-03-2025   , calendar.csv
+WARNING, minimum_nights_outlier;price_outlier,    1095,       0.08, Singapore, 21-03-2025   , calendar.csv
+WARNING, price_outlier                       ,   74772,       5.8 , Singapore, 21-03-2025   , calendar.csv
+PASS   ,                                     ,      55,     100.0 , Singapore, 25-06-2025   , neighbourhoods.csv
+PASS   ,                                     ,      47,      85.45, Singapore, 25-06-2025   , neighbourhood_json.csv
+WARNING, multipolygon_to_polygon             ,       8,      14.55, Singapore, 25-06-2025   , neighbourhood_json.csv
+PASS   ,                                     ,    2463,      67.31, Singapore, 25-06-2025   , listings.csv
+WARNING, price_null                          ,     994,      27.17, Singapore, 25-06-2025   , listings.csv
+WARNING, price_too_high                      ,     202,       5.52, Singapore, 25-06-2025   , listings.csv
+PASS   ,                                     ,    2483,      67.86, Singapore, 25-06-2025   , listings_gz.csv
+WARNING, price_null                          ,     994,      27.17, Singapore, 25-06-2025   , listings_gz.csv
+WARNING, price_outlier                       ,     182,       4.97, Singapore, 25-06-2025   , listings_gz.csv
+PASS   ,                                     ,   37904,     100.0 , Singapore, 25-06-2025   , reviews.csv
+PASS   ,                                     ,   37904,     100.0 , Singapore, 25-06-2025   , reviews_gz.csv
+FAIL   , logical_error                       ,    2124,       0.16, Singapore, 25-06-2025   , calendar.csv
+PASS   ,                                     , 1317351,      98.64, Singapore, 25-06-2025   , calendar.csv
+WARNING, maximum_nights_outlier              ,    5475,       0.41, Singapore, 25-06-2025   , calendar.csv
+WARNING, minimum_nights_outlier              ,   10585,       0.79, Singapore, 25-06-2025   , calendar.csv
+PASS   ,                                     ,      55,     100.0 , Singapore, 28-09-2025   , neighbourhoods.csv
+PASS   ,                                     ,      47,      85.45, Singapore, 28-09-2025   , neighbourhood_json.csv
+WARNING, multipolygon_to_polygon             ,       8,      14.55, Singapore, 28-09-2025   , neighbourhood_json.csv
+PASS   ,                                     ,    2419,      65.5 , Singapore, 28-09-2025   , listings.csv
+WARNING, price_null                          ,    1050,      28.43, Singapore, 28-09-2025   , listings.csv
+WARNING, price_too_high                      ,     224,       6.07, Singapore, 28-09-2025   , listings.csv
+PASS   ,                                     ,    2485,      67.29, Singapore, 28-09-2025   , listings_gz.csv
+WARNING, price_null                          ,    1050,      28.43, Singapore, 28-09-2025   , listings_gz.csv
+WARNING, price_outlier                       ,     158,       4.28, Singapore, 28-09-2025   , listings_gz.csv
+PASS   ,                                     ,   38350,     100.0 , Singapore, 28-09-2025   , reviews.csv
+PASS   ,                                     ,   38350,     100.0 , Singapore, 28-09-2025   , reviews_gz.csv
+FAIL   , logical_error                       ,    1108,       0.08, Singapore, 28-09-2025   , calendar.csv
+PASS   ,                                     , 1329682,      98.65, Singapore, 28-09-2025   , calendar.csv
+WARNING, maximum_nights_outlier              ,    5475,       0.41, Singapore, 28-09-2025   , calendar.csv
+WARNING, minimum_nights_outlier              ,   11680,       0.87, Singapore, 28-09-2025   , calendar.csv
+PASS   ,                                     ,      55,     100.0 , Singapore, 28-12-2024   , neighbourhoods.csv
+PASS   ,                                     ,      47,      85.45, Singapore, 28-12-2024   , neighbourhood_json.csv
+WARNING, multipolygon_to_polygon             ,       8,      14.55, Singapore, 28-12-2024   , neighbourhood_json.csv
+PASS   ,                                     ,    2422,      70.26, Singapore, 28-12-2024   , listings.csv
+WARNING, price_null                          ,     791,      22.95, Singapore, 28-12-2024   , listings.csv
+WARNING, price_too_high                      ,     234,       6.79, Singapore, 28-12-2024   , listings.csv
+PASS   ,                                     ,    2475,      71.8 , Singapore, 28-12-2024   , listings_gz.csv
+WARNING, price_null                          ,     791,      22.95, Singapore, 28-12-2024   , listings_gz.csv
+WARNING, price_outlier                       ,     181,       5.25, Singapore, 28-12-2024   , listings_gz.csv
+PASS   ,                                     ,   37961,     100.0 , Singapore, 28-12-2024   , reviews.csv
+PASS   ,                                     ,   37961,     100.0 , Singapore, 28-12-2024   , reviews_gz.csv
+FAIL   , logical_error                       ,    9022,       0.72, Singapore, 28-12-2024   , calendar.csv
+PASS   ,                                     , 1158795,      92.17, Singapore, 28-12-2024   , calendar.csv
+WARNING, maximum_nights_outlier              ,    4015,       0.32, Singapore, 28-12-2024   , calendar.csv
+WARNING, minimum_nights_outlier              ,    9542,       0.76, Singapore, 28-12-2024   , calendar.csv
+WARNING, minimum_nights_outlier;price_outlier,    1095,       0.09, Singapore, 28-12-2024   , calendar.csv
+WARNING, price_outlier                       ,   74804,       5.95, Singapore, 28-12-2024   , calendar.csv
