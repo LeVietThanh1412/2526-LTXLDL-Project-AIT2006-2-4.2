@@ -145,63 +145,10 @@ Dữ liệu địa lý (tọa độ ranh giới) để vẽ bản đồ.
 
 ```bash
 .
-├── README.md                          # File này - Hướng dẫn tổng quan
-├── requirements.txt                   # Thư viện Python cần cài đặt
-│
-├── raw/                              # DỮ LIỆU GỐC (KHÔNG THAY ĐỔI)
-│   ├── Bangkok/
-│   │   ├── 25 December, 2024/        # Snapshot 1
-│   │   │   ├── listings.csv
-│   │   │   ├── listings.csv.gz
-│   │   │   ├── calendar.csv.gz
-│   │   │   ├── reviews.csv
-│   │   │   ├── reviews.csv.gz
-│   │   │   ├── neighbourhoods.csv
-│   │   │   └── neighbourhoods.geojson
-│   │   ├── 19 March, 2025/           # Snapshot 2
-│   │   └── 24 June, 2025/            # Snapshot 3
-│   ├── Singapore/
-│   │   ├── 28 December, 2024/
-│   │   ├── 21 March, 2025/
-│   │   ├── 25 June, 2025/
-│   │   └── 28 September, 2025/
-│   └── Taipei/
-│       ├── 31 December, 2024/
-│       ├── 28 March, 2025/
-│       └── 29 June, 2025/
-│
-├── processed/                        # DỮ LIỆU ĐÃ XỬ LÝ
-│   ├── clean-data/                   # Dữ liệu sau khi làm sạch
-│   │   ├── BangkokProcessed/
-│   │   │   ├── 25 December, 2024/
-│   │   │   │   ├── listings.csv
-│   │   │   │   ├── listings_gz.csv
-│   │   │   │   ├── calendar.csv
-│   │   │   │   ├── reviews.csv
-│   │   │   │   ├── reviews_gz.csv
-│   │   │   │   ├── neighbourhoods.csv
-│   │   │   │   ├── neighbourhoods_attributes.csv
-│   │   │   │   └── neighbourhoods.geojson
-│   │   │   ├── 19 March, 2025/
-│   │   │   └── 24 June, 2025/
-│   │   ├── SingaporeProcessed/
-│   │   └── TaipeiProcessed/
-│   │
-│   └── kpi/                          # KẾT QUẢ TÍNH TOÁN KPI
-│       ├── BangKok/
-│       │   ├── bangkok_kpi_summary.csv          # Tổng hợp tất cả KPI
-│       │   ├── bangkok_median_price.csv         # Giá trung vị
-│       │   ├── bangkok_occupancy_rate.csv       # Tỷ lệ đặt phòng
-│       │   ├── bangkok_active_listings.csv      # % phòng hoạt động
-│       │   ├── bangkok_reviews_per_month.csv    # Reviews/tháng
-│       │   ├── bangkok_price_by_room_type.csv   # Giá theo loại phòng
-│       │   ├── bangkok_room_type_distribution.csv
-│       │   └── bangkok_top5_neighbourhoods.csv
-│       ├── Singapore/
-│       └── Taipei/
-│
-├── figures/                          # HÌNH ẢNH TRỰC QUAN (PDF)
-│   ├── BangKok/
+├── figures
+│   ├── BangKok
+│   │   ├── 10_kpi_dashboard.pdf
+│   │   ├── 11_reviews_per_month.pdf
 │   │   ├── 1_median_price_trend.pdf
 │   │   ├── 2_occupancy_rate_trend.pdf
 │   │   ├── 3_active_listings_trend.pdf
@@ -210,382 +157,856 @@ Dữ liệu địa lý (tọa độ ranh giới) để vẽ bản đồ.
 │   │   ├── 6_top2_neighbourhoods.pdf
 │   │   ├── 7_top5_comparison.pdf
 │   │   ├── 8_top5_heatmap.pdf
-│   │   ├── 9_price_vs_occupancy.pdf
-│   │   ├── 10_kpi_dashboard.pdf
-│   │   └── 11_reviews_per_month.pdf
-│   ├── Taipei/
-│   │   └── (10 PDF charts tương tự Bangkok)
-│   └── Compare/
-│       ├── Bangkok_Taipei/
-│       │   ├── 1_price_comparison.pdf
-│       │   ├── 2_occupancy_comparison.pdf
-│       │   ├── 3_active_listings_comparison.pdf
-│       │   ├── 4_kpi_dashboard.pdf
-│       │   └── 5_grouped_bar_comparison.pdf
-│       └── Bangkok_Singapore/
-│           └── (5 PDF comparison charts)
-│
-├── reports/                          # BÁO CÁO CSV
-│   ├── qa_summary.csv                # Báo cáo QA cho Bangkok
-│   ├── sg_qa_summary.csv             # Báo cáo QA cho Singapore
-│   ├── tp_qa_summary.csv             # Báo cáo QA cho Taipei
-│   └── bangkok_taipei_comparison.csv # Bảng so sánh Bangkok vs Taipei
-│
-└── src/                              # MÃ NGUỒN (JUPYTER NOTEBOOKS)
-    ├── Bangkok/
-    │   ├── 25 December, 2024/
-    │   │   ├── data_processing_bangkok_listings.ipynb
-    │   │   ├── data_processing_bangkok_listings_gz.ipynb
+│   │   └── 9_price_vs_occupancy.pdf
+│   ├── Compare
+│   │   ├── Bangkok_Singapore
+│   │   │   ├── 1_price_comparison.pdf
+│   │   │   ├── 2_occupancy_comparison.pdf
+│   │   │   ├── 3_active_listings_comparison.pdf
+│   │   │   ├── 4_kpi_dashboard.pdf
+│   │   │   └── 5_grouped_bar_comparison.pdf
+│   │   └── Bangkok_Taipei
+│   │       ├── 1_price_comparison.pdf
+│   │       ├── 2_occupancy_comparison.pdf
+│   │       ├── 3_active_listings_comparison.pdf
+│   │       └── 4_kpi_dashboard.pdf
+│   ├── README.md
+│   ├── Singapore
+│   │   ├── 10_top5_heatmap.pdf
+│   │   ├── 11_price_vs_occupancy.pdf
+│   │   ├── 12_kpi_dashboard.pdf
+│   │   ├── 1_median_price_trend.pdf
+│   │   ├── 2_price_by_room_type.pdf
+│   │   ├── 3_active_listings_trend.pdf
+│   │   ├── 4_room_type_distribution.pdf
+│   │   ├── 5_multi_host_rate.pdf
+│   │   ├── 6_occupancy_rate_trend.pdf
+│   │   ├── 7_occupancy_rate_trend_by_month.pdf
+│   │   ├── 8_reviews_per_month.pdf
+│   │   └── 9_top5_comparison.pdf
+│   └── Taipei
+│       ├── 10_reviews_per_month.pdf
+│       ├── 1_median_price_trend.pdf
+│       ├── 2_occupancy_rate_trend.pdf
+│       ├── 3_active_listings_trend.pdf
+│       ├── 4_price_by_room_type.pdf
+│       ├── 5_room_type_distribution.pdf
+│       ├── 6_top5_heatmap.pdf
+│       ├── 7_top5_comparison.pdf
+│       ├── 8_price_vs_occupancy.pdf
+│       └── 9_kpi_dashboard.pdf
+├── processed
+│   ├── clean-data
+│   │   ├── BangkokProcessed
+│   │   │   ├── 19 March, 2025
+│   │   │   │   ├── calendar.csv
+│   │   │   │   ├── listings.csv
+│   │   │   │   ├── listings_gz.csv
+│   │   │   │   ├── neighbourhoods_attributes.csv
+│   │   │   │   ├── neighbourhoods.csv
+│   │   │   │   ├── neighbourhoods.geojson
+│   │   │   │   ├── reviews.csv
+│   │   │   │   └── reviews_gz.csv
+│   │   │   ├── 24 June, 2025
+│   │   │   │   ├── calendar.csv
+│   │   │   │   ├── listings.csv
+│   │   │   │   ├── listings_gz.csv
+│   │   │   │   ├── neighbourhoods_attributes.csv
+│   │   │   │   ├── neighbourhoods.csv
+│   │   │   │   ├── neighbourhoods.geojson
+│   │   │   │   ├── reviews.csv
+│   │   │   │   └── reviews_gz.csv
+│   │   │   └── 25 December, 2024
+│   │   │       ├── calendar.csv
+│   │   │       ├── listings.csv
+│   │   │       ├── listings_gz.csv
+│   │   │       ├── neighbourhoods_attributes.csv
+│   │   │       ├── neighbourhoods.csv
+│   │   │       ├── neighbourhoods.geojson
+│   │   │       ├── reviews.csv
+│   │   │       └── reviews_gz.csv
+│   │   ├── SingaporeProcessed
+│   │   │   ├── 21 March, 2025
+│   │   │   │   ├── calendar.csv
+│   │   │   │   ├── listings.csv
+│   │   │   │   ├── listings_gz.csv
+│   │   │   │   ├── neighbourhoods.csv
+│   │   │   │   ├── neighbourhoods.geojson
+│   │   │   │   ├── neighbourhoods_json.csv
+│   │   │   │   ├── reviews.csv
+│   │   │   │   └── reviews_gz.csv
+│   │   │   ├── 25 June, 2025
+│   │   │   │   ├── calendar.csv
+│   │   │   │   ├── listings.csv
+│   │   │   │   ├── listings_gz.csv
+│   │   │   │   ├── neighbourhoods.csv
+│   │   │   │   ├── neighbourhoods.geojson
+│   │   │   │   ├── neighbourhoods_json.csv
+│   │   │   │   ├── reviews.csv
+│   │   │   │   └── reviews_gz.csv
+│   │   │   ├── 28 December, 2024
+│   │   │   │   ├── calendar.csv
+│   │   │   │   ├── listings.csv
+│   │   │   │   ├── listings_gz.csv
+│   │   │   │   ├── neighbourhoods.csv
+│   │   │   │   ├── neighbourhoods.geojson
+│   │   │   │   ├── neighbourhoods_json.csv
+│   │   │   │   ├── reviews.csv
+│   │   │   │   └── reviews_gz.csv
+│   │   │   └── 28 September, 2025
+│   │   │       ├── calendar.csv
+│   │   │       ├── listings.csv
+│   │   │       ├── listings_gz.csv
+│   │   │       ├── neighbourhoods.csv
+│   │   │       ├── neighbourhoods.geojson
+│   │   │       ├── neighbourhoods_json.csv
+│   │   │       ├── reviews.csv
+│   │   │       └── reviews_gz.csv
+│   │   └── TaipeiProcessed
+│   │       ├── 28 March, 2025
+│   │       │   ├── calendar.csv
+│   │       │   ├── listings.csv
+│   │       │   ├── listings_gz.csv
+│   │       │   ├── neighbourhoods_attributes.csv
+│   │       │   ├── neighbourhoods.csv
+│   │       │   ├── neighbourhoods.geojson
+│   │       │   ├── reviews.csv
+│   │       │   └── reviews_gz.csv
+│   │       ├── 29 June, 2025
+│   │       │   ├── calendar.csv
+│   │       │   ├── listings.csv
+│   │       │   ├── listings_gz.csv
+│   │       │   ├── neighbourhoods_attributes.csv
+│   │       │   ├── neighbourhoods.csv
+│   │       │   ├── neighbourhoods.geojson
+│   │       │   ├── reviews.csv
+│   │       │   └── reviews_gz.csv
+│   │       └── 31 December, 2024
+│   │           ├── calendar.csv
+│   │           ├── listings.csv
+│   │           ├── listings_gz.csv
+│   │           ├── neighbourhoods_attributes.csv
+│   │           ├── neighbourhoods.csv
+│   │           ├── neighbourhoods.geojson
+│   │           ├── reviews.csv
+│   │           └── reviews_gz.csv
+│   ├── CONTRIBUTING.md
+│   ├── kpi
+│   │   ├── BangKok
+│   │   │   ├── bangkok_active_listings.csv
+│   │   │   ├── bangkok_kpi_summary.csv
+│   │   │   ├── bangkok_median_price.csv
+│   │   │   ├── bangkok_occupancy_rate.csv
+│   │   │   ├── bangkok_price_by_room_type.csv
+│   │   │   ├── bangkok_reviews_per_month.csv
+│   │   │   ├── bangkok_room_type_distribution.csv
+│   │   │   └── bangkok_top5_neighbourhoods.csv
+│   │   ├── Singapore
+│   │   │   ├── kepler_heatmap.csv
+│   │   │   ├── singapore_active_listings.csv
+│   │   │   ├── singapore_kpi_summary.csv
+│   │   │   ├── singapore_median_price.csv
+│   │   │   ├── singapore_multi_host_rate.csv
+│   │   │   ├── singapore_occupancy_by_month.csv
+│   │   │   ├── singapore_occupancy_rate.csv
+│   │   │   ├── singapore_price_by_room_type.csv
+│   │   │   ├── singapore_reviews_per_month.csv
+│   │   │   ├── singapore_room_type_distribution.csv
+│   │   │   └── singapore_top5_neighbourhoods.csv
+│   │   └── Taipei
+│   │       ├── taipei_active_listings.csv
+│   │       ├── taipei_kpi_summary.csv
+│   │       ├── taipei_median_price.csv
+│   │       ├── taipei_occupancy_rate.csv
+│   │       ├── taipei_price_by_room_type.csv
+│   │       ├── taipei_reviews_per_month.csv
+│   │       ├── taipei_room_type_distribution.csv
+│   │       └── taipei_top5_neighbourhoods.csv
+│   └── README.md
+├── raw
+│   ├── Bangkok
+│   │   ├── 19 March, 2025
+│   │   │   ├── calendar.csv.gz
+│   │   │   ├── listings.csv
+│   │   │   ├── listings.csv.gz
+│   │   │   ├── neighbourhoods.csv
+│   │   │   ├── neighbourhoods.geojson
+│   │   │   ├── reviews.csv
+│   │   │   └── reviews.csv.gz
+│   │   ├── 24 June, 2025
+│   │   │   ├── calendar.csv.gz
+│   │   │   ├── listings.csv
+│   │   │   ├── listings.csv.gz
+│   │   │   ├── neighbourhoods.csv
+│   │   │   ├── neighbourhoods.geojson
+│   │   │   ├── reviews.csv
+│   │   │   └── reviews.csv.gz
+│   │   └── 25 December, 2024
+│   │       ├── calendar.csv.gz
+│   │       ├── listings.csv
+│   │       ├── listings.csv.gz
+│   │       ├── neighbourhoods.csv
+│   │       ├── neighbourhoods.geojson
+│   │       ├── reviews.csv
+│   │       └── reviews.csv.gz
+│   ├── README.md
+│   ├── Singapore
+│   │   ├── 21 March, 2025
+│   │   │   ├── calendar.csv.gz
+│   │   │   ├── listings.csv
+│   │   │   ├── listings.csv.gz
+│   │   │   ├── neighbourhoods.csv
+│   │   │   ├── neighbourhoods.geojson
+│   │   │   ├── reviews.csv
+│   │   │   └── reviews.csv.gz
+│   │   ├── 25 June, 2025
+│   │   │   ├── calendar.csv.gz
+│   │   │   ├── listings.csv
+│   │   │   ├── listings.csv.gz
+│   │   │   ├── neighbourhoods.csv
+│   │   │   ├── neighbourhoods.geojson
+│   │   │   ├── reviews.csv
+│   │   │   └── reviews.csv.gz
+│   │   ├── 28 December, 2024
+│   │   │   ├── calendar.csv.gz
+│   │   │   ├── listings.csv
+│   │   │   ├── listings.csv.gz
+│   │   │   ├── neighbourhoods.csv
+│   │   │   ├── neighbourhoods.geojson
+│   │   │   ├── reviews.csv
+│   │   │   └── reviews.csv.gz
+│   │   └── 28 September, 2025
+│   │       ├── calendar.csv.gz
+│   │       ├── listings.csv
+│   │       ├── listings.csv.gz
+│   │       ├── neighbourhoods.csv
+│   │       ├── neighbourhoods.geojson
+│   │       ├── reviews.csv
+│   │       └── reviews.csv.gz
+│   └── Taipei
+│       ├── 28 March, 2025
+│       │   ├── calendar.csv.gz
+│       │   ├── listings.csv
+│       │   ├── listings.csv.gz
+│       │   ├── neighbourhoods.csv
+│       │   ├── neighbourhoods.geojson
+│       │   ├── reviews.csv
+│       │   └── reviews.csv.gz
+│       ├── 29 June, 2025
+│       │   ├── calendar.csv.gz
+│       │   ├── listings.csv
+│       │   ├── listings.csv.gz
+│       │   ├── neighbourhoods.csv
+│       │   ├── neighbourhoods.geojson
+│       │   ├── reviews.csv
+│       │   └── reviews.csv.gz
+│       └── 31 December, 2024
+│           ├── calendar.csv.gz
+│           ├── listings.csv
+│           ├── listings.csv.gz
+│           ├── neighbourhoods.csv
+│           ├── neighbourhoods.geojson
+│           ├── reviews.csv
+│           └── reviews.csv.gz
+├── README.md
+├── reports
+│   ├── bangkok_singapore_comparison.csv
+│   ├── bangkok_taipei_comparison.csv
+│   ├── LaTeX_reqort
+│   │   └── Reports.tex
+│   ├── qa_summary.csv
+│   ├── sg_qa_summary.csv
+│   └── tp_qa_summary.csv
+├── requirements.txt
+└── src
+    ├── Bangkok
+    │   ├── 19 March, 2025
     │   │   ├── data_processing_bangkok_calendar.ipynb
-    │   │   ├── data_processing_bangkok_reviews.ipynb
-    │   │   ├── data_processing_bangkok_reviews_gz.ipynb
-    │   │   ├── data_processing_bangkok_neighbourhoods.ipynb
+    │   │   ├── data_processing_bangkok_listings_gz.ipynb
+    │   │   ├── data_processing_bangkok_listings.ipynb
     │   │   ├── data_processing_bangkok_neighbourhoods_geojson.ipynb
-    │   │   └── explore_raw_databangkok_25 December 2025.ipynb
-    │   ├── 19 March, 2025/            # (7 notebooks tương tự)
-    │   ├── 24 June, 2025/             # (7 notebooks tương tự)
-    │   ├── KPI/
-    │   │   ├── Bangkok_Kpi.ipynb      # Tính toán 7 KPIs
+    │   │   ├── data_processing_bangkok_neighbourhoods.ipynb
+    │   │   ├── data_processing_bangkok_reviews_gz.ipynb
+    │   │   ├── data_processing_bangkok_reviews.ipynb
+    │   │   ├── explore_raw_databangkok_19 March 2025.ipynb
     │   │   └── README.md
-    │   └── Visualization/
-    │       ├── Bangkok_Visualization.ipynb    # Tạo 11 charts
+    │   ├── 24 June, 2025
+    │   │   ├── data_processing_bangkok_calendar.ipynb
+    │   │   ├── data_processing_bangkok_listings_gz.ipynb
+    │   │   ├── data_processing_bangkok_listings.ipynb
+    │   │   ├── data_processing_bangkok_neighbourhoods_geojson.ipynb
+    │   │   ├── data_processing_bangkok_neighbourhoods.ipynb
+    │   │   ├── data_processing_bangkok_reviews_gz.ipynb
+    │   │   ├── data_processing_bangkok_reviews.ipynb
+    │   │   ├── explore_raw_databangkok_24 June 2025.ipynb
+    │   │   └── README.md
+    │   ├── 25 December, 2024
+    │   │   ├── data_processing_bangkok_calendar.ipynb
+    │   │   ├── data_processing_bangkok_listings_gz.ipynb
+    │   │   ├── data_processing_bangkok_listings.ipynb
+    │   │   ├── data_processing_bangkok_neighbourhoods_geojson.ipynb
+    │   │   ├── data_processing_bangkok_neighbourhoods.ipynb
+    │   │   ├── data_processing_bangkok_reviews_gz.ipynb
+    │   │   ├── data_processing_bangkok_reviews.ipynb
+    │   │   ├── explore_raw_databangkok_25 December 2025.ipynb
+    │   │   └── README.md
+    │   ├── KPI
+    │   │   ├── Bangkok_Kpi.ipynb
+    │   │   └── README.md
+    │   ├── run_19_03_2025.py
+    │   ├── run_24_06_2025.py
+    │   ├── run_25_12_2024.py
+    │   ├── run_kpi.py
+    │   ├── run_visualization.py
+    │   └── Visualization
+    │       ├── BangKok_Visualization_19 March, 2025.ipynb
+    │       ├── BangKok_Visualization_24 June, 2025.ipynb
+    │       ├── Bangkok_Visualization_25 December, 2025.ipynb
+    │       ├── Bangkok_Visualization.ipynb
     │       └── README.md
-    │
-    ├── Singapore/
-    │   ├── Dec 28th, 2024/
-    │   ├── March 21st, 2025/
-    │   ├── June 25th, 2025/
-    │   └── Sep 28th, 2025/
-    │
-    ├── Taipei/
-    │   ├── 31 December, 2024/
-    │   ├── 28 March, 2025/
-    │   ├── 29 June, 2025/
-    │   ├── KPI/
-    │   └── Visualization/
-    │
-    ├── CompareBangKokTaipei/
-    │   ├── Bangkok_Taipei.ipynb       # So sánh Bangkok vs Taipei
-    │   └── README.md                  # Phân tích chi tiết 3,500+ từ
-    │
-    ├── CompareBangkokSingapore/
+    ├── CompareBangkokSingapore
     │   ├── Bangkok_Singapore.ipynb
     │   └── README.md
-    │
+    ├── CompareBangKokTaipei
+    │   ├── Bangkok_Taipei.ipynb
+    │   └── README.md
     ├── data_processing_backup.ipynb
     ├── explore_raw_data.ipynb
+    ├── README.md
+    ├── Singapore
+    │   ├── 21 March, 2025
+    │   │   ├── data_processing_singapore_calendar.ipynb
+    │   │   ├── data_processing_singapore_listings_gz.ipynb
+    │   │   ├── data_processing_singapore_listings.ipynb
+    │   │   ├── data_processing_singapore_neighbourhoods.ipynb
+    │   │   ├── data_processing_singapore_neighbourhoods_json.ipynb
+    │   │   ├── data_processing_singapore_reviews_gz.ipynb
+    │   │   └── data_processing_singapore_reviews.ipynb
+    │   ├── 25 June, 2025
+    │   │   ├── data_processing_singapore_calendar.ipynb
+    │   │   ├── data_processing_singapore_listings_gz.ipynb
+    │   │   ├── data_processing_singapore_listings.ipynb
+    │   │   ├── data_processing_singapore_neighbourhoods.ipynb
+    │   │   ├── data_processing_singapore_neighbourhoods_json.ipynb
+    │   │   ├── data_processing_singapore_reviews_gz.ipynb
+    │   │   └── data_processing_singapore_reviews.ipynb
+    │   ├── 28 December, 2024
+    │   │   ├── data_processing_singapore_calendar.ipynb
+    │   │   ├── data_processing_singapore_listings_gz.ipynb
+    │   │   ├── data_processing_singapore_listings.ipynb
+    │   │   ├── data_processing_singapore_neighbourhoods.ipynb
+    │   │   ├── data_processing_singapore_neighbourhoods_json.ipynb
+    │   │   ├── data_processing_singapore_reviews_gz.ipynb
+    │   │   └── data_processing_singapore_reviews.ipynb
+    │   ├── 28 September, 2025
+    │   │   ├── data_processing_singapore_calendar.ipynb
+    │   │   ├── data_processing_singapore_listings_gz.ipynb
+    │   │   ├── data_processing_singapore_listings.ipynb
+    │   │   ├── data_processing_singapore_neighbourhoods.ipynb
+    │   │   ├── data_processing_singapore_neighbourhoods_json.ipynb
+    │   │   ├── data_processing_singapore_reviews_gz.ipynb
+    │   │   └── data_processing_singapore_reviews.ipynb
+    │   ├── KPI
+    │   │   └── sg_kpi_calculation.ipynb
+    │   ├── run_21_03_2025.py
+    │   ├── run_25_06_2025.py
+    │   ├── run_28_09_2025.py
+    │   ├── run_28_12_2024.py
+    │   ├── run_kpi.py
+    │   ├── run_visualization.py
+    │   └── visualization_code
+    │       └── visualization.ipynb
     ├── summary_kpi.ipynb
+    ├── Taipei
+    │   ├── 28 March, 2025
+    │   │   ├── data_processing_taipei_calendar.ipynb
+    │   │   ├── data_processing_taipei_listings_gz.ipynb
+    │   │   ├── data_processing_taipei_listings.ipynb
+    │   │   ├── data_processing_taipei_neighbourhoods_geojson.ipynb
+    │   │   ├── data_processing_taipei_neighbourhoods.ipynb
+    │   │   ├── data_processing_taipei_reviews_gz.ipynb
+    │   │   ├── data_processing_taipei_reviews.ipynb
+    │   │   └── explore_raw_datataipei_28 March 2025.ipynb
+    │   ├── 29 June, 2025
+    │   │   ├── data_processing_taipei_calendar.ipynb
+    │   │   ├── data_processing_taipei_listings_gz.ipynb
+    │   │   ├── data_processing_taipei_listings.ipynb
+    │   │   ├── data_processing_taipei_neighbourhoods_geojson.ipynb
+    │   │   ├── data_processing_taipei_neighbourhoods.ipynb
+    │   │   ├── data_processing_taipei_reviews_gz.ipynb
+    │   │   ├── data_processing_taipei_reviews.ipynb
+    │   │   └── explore_raw_datataipei_29 June 2025.ipynb
+    │   ├── 31 December, 2024
+    │   │   ├── data_processing_taipei_calendar.ipynb
+    │   │   ├── data_processing_taipei_listings_gz.ipynb
+    │   │   ├── data_processing_taipei_listings.ipynb
+    │   │   ├── data_processing_taipei_neighbourhoods_geojson.ipynb
+    │   │   ├── data_processing_taipei_neighbourhoods.ipynb
+    │   │   ├── data_processing_taipei_reviews_gz.ipynb
+    │   │   ├── data_processing_taipei_reviews.ipynb
+    │   │   └── explore_raw_datataipei_31 December 2024.ipynb
+    │   ├── KPI
+    │   │   ├── README.md
+    │   │   └── Taipei_Kpi.ipynb
+    │   ├── run_28_03_2025.py
+    │   ├── run_29_06_2025.py
+    │   ├── run_31_12_2024.py
+    │   ├── run_kpi.py
+    │   ├── run_visualization.py
+    │   └── Visualization
+    │       ├── README.md
+    │       └── Taipei_Visualization.ipynb
     └── visualization.ipynb
+
+65 directories, 348 files
+
 ---
+```
 
-## QUY TRÌNH XỬ LÝ DỮ LIỆU (DATA PIPELINE)
+## 📋 HƯỚNG DẪN CÀI ĐẶT
 
-### Bước 1: Thu thập dữ liệu thô (Raw Data Collection)
+### Bước 1: Clone Repository
+
 ```bash
-raw/
-└── Bangkok/25 December, 2024/
-    ├── listings.csv          # 16 columns, ~10,000 rows
-    ├── listings.csv.gz       # 79 columns, ~10,000 rows
-    ├── calendar.csv.gz       # ~3.6M rows (365 days × 10k listings)
-    ├── reviews.csv           # ~200,000 reviews
-    └── neighbourhoods.csv    # 50 districts
+git clone https://github.com/LeVietThanh1412/2526-LTXLDL-Project-AIT2006-2-4.2.git
+cd 2526-LTXLDL-Project-AIT2006-2-4.2
 ```
 
-**Input:** Dữ liệu gốc từ Inside Airbnb  
-**Lưu ý:** KHÔNG được thay đổi dữ liệu trong thư mục `raw/`
+### Bước 2: Tạo môi trường ảo Python
+
+**Khuyến nghị:** Python 3.9 hoặc 3.10
+
+```bash
+# Tạo virtual environment
+python3 -m venv venv
+
+# Kích hoạt virtual environment
+# Linux/Mac:
+source venv/bin/activate
+# Windows:
+venv\Scripts\activate
+```
+
+### Bước 3: Cài đặt thư viện
+
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+**Danh sách thư viện chính:**
+- `pandas` - Xử lý và phân tích dữ liệu
+- `numpy` - Tính toán số học
+- `geopandas` - Xử lý dữ liệu địa lý (GeoJSON)
+- `matplotlib` - Vẽ biểu đồ
+- `seaborn` - Visualization nâng cao
+- `scikit-learn` - Machine learning (tùy chọn)
+
+### Bước 4: Cài đặt Jupyter Notebook (nếu chưa có)
+
+```bash
+pip install jupyter notebook
+```
 
 ---
 
-### Bước 2: Làm sạch dữ liệu (Data Cleaning)
+## 🚀 HƯỚNG DẪN CHẠY CODE (REPRODUCIBILITY)
 
-**Notebooks thực hiện:**
+Dự án được thiết kế để **TÁI LẬP HOÀN TOÀN** theo đúng yêu cầu đề bài. Có 2 cách chạy:
+
+---
+
+### 🔷 CÁCH 1: CHẠY TỰ ĐỘNG BẰNG PYTHON SCRIPTS (KHUYẾN NGHỊ)
+
+Chạy toàn bộ pipeline cho Bangkok tự động bằng Python scripts:
+
+#### 1.1. Xử lý dữ liệu cho từng snapshot
+
+```bash
+# Di chuyển vào thư mục Bangkok
+cd src/Bangkok
+
+# Xử lý snapshot 25 December, 2024
+python run_25_12_2024.py
+
+# Xử lý snapshot 19 March, 2025
+python run_19_03_2025.py
+
+# Xử lý snapshot 24 June, 2025
+python run_24_06_2025.py
 ```
-src/Bangkok/25 December, 2024/
-├── data_processing_bangkok_listings.ipynb        # Xử lý file listings.csv
-├── data_processing_bangkok_listings_gz.ipynb     # Xử lý file listings.csv.gz
-├── data_processing_bangkok_calendar.ipynb        # Xử lý calendar
-├── data_processing_bangkok_reviews.ipynb         # Xử lý reviews
-├── data_processing_bangkok_neighbourhoods.ipynb  # Xử lý neighbourhoods
-└── explore_raw_databangkok_25 December 2025.ipynb # Khảo sát dữ liệu
+
+**Output:**
+- `processed/clean-data/BangkokProcessed/<snapshot_date>/` - Dữ liệu đã làm sạch
+- `reports/qa_summary.csv` - Báo cáo QA chi tiết
+
+#### 1.2. Tính toán KPI
+
+```bash
+# Vẫn trong thư mục src/Bangkok
+python run_kpi.py
 ```
 
-**Các bước xử lý:**
+**Output:**
+- `processed/kpi/BangKok/bangkok_kpi_summary.csv` - Tổng hợp tất cả KPI
+- `processed/kpi/BangKok/bangkok_median_price.csv`
+- `processed/kpi/BangKok/bangkok_occupancy_rate.csv`
+- ... và 5 file KPI khác
 
-#### 2.1. Chuẩn hóa dữ liệu
-- Chuẩn hóa tên cột: chuyển sang `snake_case`, xóa khoảng trắng
-- Xử lý giá trị null và missing values
-- Loại bỏ HTML tags trong text fields
-- Chuẩn hóa khoảng trắng và dấu ngoặc kép
+#### 1.3. Tạo visualizations
 
-#### 2.2. Chuyển đổi kiểu dữ liệu
-- `price`: Từ string "$1,234.00" → float 1234.0
-- `last_review`: String → datetime
-- `latitude`, `longitude`: Kiểm tra phạm vi hợp lệ
-- `availability_365`: Integer (0-365)
+```bash
+python run_visualization.py
+```
 
-#### 2.3. Kiểm tra tính hợp lệ (Validation)
-- **Room type:** Chỉ chấp nhận 4 giá trị:
-  - Entire home/apt
-  - Private room
-  - Shared room
-  - Hotel room
-- **Neighbourhood:** Kiểm tra với danh sách 50 quận Bangkok
-- **Price:** Loại bỏ giá trị ≤ 0 hoặc outliers cực đoan
+**Output:**
+- `figures/BangKok/1_median_price_trend.pdf`
+- `figures/BangKok/2_occupancy_rate_trend.pdf`
+- ... tổng cộng 11 PDF charts (300 DPI)
 
-#### 2.4. Gán QA Flags
-Mỗi bản ghi được gán 1 trong 3 flags:
+---
 
-| Flag | Điều kiện | Hành động |
-|------|-----------|-----------|
-| **PASS** | Dữ liệu hợp lệ hoàn toàn | Sử dụng trong phân tích |
-| **WARNING** | Thiếu 1 vài trường không quan trọng | Vẫn sử dụng được |
-| **FAIL** | Sai `room_type` hoặc `neighbourhood` | Loại bỏ khỏi phân tích |
+### 🔷 CÁCH 2: CHẠY THỦ CÔNG TỪNG BƯỚC BẰNG JUPYTER NOTEBOOK
 
-**Output:** Dữ liệu sạch lưu vào `processed/clean-data/`
+Nếu muốn hiểu chi tiết từng bước hoặc debug:
+
+#### 2.1. Khởi động Jupyter Notebook
+
+```bash
+cd src/Bangkok
+jupyter notebook
+```
+
+#### 2.2. Chạy notebooks theo thứ tự (QUAN TRỌNG!)
+
+**Cho mỗi snapshot (ví dụ: 19 March, 2025):**
+
+1. **Khám phá dữ liệu thô (optional):**
+   ```
+   19 March, 2025/explore_raw_databangkok_19 March 2025.ipynb
+   ```
+
+2. **Làm sạch dữ liệu (chạy theo thứ tự):**
+   ```
+   19 March, 2025/data_processing_bangkok_neighbourhoods.ipynb
+   19 March, 2025/data_processing_bangkok_neighbourhoods_geojson.ipynb
+   19 March, 2025/data_processing_bangkok_listings.ipynb
+   19 March, 2025/data_processing_bangkok_listings_gz.ipynb
+   19 March, 2025/data_processing_bangkok_reviews.ipynb
+   19 March, 2025/data_processing_bangkok_reviews_gz.ipynb
+   19 March, 2025/data_processing_bangkok_calendar.ipynb
+   ```
+
+3. **Lặp lại bước 2 cho các snapshot còn lại:**
+   - `24 June, 2025/`
+   - `25 December, 2024/`
+
+4. **Tính toán KPI:**
+   ```
+   KPI/Bangkok_Kpi.ipynb
+   ```
+
+5. **Tạo visualizations:**
+   ```
+   Visualization/Bangkok_Visualization.ipynb
+   ```
+
+6. **So sánh giữa các thành phố:**
+   ```
+   ../CompareBangKokTaipei/Bangkok_Taipei.ipynb
+   ../CompareBangkokSingapore/Bangkok_Singapore.ipynb
+   ```
+
+---
+
+## 🔄 CHẠY LẠI CHO SINGAPORE & TAIPEI
+
+Tương tự Bangkok, nhưng sử dụng các scripts tương ứng:
+
+### Singapore:
+```bash
+cd src/Singapore
+
+# Xử lý 4 snapshots
+python run_28_12_2024.py
+python run_21_03_2025.py
+python run_25_06_2025.py
+python run_28_09_2025.py
+
+# KPI & Visualization
+python run_kpi.py
+python run_visualization.py
+```
+
+### Taipei:
+```bash
+cd src/Taipei
+
+# Xử lý 3 snapshots
+python run_31_12_2024.py
+python run_28_03_2025.py
+python run_29_06_2025.py
+
+# KPI & Visualization
+python run_kpi.py
+python run_visualization.py
+```
+
+---
+
+## ⚙️ QUY TRÌNH XỬ LÝ DỮ LIỆU CHI TIẾT
+
+### Bước 1: Thu thập dữ liệu thô (Raw Data)
+
+**Nguồn:** https://insideairbnb.com/get-the-data/
+
+Dữ liệu đã được download và lưu vào `raw/<city>/<snapshot_date>/`
+
+**Files cho mỗi snapshot:**
+- `listings.csv` (16 columns) - Thông tin tóm tắt
+- `listings.csv.gz` (79 columns) - Thông tin chi tiết
+- `calendar.csv.gz` - Lịch trống & giá theo ngày (365 days × ~10k listings)
+- `reviews.csv` / `reviews.csv.gz` - Đánh giá từ khách
+- `neighbourhoods.csv` - Danh sách 50 quận Bangkok
+- `neighbourhoods.geojson` - Ranh giới địa lý
+
+⚠️ **QUAN TRỌNG:** KHÔNG thay đổi dữ liệu trong `raw/`
+
+---
+
+### Bước 2: Làm sạch & chuẩn hóa (Data Cleaning & QA)
+
+**Mục tiêu:** Phát hiện và gắn cờ dữ liệu bất thường, không xóa dữ liệu.
+
+**QA Rules được áp dụng:**
+
+#### 2.1. Price Validation
+- `price_null`: Giá bị thiếu → Fill bằng median của room_type
+- `price_zero_or_negative`: Giá ≤ 0 → FLAG
+- `price_too_high`: Giá > 50,000 THB (outlier) → WARNING
+- `price_outlier`: Dựa trên IQR method → WARNING
+
+#### 2.2. Coordinates Validation
+- `latitude_null` / `longitude_null`: Toạ độ thiếu → FAIL
+- Validate bounds hợp lý cho Bangkok (13.5-14.0°N, 100.3-100.9°E)
+
+#### 2.3. Neighbourhood Validation
+- `invalid_neighbourhood`: Không thuộc 50 quận hợp lệ → FAIL
+- Cross-validate với `neighbourhoods.csv` reference
+
+#### 2.4. Geometry Validation (GeoJSON)
+- `geometry_null`: Geometry thiếu → FAIL
+- `geometry_invalid`: Polygon không hợp lệ → FAIL
+- Chuẩn hóa CRS về WGS84 (EPSG:4326)
+
+#### 2.5. Calendar Logic Validation
+- `logical_error`: available='t' nhưng price=null → FAIL
+
+**QA Flagging System:**
+- `PASS` - Dữ liệu hợp lệ, dùng cho phân tích
+- `WARNING` - Có vấn đề nhỏ, cần xem xét nhưng vẫn dùng được
+- `FAIL` - Dữ liệu nghiêm trọng, loại khỏi phân tích chính
+
+**Output:**
+- `processed/clean-data/<city>/<snapshot>/` - Dữ liệu đã xử lý có cột `qa_flag` và `qa_reason`
+- `reports/qa_summary.csv` - Báo cáo QA chi tiết (count, percentage)
 
 ---
 
 ### Bước 3: Tính toán KPI (Key Performance Indicators)
 
-**Notebook thực hiện:**
-```
-src/Bangkok/KPI/Bangkok_Kpi.ipynb
-```
+**7 KPIs chính được tính toán:**
 
-**Input:** Dữ liệu sạch từ cả 3 snapshots  
-**Output:** 8 file CSV trong `processed/kpi/BangKok/`
+| KPI | Công thức | Đơn vị | Mục đích |
+|-----|-----------|--------|----------|
+| **Median Price** | `median(price)` | THB/SGD/TWD | Giá đại diện thị trường |
+| **Occupancy Rate** | `(365 - median(availability_365)) / 365 × 100` | % | Tỷ lệ phòng đã đặt |
+| **% Active Listings** | `count(availability_365 > 0) / total × 100` | % | Tỷ lệ phòng hoạt động |
+| **Reviews per Month** | `median(reviews_per_month)` | reviews/month | Mức độ tương tác khách |
+| **Price by Room Type** | `median(price)` group by `room_type` | THB | Giá theo loại phòng |
+| **Room Type Distribution** | `count(room_type) / total × 100` | % | Phân bố loại phòng |
+| **Top 5 Neighbourhoods** | `median(price)` sorted desc, limit 5 | THB | Khu vực đắt nhất |
 
-#### 7 KPIs được tính toán:
+**KPI được tính cho:**
+- ✅ Từng snapshot (time-series analysis)
+- ✅ Từng neighbourhood (geographical analysis)
+- ✅ Từng room_type (Entire home, Private room, Shared room, Hotel room)
 
-| # | KPI | Công thức | File output |
-|---|-----|-----------|-------------|
-| 1 | **Median Price** | `median(price)` | `bangkok_median_price.csv` |
-| 2 | **Occupancy Rate** | `(365 - availability) / 365 × 100%` | `bangkok_occupancy_rate.csv` |
-| 3 | **% Active Listings** | `count(availability > 0) / total × 100%` | `bangkok_active_listings.csv` |
-| 4 | **Reviews per Month** | `median(reviews_per_month)` | `bangkok_reviews_per_month.csv` |
-| 5 | **Price by Room Type** | `median(price) GROUP BY room_type` | `bangkok_price_by_room_type.csv` |
-| 6 | **Room Type Distribution** | `count(*) GROUP BY room_type` | `bangkok_room_type_distribution.csv` |
-| 7 | **Top 5 Neighbourhoods** | `ORDER BY median(price) DESC LIMIT 5` | `bangkok_top5_neighbourhoods.csv` |
-
-**File tổng hợp:** `bangkok_kpi_summary.csv` (13 rows × 4 columns)
-
-Cấu trúc file summary:
-```csv
-city,snapshot_date,kpi_name,kpi_value
-Bangkok,2024-12-25,median_price,1750.00
-Bangkok,2024-12-25,median_occupancy_rate,27.67
-Bangkok,2024-12-25,pct_active_listings,87.89
-...
-```
+**Output:** `processed/kpi/<City>/`
 
 ---
 
-### Bước 4: Trực quan hóa dữ liệu (Data Visualization)
+### Bước 4: Trực quan hóa (Visualizations)
 
-**Notebook thực hiện:**
-```
-src/Bangkok/Visualization/Bangkok_Visualization.ipynb
-```
+**Yêu cầu:** Tối thiểu 5 hình, thực tế có 11 hình cho Bangkok
 
-**Input:** KPI data từ `processed/kpi/BangKok/`  
-**Output:** 11 PDF charts trong `figures/BangKok/`
+**Bangkok Visualizations (11 charts):**
 
-#### Danh sách 11 biểu đồ:
+1. `1_median_price_trend.pdf` - Line chart giá theo thời gian
+2. `2_occupancy_rate_trend.pdf` - Line chart tỷ lệ đặt phòng
+3. `3_active_listings_trend.pdf` - Line chart phòng hoạt động
+4. `4_price_by_room_type.pdf` - Grouped bar chart giá theo loại
+5. `5_room_type_distribution.pdf` - Stacked bar chart phân bố
+6. `6_top2_neighbourhoods.pdf` - Bar chart top 2 khu vực
+7. `7_top5_comparison.pdf` - Grouped bar so sánh top 5
+8. `8_top5_heatmap.pdf` - Heatmap neighbourhoods × time
+9. `9_price_vs_occupancy.pdf` - Scatter plot tương quan
+10. `10_kpi_dashboard.pdf` - Dashboard 2×2 tổng hợp
+11. `11_reviews_per_month.pdf` - Line chart reviews
 
-| # | File PDF | Loại chart | Mô tả |
-|---|----------|------------|-------|
-| 1 | `1_median_price_trend.pdf` | Line chart | Xu hướng giá trung vị 3 tháng |
-| 2 | `2_occupancy_rate_trend.pdf` | Line chart | Xu hướng tỷ lệ đặt phòng |
-| 3 | `3_active_listings_trend.pdf` | Line chart | % phòng hoạt động |
-| 4 | `4_price_by_room_type.pdf` | Grouped bar | Giá theo 4 loại phòng |
-| 5 | `5_room_type_distribution.pdf` | Stacked bar | Phân bố số lượng phòng |
-| 6 | `6_top2_neighbourhoods.pdf` | Bar chart | Top 2 khu vực đắt nhất |
-| 7 | `7_top5_comparison.pdf` | Grouped bar | So sánh Top 5 neighbourhoods |
-| 8 | `8_top5_heatmap.pdf` | Heatmap | Top 5 theo thời gian |
-| 9 | `9_price_vs_occupancy.pdf` | Scatter plot | Tương quan giá - tỷ lệ đặt |
-| 10 | `10_kpi_dashboard.pdf` | Dashboard 2×2 | Tổng hợp 4 KPIs chính |
-| 11 | `11_reviews_per_month.pdf` | Line chart | Xu hướng reviews |
+**Comparison Visualizations (10 charts):**
+- `Bangkok_Taipei/` - 4 charts so sánh
+- `Bangkok_Singapore/` - 5 charts so sánh
 
-**Cấu hình:** 300 DPI, PDF format, Seaborn style
+**Đặc điểm kỹ thuật:**
+- Format: PDF, 300 DPI (publication quality)
+- Style: Seaborn whitegrid
+- Font size: 11-16pt
+- Color palette: Consistent (Set2)
+- Labeling: Đầy đủ title, axis labels, units, legends
+
+**Output:** `figures/<City>/` và `figures/Compare/`
 
 ---
 
-### Bước 5: So sánh giữa các thành phố (Cross-City Comparison)
+### Bước 5: So sánh giữa các thành phố
+
+**2 phân tích so sánh chính:**
 
 #### 5.1. Bangkok vs Taipei
+- Notebook: `src/CompareBangKokTaipei/Bangkok_Taipei.ipynb`
+- Output: 4 charts + `bangkok_taipei_comparison.csv`
+- README: 3,500+ words phân tích chi tiết
 
-**Notebook:**
-```
-src/CompareBangKokTaipei/Bangkok_Taipei.ipynb
-```
-
-**Input:**
-- `processed/kpi/BangKok/bangkok_kpi_summary.csv`
-- `processed/kpi/Taipei/taipei_kpi_summary.csv`
-
-**Output:**
-- 5 PDF charts: `figures/Compare/Bangkok_Taipei/*.pdf`
-- 1 CSV table: `reports/bangkok_taipei_comparison.csv`
-
-**5 biểu đồ so sánh:**
-1. `1_price_comparison.pdf` - Line chart giá 2 cities
-2. `2_occupancy_comparison.pdf` - So sánh occupancy rate
-3. `3_active_listings_comparison.pdf` - % Active listings
-4. `4_kpi_dashboard.pdf` - Dashboard 2×2 (4 KPIs)
-5. `5_grouped_bar_comparison.pdf` - Grouped bars 3 snapshots
-
-**Phân tích chi tiết:** Xem `src/CompareBangKokTaipei/README.md` (3,500+ từ)
+**5 phát hiện chính:**
+1. Bangkok giá giảm mạnh hơn (-23.9% vs -19.3%)
+2. Taipei occupancy gấp đôi Bangkok (56% vs 24%)
+3. Taipei biến động gấp 11× Bangkok
+4. Taipei reviews gấp 4× Bangkok
+5. Seasonality patterns khác biệt rõ rệt
 
 #### 5.2. Bangkok vs Singapore
-
-**Notebook:**
-```
-src/CompareBangkokSingapore/Bangkok_Singapore.ipynb
-```
-
-**Output:** 5 PDF charts tương tự Bangkok vs Taipei
+- Notebook: `src/CompareBangkokSingapore/Bangkok_Singapore.ipynb`
+- Output: 5 charts + `bangkok_singapore_comparison.csv`
 
 ---
 
-## PHÂN TÍCH KPI - KẾT QUẢ CHỦ YẾU
+## 📊 KẾT QUẢ PHÂN TÍCH
 
-### Bangkok - Phân tích 3 snapshots
+### Bangkok - Summary (3 snapshots)
 
-#### KPI 1: Median Price (Giá trung vị)
+| Metric | Dec 2024 | Mar 2025 | Jun 2025 | Trend |
+|--------|----------|----------|----------|-------|
+| **Median Price** | 1,750 THB | 1,425 THB | 1,332 THB | ↓ -23.9% |
+| **Occupancy Rate** | 27.67% | 26.03% | 18.08% | ↓ -34.7% |
+| **% Active** | 87.89% | 88.55% | 89.46% | ↑ +1.8% |
+| **Reviews/Month** | 0.19 | 0.19 | 0.18 | → Stable |
 
-| Snapshot | Median Price | Thay đổi so với trước |
-|----------|--------------|----------------------|
-| Dec 2024 | 1,750 THB | - |
-| Mar 2025 | 1,425 THB | **-18.6%** ⬇️ |
-| Jun 2025 | 1,332 THB | **-6.5%** ⬇️ |
-
-**Phát hiện:**
-- Giá giảm liên tục từ mùa đông → mùa hè
-- Tổng giảm **-23.9%** trong 6 tháng
-- Mùa nóng (Apr-Jun) không phải peak season tại Bangkok
-
-#### KPI 2: Occupancy Rate (Tỷ lệ đặt phòng)
-
-| Snapshot | Occupancy | Xu hướng |
-|----------|-----------|----------|
-| Dec 2024 | 27.67% | Baseline |
-| Mar 2025 | 26.03% | -1.6pp ⬇️ |
-| Jun 2025 | **18.08%** | **-7.95pp** ⚠️ **Cực thấp** |
-
-**Phát hiện:**
-- Occupancy giảm mạnh vào Jun (chỉ 18%)
-- Dec-Mar: ~27% (high season)
-- Jun: Nhiệt độ 40°C+ → du khách tránh
-
-#### KPI 3: Active Listings (% Phòng hoạt động)
-
-| Snapshot | % Active | Xu hướng |
-|----------|----------|----------|
-| Dec 2024 | 87.89% | Baseline |
-| Mar 2025 | 88.55% | +0.7pp |
-| Jun 2025 | 89.46% | +0.9pp |
-
-**Phát hiện:**
-- Tỷ lệ active tăng dần dù occupancy giảm
-- Hosts giữ phòng mở để tìm khách
-
-#### KPI 4: Reviews per Month
-
-| Snapshot | Reviews/Month | Xu hướng |
-|----------|---------------|----------|
-| Dec 2024 | 0.19 | Baseline |
-| Mar 2025 | 0.19 | Ổn định |
-| Jun 2025 | 0.18 | -5.3% |
-
-**Phát hiện:**
-- Bangkok có review rate thấp (~0.19)
-- Ít tương tác so với các cities khác
-
-#### KPI 5-7: Phân tích theo Room Type & Neighbourhood
-
-**Top 5 Neighbourhoods giá cao nhất (Dec 2024):**
-1. Watthana: 2,100 THB
-2. Khlong Toei: 1,980 THB
-3. Pathum Wan: 1,850 THB
-4. Bang Rak: 1,750 THB
-5. Vadhana: 1,680 THB
-
-**Phân bố Room Type:**
-- Entire home/apt: **65%** (chiếm ưu thế)
-- Private room: 28%
-- Hotel room: 5%
-- Shared room: 2%
+**Insight chính:**
+- Mùa hè (Jun) là off-season → giá và occupancy giảm mạnh
+- Peak season: Dec-Feb (cool & dry season)
+- Entire home/apt chiếm 65% listings
 
 ---
 
-## SO SÁNH GIỮA CÁC THÀNH PHỐ
+## 🐛 TROUBLESHOOTING
 
-### Bangkok vs Taipei - Kết quả chính
+### Lỗi thường gặp:
 
-| KPI | Bangkok (Avg) | Taipei (Avg) | Chênh lệch |
-|-----|---------------|--------------|------------|
-| **Median Price** | 1,502 THB | 2,218 TWD | Taipei +48% |
-| **Occupancy Rate** | 23.9% | 55.8% | **Taipei +133%** 🔥 |
-| **% Active** | 88.6% | 90.8% | Taipei +2.5% |
-| **Reviews/Month** | 0.19 | 0.75 | **Taipei +295%** 🔥 |
+#### 1. Memory Error khi xử lý calendar.csv.gz
+```python
+# Giải pháp: Giảm chunksize
+df = pd.read_csv('calendar.csv.gz', chunksize=100000)
+```
 
-### 5 Phát hiện quan trọng:
+#### 2. Jupyter kernel die
+```bash
+# Tăng memory limit
+export JUPYTER_MEMORY_LIMIT=16GB
+```
 
-#### 1. Giá thuê - Xu hướng giảm khác nhau
-- **Bangkok:** Giảm mạnh **-23.9%** (1750 → 1332 THB)
-- **Taipei:** Giảm nhẹ **-19.3%** (2500 → 2018 TWD)
-- Taipei duy trì giá cao hơn xuyên suốt
+#### 3. ModuleNotFoundError
+```bash
+# Đảm bảo đã activate venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
 
-#### 2. Occupancy - Taipei gấp đôi Bangkok
-- Bangkok Jun: Chỉ **18%** (cực thấp)
-- Taipei Mar: **60%** (peak season - cherry blossoms)
-- Taipei ổn định ~55%, Bangkok chỉ ~24%
+#### 4. GeoJSON CRS warning
+```python
+# Đã được xử lý tự động trong notebooks
+gdf = gdf.to_crs("EPSG:4326")
+```
 
-#### 3. Active Listings - Taipei biến động lớn
-- Bangkok: Ổn định 87-89% (std = 0.64%)
-- Taipei: Dao động 82-95% (**std = 7.20%**)
-- Taipei volatility **gấp 11x** Bangkok
+---
 
-#### 4. Reviews - Taipei tích cực hơn
-- Taipei có **4× reviews** so với Bangkok
-- Culture: Taiwan có văn hóa review/feedback mạnh
-- Bangkok: Du khách leisure → ít review
+## 📝 GHI CHÚ QUAN TRỌNG
 
-#### 5. Seasonal Patterns - Khác biệt rõ rệt
-- **Bangkok:** Strong seasonality (giá & occupancy biến động mạnh)
-- **Taipei:** Moderate seasonality (ổn định hơn)
+### 1. **Không thay đổi dữ liệu trong `raw/`**
+   - Dữ liệu gốc phải giữ nguyên để reproducibility
+   - Mọi thay đổi chỉ lưu vào `processed/`
 
+### 2. **Chạy notebooks theo thứ tự**
+   - Neighbourhoods → Listings → Reviews → Calendar
+   - Không nhảy bước để tránh missing dependencies
 
-## GHI CHÚ QUAN TRỌNG
+### 3. **Memory management**
+   - Calendar file rất lớn (~10M rows)
+   - Khuyến nghị 16GB RAM
+   - Sử dụng `chunksize` nếu bị OOM
 
-### Lưu ý khi sử dụng:
+### 4. **QA Flags**
+   - Dữ liệu PASS dùng cho phân tích chính
+   - WARNING vẫn giữ nhưng cần lưu ý
+   - FAIL loại khỏi KPI calculation
 
-1. **KHÔNG thay đổi dữ liệu trong thư mục `raw/`**
-   - Dữ liệu gốc phải được giữ nguyên để reproducibility
-   - Mọi thay đổi chỉ được lưu vào `processed/`
+### 5. **Snapshot Dates**
+   - Bangkok: Dec 2024, Mar 2025, Jun 2025
+   - Singapore: Dec 2024, Mar 2025, Jun 2025, Sep 2025
+   - Taipei: Dec 2024, Mar 2025, Jun 2025
 
-2. **Chạy notebooks theo thứ tự**
-   - Data cleaning → KPI calculation → Visualization
-   - Không nhảy bước để tránh lỗi missing data
+---
 
-3. **Memory management**
-   - File `calendar.csv.gz` rất lớn (~3.6M rows)
-   - Khuyến nghị 16GB RAM khi xử lý
-   - Nếu bị OOM error: Giảm `chunksize` trong `pd.read_csv()`
-
-4. **Version control**
-   - Đã thiết lập Git branch protection cho `main`
-   - KHÔNG push trực tiếp lên `main`
-   - Tất cả thay đổi phải qua Pull Request
-   - Xem chi tiết: `processed/CONTRIBUTING.md`
-
-### Tài liệu tham khảo:
+## 📚 TÀI LIỆU THAM KHẢO
 
 - **Inside Airbnb:** http://insideairbnb.com/
-- **Bangkok README:** `src/Bangkok/README.md`
-- **Taipei README:** `src/Taipei/README.md`
+- **Data Dictionary:** http://insideairbnb.com/data-dictionary/
+- **Bangkok Visualization README:** `src/Bangkok/Visualization/README.md`
 - **Comparison Analysis:** `src/CompareBangKokTaipei/README.md`
+- **Contributing Guide:** `processed/CONTRIBUTING.md`
+
+---
+
+## 👥 THÀNH VIÊN NHÓM
+
+**Nhóm:** AIT2006-2-4.2 (Bangkok Team)  
+**Môn học:** Lập Trình Xử Lý Dữ Liệu (AIT2006)  
+**Học kỳ:** 1, năm học 2025-2026  
+**Trường:** Đại học Công nghệ - ĐHQGHN
+
+---
+
+## 📌 COMMIT HASH & GIT TAG
+
+**Branch:** `BangKok`  
+**Repository:** https://github.com/LeVietThanh1412/2526-LTXLDL-Project-AIT2006-2-4.2
+
+**Để tạo Git tag cho submission:**
+```bash
+git tag -a v1.0-final-submission -m "Final submission for Bangkok Airbnb Analysis"
+git push origin v1.0-final-submission
+```
+
+**Lấy commit hash hiện tại:**
+```bash
+git rev-parse HEAD
+```
 
 ---
 
 **© 2025 AIT2006-2-4.2 Team | Đại học Công nghệ - ĐHQGHN**
+
+---
+
+
+
