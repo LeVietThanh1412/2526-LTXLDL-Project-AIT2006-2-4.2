@@ -1,4 +1,4 @@
-city,snapshot_date,kpi_value,kpi_name,unit,definition
-Bangkok,2024-12-25,88.84,pct_active_listings,%,Percentage of listings with availability > 0 days
-Bangkok,2025-03-19,88.22,pct_active_listings,%,Percentage of listings with availability > 0 days
-Bangkok,2025-06-24,88.85,pct_active_listings,%,Percentage of listings with availability > 0 days
+city   , snapshot_date, kpi_value, kpi_name           , unit, definition
+Bangkok, 2024-12-25   ,     88.84, pct_active_listings, %   , Percentage of listings with availability > 0 days
+Bangkok, 2025-03-19   ,     88.22, pct_active_listings, %   , Percentage of listings with availability > 0 days
+Bangkok, 2025-06-24   ,     88.85, pct_active_listings, %   , Percentage of listings with availability > 0 days

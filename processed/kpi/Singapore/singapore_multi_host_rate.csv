@@ -1,5 +1,5 @@
-city,snapshot_date,kpi_value,kpi_name,unit,definition
-Singapore,2024-12-28,35.78,multi_host_percentage,%,Multi-host percentage of each snapshot
-Singapore,2025-03-21,41.18,multi_host_percentage,%,Multi-host percentage of each snapshot
-Singapore,2025-06-25,59.46,multi_host_percentage,%,Multi-host percentage of each snapshot
-Singapore,2025-09-28,38.78,multi_host_percentage,%,Multi-host percentage of each snapshot
+city     , snapshot_date, kpi_value, kpi_name             , unit, definition
+Singapore, 2024-12-28   ,     35.78, multi_host_percentage, %   , Multi-host percentage of each snapshot
+Singapore, 2025-03-21   ,     41.18, multi_host_percentage, %   , Multi-host percentage of each snapshot
+Singapore, 2025-06-25   ,     59.46, multi_host_percentage, %   , Multi-host percentage of each snapshot
+Singapore, 2025-09-28   ,     38.78, multi_host_percentage, %   , Multi-host percentage of each snapshot

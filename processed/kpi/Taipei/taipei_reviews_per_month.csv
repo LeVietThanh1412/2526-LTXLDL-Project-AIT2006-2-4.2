@@ -1,4 +1,4 @@
-city,snapshot_date,kpi_value,kpi_name,unit,definition
-Taipei,2024-12-31,0.81,median_reviews_per_month,reviews/month,Median number of reviews per month across all listings
-Taipei,2025-03-28,0.82,median_reviews_per_month,reviews/month,Median number of reviews per month across all listings
-Taipei,2025-06-29,0.73,median_reviews_per_month,reviews/month,Median number of reviews per month across all listings
+city  , snapshot_date, kpi_value, kpi_name                , unit         , definition
+Taipei, 2024-12-31   ,      0.81, median_reviews_per_month, reviews/month, Median number of reviews per month across all listings
+Taipei, 2025-03-28   ,      0.82, median_reviews_per_month, reviews/month, Median number of reviews per month across all listings
+Taipei, 2025-06-29   ,      0.73, median_reviews_per_month, reviews/month, Median number of reviews per month across all listings

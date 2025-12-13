@@ -1,13 +1,13 @@
-city,snapshot_date,kpi_name,kpi_value,unit
-Bangkok,2024-12-25,median_occupancy_rate,70.0,%
-Bangkok,2024-12-25,median_price,1843.5,THB
-Bangkok,2024-12-25,median_reviews_per_month,0.42,reviews/month
-Bangkok,2024-12-25,pct_active_listings,88.84,%
-Bangkok,2025-03-19,median_occupancy_rate,50.0,%
-Bangkok,2025-03-19,median_price,1500.0,THB
-Bangkok,2025-03-19,median_reviews_per_month,0.43,reviews/month
-Bangkok,2025-03-19,pct_active_listings,88.22,%
-Bangkok,2025-06-24,median_occupancy_rate,30.0,%
-Bangkok,2025-06-24,median_price,1400.0,THB
-Bangkok,2025-06-24,median_reviews_per_month,0.39,reviews/month
-Bangkok,2025-06-24,pct_active_listings,88.85,%
+city   , snapshot_date, kpi_name                , kpi_value, unit
+Bangkok, 2024-12-25   , median_occupancy_rate   ,     70.0 , %
+Bangkok, 2024-12-25   , median_price            ,   1843.5 , THB
+Bangkok, 2024-12-25   , median_reviews_per_month,      0.42, reviews/month
+Bangkok, 2024-12-25   , pct_active_listings     ,     88.84, %
+Bangkok, 2025-03-19   , median_occupancy_rate   ,     50.0 , %
+Bangkok, 2025-03-19   , median_price            ,   1500.0 , THB
+Bangkok, 2025-03-19   , median_reviews_per_month,      0.43, reviews/month
+Bangkok, 2025-03-19   , pct_active_listings     ,     88.22, %
+Bangkok, 2025-06-24   , median_occupancy_rate   ,     30.0 , %
+Bangkok, 2025-06-24   , median_price            ,   1400.0 , THB
+Bangkok, 2025-06-24   , median_reviews_per_month,      0.39, reviews/month
+Bangkok, 2025-06-24   , pct_active_listings     ,     88.85, %

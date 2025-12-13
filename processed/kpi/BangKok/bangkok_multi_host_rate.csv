@@ -1,4 +1,4 @@
-city,snapshot_date,kpi_value,kpi_name,unit,definition
-Bangkok,2024-12-25,57.26,multi_host_percentage,%,Multi-host percentage of each snapshot
-Bangkok,2025-03-19,47.96,multi_host_percentage,%,Multi-host percentage of each snapshot
-Bangkok,2025-06-24,47.01,multi_host_percentage,%,Multi-host percentage of each snapshot
+city   , snapshot_date, kpi_value, kpi_name             , unit, definition
+Bangkok, 2024-12-25   ,     57.26, multi_host_percentage, %   , Multi-host percentage of each snapshot
+Bangkok, 2025-03-19   ,     47.96, multi_host_percentage, %   , Multi-host percentage of each snapshot
+Bangkok, 2025-06-24   ,     47.01, multi_host_percentage, %   , Multi-host percentage of each snapshot

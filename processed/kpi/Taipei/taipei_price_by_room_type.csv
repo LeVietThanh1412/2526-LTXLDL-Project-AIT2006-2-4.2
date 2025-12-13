@@ -1,7 +1,7 @@
-city,snapshot_date,room_type,kpi_value,kpi_name,unit,definition
-Taipei,2024-12-31,Entire home/apt,2760.5,median_price_by_room_type,TWD,Median price grouped by room type (Entire home/apt; Private room; Shared room)
-Taipei,2024-12-31,Private room,837.0,median_price_by_room_type,TWD,Median price grouped by room type (Entire home/apt; Private room; Shared room)
-Taipei,2025-03-28,Entire home/apt,2244.0,median_price_by_room_type,TWD,Median price grouped by room type (Entire home/apt; Private room; Shared room)
-Taipei,2025-03-28,Private room,800.0,median_price_by_room_type,TWD,Median price grouped by room type (Entire home/apt; Private room; Shared room)
-Taipei,2025-06-29,Entire home/apt,2423.5,median_price_by_room_type,TWD,Median price grouped by room type (Entire home/apt; Private room; Shared room)
-Taipei,2025-06-29,Private room,894.0,median_price_by_room_type,TWD,Median price grouped by room type (Entire home/apt; Private room; Shared room)
+city  , snapshot_date, room_type      , kpi_value, kpi_name                 , unit, definition
+Taipei, 2024-12-31   , Entire home/apt,    2760.5, median_price_by_room_type, TWD , Median price grouped by room type (Entire home/apt; Private room; Shared room)
+Taipei, 2024-12-31   , Private room   ,     837.0, median_price_by_room_type, TWD , Median price grouped by room type (Entire home/apt; Private room; Shared room)
+Taipei, 2025-03-28   , Entire home/apt,    2244.0, median_price_by_room_type, TWD , Median price grouped by room type (Entire home/apt; Private room; Shared room)
+Taipei, 2025-03-28   , Private room   ,     800.0, median_price_by_room_type, TWD , Median price grouped by room type (Entire home/apt; Private room; Shared room)
+Taipei, 2025-06-29   , Entire home/apt,    2423.5, median_price_by_room_type, TWD , Median price grouped by room type (Entire home/apt; Private room; Shared room)
+Taipei, 2025-06-29   , Private room   ,     894.0, median_price_by_room_type, TWD , Median price grouped by room type (Entire home/apt; Private room; Shared room)

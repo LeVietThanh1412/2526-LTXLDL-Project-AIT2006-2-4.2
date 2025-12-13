@@ -1,13 +1,13 @@
-city,snapshot_date,room_type,count,total,kpi_value,kpi_name,unit,definition
-Bangkok,2024-12-25,Entire home/apt,3947,6058,65.15,room_type_distribution,%,Percentage of each room type in total listings
-Bangkok,2024-12-25,Hotel room,174,6058,2.87,room_type_distribution,%,Percentage of each room type in total listings
-Bangkok,2024-12-25,Private room,1904,6058,31.43,room_type_distribution,%,Percentage of each room type in total listings
-Bangkok,2024-12-25,Shared room,33,6058,0.54,room_type_distribution,%,Percentage of each room type in total listings
-Bangkok,2025-03-19,Entire home/apt,3942,6036,65.31,room_type_distribution,%,Percentage of each room type in total listings
-Bangkok,2025-03-19,Hotel room,169,6036,2.8,room_type_distribution,%,Percentage of each room type in total listings
-Bangkok,2025-03-19,Private room,1889,6036,31.3,room_type_distribution,%,Percentage of each room type in total listings
-Bangkok,2025-03-19,Shared room,36,6036,0.6,room_type_distribution,%,Percentage of each room type in total listings
-Bangkok,2025-06-24,Entire home/apt,3901,6037,64.62,room_type_distribution,%,Percentage of each room type in total listings
-Bangkok,2025-06-24,Hotel room,166,6037,2.75,room_type_distribution,%,Percentage of each room type in total listings
-Bangkok,2025-06-24,Private room,1931,6037,31.99,room_type_distribution,%,Percentage of each room type in total listings
-Bangkok,2025-06-24,Shared room,39,6037,0.65,room_type_distribution,%,Percentage of each room type in total listings
+city   , snapshot_date, room_type      , count, total, kpi_value, kpi_name              , unit, definition
+Bangkok, 2024-12-25   , Entire home/apt,  3947,  6058,     65.15, room_type_distribution, %   , Percentage of each room type in total listings
+Bangkok, 2024-12-25   , Hotel room     ,   174,  6058,      2.87, room_type_distribution, %   , Percentage of each room type in total listings
+Bangkok, 2024-12-25   , Private room   ,  1904,  6058,     31.43, room_type_distribution, %   , Percentage of each room type in total listings
+Bangkok, 2024-12-25   , Shared room    ,    33,  6058,      0.54, room_type_distribution, %   , Percentage of each room type in total listings
+Bangkok, 2025-03-19   , Entire home/apt,  3942,  6036,     65.31, room_type_distribution, %   , Percentage of each room type in total listings
+Bangkok, 2025-03-19   , Hotel room     ,   169,  6036,      2.8 , room_type_distribution, %   , Percentage of each room type in total listings
+Bangkok, 2025-03-19   , Private room   ,  1889,  6036,     31.3 , room_type_distribution, %   , Percentage of each room type in total listings
+Bangkok, 2025-03-19   , Shared room    ,    36,  6036,      0.6 , room_type_distribution, %   , Percentage of each room type in total listings
+Bangkok, 2025-06-24   , Entire home/apt,  3901,  6037,     64.62, room_type_distribution, %   , Percentage of each room type in total listings
+Bangkok, 2025-06-24   , Hotel room     ,   166,  6037,      2.75, room_type_distribution, %   , Percentage of each room type in total listings
+Bangkok, 2025-06-24   , Private room   ,  1931,  6037,     31.99, room_type_distribution, %   , Percentage of each room type in total listings
+Bangkok, 2025-06-24   , Shared room    ,    39,  6037,      0.65, room_type_distribution, %   , Percentage of each room type in total listings
