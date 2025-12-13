@@ -1,16 +1,16 @@
-city,snapshot_date,neighbourhood,kpi_value,kpi_name,unit,definition
-Taipei,2024-12-31,中山區,2979.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2024-12-31,信義區,2884.5,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2024-12-31,大同區,2864.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2024-12-31,北投區,2854.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2024-12-31,大安區,2707.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2025-03-28,中山區,2514.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2025-03-28,內湖區,2514.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2025-03-28,北投區,2514.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2025-03-28,大同區,2514.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2025-03-28,松山區,2514.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2025-06-29,北投區,2710.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2025-06-29,信義區,2380.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2025-06-29,松山區,2380.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2025-06-29,內湖區,2354.5,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
-Taipei,2025-06-29,大同區,2347.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhoods with highest median price
+city,snapshot_date,neighbourhood_group,kpi_value,kpi_name,unit,definition
+Taipei,2024-12-31,文山區,11462.5,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2024-12-31,松山區,5020.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2024-12-31,大同區,3448.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2024-12-31,大安區,2863.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2024-12-31,士林區,2363.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2025-03-28,文山區,12497.5,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2025-03-28,內湖區,5963.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2025-03-28,松山區,3959.5,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2025-03-28,中山區,2899.5,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2025-03-28,士林區,2778.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2025-06-29,內湖區,15187.5,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2025-06-29,文山區,10917.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2025-06-29,松山區,3185.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2025-06-29,大同區,2941.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price
+Taipei,2025-06-29,中山區,2564.0,top5_neighbourhood_by_price,TWD,Top 5 neighbourhood groups with highest median price

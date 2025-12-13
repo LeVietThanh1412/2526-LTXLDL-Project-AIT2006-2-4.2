@@ -1,4 +1,4 @@
 city,snapshot_date,kpi_value,kpi_name,unit,definition
-Taipei,2024-12-31,54.79,median_occupancy_rate,%,(365 - median(availability_365)) / 365 * 100
-Taipei,2025-03-28,60.0,median_occupancy_rate,%,(365 - median(availability_365)) / 365 * 100
-Taipei,2025-06-29,52.6,median_occupancy_rate,%,(365 - median(availability_365)) / 365 * 100
+Taipei,2024-12-31,53.33,median_occupancy_rate,%,Median occupancy rate by snapshots in 3 intervals
+Taipei,2025-03-28,76.67,median_occupancy_rate,%,Median occupancy rate by snapshots in 3 intervals
+Taipei,2025-06-29,46.67,median_occupancy_rate,%,Median occupancy rate by snapshots in 3 intervals

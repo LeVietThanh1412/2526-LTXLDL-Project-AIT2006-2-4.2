@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 # Configuration
-KPI_NOTEBOOK = "KPI/Taipei_Kpi.ipynb"
+KPI_NOTEBOOK = "KPI/tp_kpi_calculation.ipynb"
 
 def run_notebook(notebook_path):
     """Execute a Jupyter notebook using nbconvert"""

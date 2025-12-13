@@ -1,13 +1,7 @@
 city,snapshot_date,room_type,count,total,kpi_value,kpi_name,unit,definition
-Taipei,2024-12-31,Entire home/apt,4223,5915,71.39,room_type_distribution,%,Percentage of each room type in total listings
-Taipei,2024-12-31,Hotel room,114,5915,1.93,room_type_distribution,%,Percentage of each room type in total listings
-Taipei,2024-12-31,Private room,1487,5915,25.14,room_type_distribution,%,Percentage of each room type in total listings
-Taipei,2024-12-31,Shared room,91,5915,1.54,room_type_distribution,%,Percentage of each room type in total listings
-Taipei,2025-03-28,Entire home/apt,4211,5977,70.45,room_type_distribution,%,Percentage of each room type in total listings
-Taipei,2025-03-28,Hotel room,117,5977,1.96,room_type_distribution,%,Percentage of each room type in total listings
-Taipei,2025-03-28,Private room,1510,5977,25.26,room_type_distribution,%,Percentage of each room type in total listings
-Taipei,2025-03-28,Shared room,139,5977,2.33,room_type_distribution,%,Percentage of each room type in total listings
-Taipei,2025-06-29,Entire home/apt,4395,6196,70.93,room_type_distribution,%,Percentage of each room type in total listings
-Taipei,2025-06-29,Hotel room,107,6196,1.73,room_type_distribution,%,Percentage of each room type in total listings
-Taipei,2025-06-29,Private room,1566,6196,25.27,room_type_distribution,%,Percentage of each room type in total listings
-Taipei,2025-06-29,Shared room,128,6196,2.07,room_type_distribution,%,Percentage of each room type in total listings
+Taipei,2024-12-31,Entire home/apt,109,144,75.69,room_type_distribution,%,Percentage of each room type in total listings
+Taipei,2024-12-31,Private room,35,144,24.31,room_type_distribution,%,Percentage of each room type in total listings
+Taipei,2025-03-28,Entire home/apt,102,137,74.45,room_type_distribution,%,Percentage of each room type in total listings
+Taipei,2025-03-28,Private room,35,137,25.55,room_type_distribution,%,Percentage of each room type in total listings
+Taipei,2025-06-29,Entire home/apt,104,141,73.76,room_type_distribution,%,Percentage of each room type in total listings
+Taipei,2025-06-29,Private room,37,141,26.24,room_type_distribution,%,Percentage of each room type in total listings

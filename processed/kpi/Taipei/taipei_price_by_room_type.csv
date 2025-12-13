@@ -1,13 +1,7 @@
 city,snapshot_date,room_type,kpi_value,kpi_name,unit,definition
-Taipei,2024-12-31,Entire home/apt,3017.0,median_price_by_room_type,TWD,Median price per room type
-Taipei,2024-12-31,Hotel room,2297.0,median_price_by_room_type,TWD,Median price per room type
-Taipei,2024-12-31,Private room,1286.0,median_price_by_room_type,TWD,Median price per room type
-Taipei,2024-12-31,Shared room,833.0,median_price_by_room_type,TWD,Median price per room type
-Taipei,2025-03-28,Entire home/apt,2514.0,median_price_by_room_type,TWD,Median price per room type
-Taipei,2025-03-28,Hotel room,2913.0,median_price_by_room_type,TWD,Median price per room type
-Taipei,2025-03-28,Private room,1184.0,median_price_by_room_type,TWD,Median price per room type
-Taipei,2025-03-28,Shared room,577.0,median_price_by_room_type,TWD,Median price per room type
-Taipei,2025-06-29,Entire home/apt,2380.0,median_price_by_room_type,TWD,Median price per room type
-Taipei,2025-06-29,Hotel room,2102.0,median_price_by_room_type,TWD,Median price per room type
-Taipei,2025-06-29,Private room,1132.0,median_price_by_room_type,TWD,Median price per room type
-Taipei,2025-06-29,Shared room,728.0,median_price_by_room_type,TWD,Median price per room type
+Taipei,2024-12-31,Entire home/apt,2760.5,median_price_by_room_type,TWD,Median price grouped by room type (Entire home/apt; Private room; Shared room)
+Taipei,2024-12-31,Private room,837.0,median_price_by_room_type,TWD,Median price grouped by room type (Entire home/apt; Private room; Shared room)
+Taipei,2025-03-28,Entire home/apt,2244.0,median_price_by_room_type,TWD,Median price grouped by room type (Entire home/apt; Private room; Shared room)
+Taipei,2025-03-28,Private room,800.0,median_price_by_room_type,TWD,Median price grouped by room type (Entire home/apt; Private room; Shared room)
+Taipei,2025-06-29,Entire home/apt,2423.5,median_price_by_room_type,TWD,Median price grouped by room type (Entire home/apt; Private room; Shared room)
+Taipei,2025-06-29,Private room,894.0,median_price_by_room_type,TWD,Median price grouped by room type (Entire home/apt; Private room; Shared room)

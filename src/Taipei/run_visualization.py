@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 # Configuration
-VIZ_NOTEBOOK = "Visualization/Taipei_Visualization.ipynb"
+VIZ_NOTEBOOK = "Visualization/visualization.ipynb"
 
 def run_notebook(notebook_path):
     """Execute a Jupyter notebook using nbconvert"""

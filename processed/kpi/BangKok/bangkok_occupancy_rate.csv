@@ -1,4 +1,4 @@
 city,snapshot_date,kpi_value,kpi_name,unit,definition
-Bangkok,2024-12-25,27.67,median_occupancy_rate,%,(365 - median(availability_365)) / 365 * 100
-Bangkok,2025-03-19,26.03,median_occupancy_rate,%,(365 - median(availability_365)) / 365 * 100
-Bangkok,2025-06-24,18.08,median_occupancy_rate,%,(365 - median(availability_365)) / 365 * 100
+Bangkok,2024-12-25,70.0,median_occupancy_rate,%,Median occupancy rate by snapshots in 3 intervals
+Bangkok,2025-03-19,50.0,median_occupancy_rate,%,Median occupancy rate by snapshots in 3 intervals
+Bangkok,2025-06-24,30.0,median_occupancy_rate,%,Median occupancy rate by snapshots in 3 intervals
