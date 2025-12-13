@@ -1,13 +1,13 @@
-city  , snapshot_date, kpi_name                , kpi_value, unit
-Taipei, 2024-12-31   , median_occupancy_rate   ,     53.33, %
-Taipei, 2024-12-31   , median_price            ,   2305.5 , TWD
-Taipei, 2024-12-31   , median_reviews_per_month,      0.81, reviews/month
-Taipei, 2024-12-31   , pct_active_listings     ,     90.97, %
-Taipei, 2025-03-28   , median_occupancy_rate   ,     76.67, %
-Taipei, 2025-03-28   , median_price            ,   1992.0 , TWD
-Taipei, 2025-03-28   , median_reviews_per_month,      0.82, reviews/month
-Taipei, 2025-03-28   , pct_active_listings     ,     85.4 , %
-Taipei, 2025-06-29   , median_occupancy_rate   ,     46.67, %
-Taipei, 2025-06-29   , median_price            ,   2144.0 , TWD
-Taipei, 2025-06-29   , median_reviews_per_month,      0.73, reviews/month
-Taipei, 2025-06-29   , pct_active_listings     ,     95.04, %
+city,snapshot_date,kpi_name,kpi_value,unit
+Taipei,2024-12-31,median_occupancy_rate,53.33,%
+Taipei,2024-12-31,median_price,2305.5,TWD
+Taipei,2024-12-31,median_reviews_per_month,0.81,reviews/month
+Taipei,2024-12-31,pct_active_listings,90.97,%
+Taipei,2025-03-28,median_occupancy_rate,76.67,%
+Taipei,2025-03-28,median_price,1992.0,TWD
+Taipei,2025-03-28,median_reviews_per_month,0.82,reviews/month
+Taipei,2025-03-28,pct_active_listings,85.4,%
+Taipei,2025-06-29,median_occupancy_rate,46.67,%
+Taipei,2025-06-29,median_price,2144.0,TWD
+Taipei,2025-06-29,median_reviews_per_month,0.73,reviews/month
+Taipei,2025-06-29,pct_active_listings,95.04,%
