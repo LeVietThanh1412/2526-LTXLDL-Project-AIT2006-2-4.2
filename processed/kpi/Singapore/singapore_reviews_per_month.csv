@@ -1,5 +1,0 @@
-city     , snapshot_date, kpi_value, kpi_name                , unit         , definition
-Singapore, 2024-12-28   ,      0.01, median_reviews_per_month, reviews/month, Median number of reviews per month across all listings
-Singapore, 2025-03-21   ,      0.0 , median_reviews_per_month, reviews/month, Median number of reviews per month across all listings
-Singapore, 2025-06-25   ,      0.0 , median_reviews_per_month, reviews/month, Median number of reviews per month across all listings
-Singapore, 2025-09-28   ,      0.01, median_reviews_per_month, reviews/month, Median number of reviews per month across all listings

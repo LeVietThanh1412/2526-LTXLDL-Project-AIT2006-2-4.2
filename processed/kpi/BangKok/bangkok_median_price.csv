@@ -1,4 +1,0 @@
-city   , snapshot_date, kpi_value, kpi_name    , unit, definition
-Bangkok, 2024-12-25   ,    1843.5, median_price, THB , Median price across all listings
-Bangkok, 2025-03-19   ,    1500.0, median_price, THB , Median price across all listings
-Bangkok, 2025-06-24   ,    1400.0, median_price, THB , Median price across all listings
