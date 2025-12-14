@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2025.10.23)  13 DEC 2025 22:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2025.10.23)  14 DEC 2025 14:15
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -614,73 +614,399 @@ Package caption Info: End \AtBeginDocument code.
 
 [1
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] (./Reports.toc)
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] (./Reports.toc
+
+[2])
 \tf@toc=\write4
 \openout4 = `Reports.toc'.
 
 
 
-[2]
-LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 119.
+[3]
+LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 109.
  (/usr/share/texlive/texmf-dist/tex/latex/vntex/t5cmtt.fd
 File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
 )
+Overfull \hbox (83.87598pt too wide) in paragraph at lines 114--115
+\T5/cmtt/m/n/12 number_of_reviews\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 last_review\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 reviews_per_month\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 calculated_host_listings_count\T5/cmr/m/n/12 ,
+ []
 
-[3]
+
+Overfull \hbox (79.61877pt too wide) in paragraph at lines 122--123
+[]\T5/cmr/bx/n/12 Cßu trÛc\T5/cmr/m/n/12 : HÏn 70 cÎt chi ti∏t bao gÁm mÊ t£ ^^_¶y ^^_ı (\T5/cmtt/m/n/12 description\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 neighborhood_overview\T5/cmr/m/n/12 ),
+ []
+
+
+Overfull \hbox (54.66656pt too wide) in paragraph at lines 122--123
+\T5/cmr/m/n/12 danh s°ch tiªn nghi chi ti∏t (\T5/cmtt/m/n/12 amenities\T5/cmr/m/n/12 ), URL hºnh £nh (\T5/cmtt/m/n/12 picture_url\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 xl_picture_url\T5/cmr/m/n/12 ),
+ []
+
+
+Overfull \hbox (4.14827pt too wide) in paragraph at lines 122--123
+\T5/cmr/m/n/12 c°c ^^_i∫m ^^_°nh gi° ri∂ng l¥ (\T5/cmtt/m/n/12 review_scores_rating\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 review_scores_accuracy\T5/cmr/m/n/12 ,
+ []
+
+
+Overfull \hbox (65.65543pt too wide) in paragraph at lines 122--123
+\T5/cmtt/m/n/12 review_scores_cleanliness\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 review_scores_checkin\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 review_scores_communication\T5/cmr/m/n/12 ,
+ []
+
+
+Overfull \hbox (18.93073pt too wide) in paragraph at lines 122--123
+\T5/cmr/m/n/12 (\T5/cmtt/m/n/12 host_about\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 host_response_time\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 host_response_rate\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 host_is_superhost\T5/cmr/m/n/12 ). 
+ []
+
+
 
 [4]
-Underfull \hbox (badness 10000) in paragraph at lines 183--183
-\T5/cmtt/m/n/12 room_type\T5/cmr/m/n/12 , g°n cÌ
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 186--186
-[]|\T5/cmtt/m/n/12 latitude_null \T5/cmr/m/n/12 /
- []
-
-
-Overfull \hbox (15.83232pt too wide) in paragraph at lines 187--187
-[]|\T5/cmtt/m/n/12 invalid_neighbourhood| 
- []
-
-
 
 [5]
+Overfull \hbox (18.76233pt too wide) in paragraph at lines 172--173
+\T5/cmr/bx/n/12 V‡ trΩ code: \T5/cmr/m/n/12 ^^^˜Òc th¸c hiªn trong c°c note-book \T5/cmtt/m/n/12 data_processing_<city>_listings.ipynb
+ []
+
+
 
 [6]
+Overfull \hbox (20.00131pt too wide) in paragraph at lines 192--193
+[]\T5/cmr/m/n/12 Åp dˆng \T5/cmtt/m/n/12 .str.strip() \T5/cmr/m/n/12 cho c°c cÎt: \T5/cmtt/m/n/12 name\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 host_name\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 neighbourhood\T5/cmr/m/n/12 , \T5/cmtt/m/n/12 room_type\T5/cmr/m/n/12 ,
+ []
+
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2024/09/23 1.10c listings language file
+)
 
 [7]
-Underfull \hbox (badness 10000) in paragraph at lines 323--323
-[]\T5/cmr/m/n/12 B£ng 4: |So s°nh Bangkok v† Sin-ga-pore (D˙ liªu t¯
+Overfull \hbox (40.53337pt too wide) in paragraph at lines 258--259
+[]\T5/cmr/bx/n/12 is_multi_host\T5/cmr/m/n/12 : Host ^^_˜Òc coi l† "chuy∂n nghiªp" n∏u \T5/cmtt/m/n/12 calculated_host_listings_count
+ []
+
+
+Overfull \hbox (13.27762pt too wide) in paragraph at lines 278--279
+[]\T5/cmr/m/n/12 MÈi b£n ghi ^^_˜Òc g°n th∂m hai tr˜Ìng: \T5/cmtt/m/n/12 qa_flag \T5/cmr/m/n/12 (PASS/WARN-ING/-FAIL) v† \T5/cmtt/m/n/12 qa_reason
  []
 
 
 
 [8]
+Underfull \hbox (badness 10000) in paragraph at lines 284--284
+[]|\T5/cmr/bx/n/12 LÈi (Rea-son
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 287--287
+[]|\T5/cmr/m/n/12 ^^^i∑n b¨ng
+ []
+
+
+Underfull \hbox (badness 6380) in paragraph at lines 287--287
+\T5/cmr/m/n/12 me-dian theo
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 287--287
+\T5/cmtt/m/n/12 room_type\T5/cmr/m/n/12 .
+ []
+
+
+Overfull \hbox (33.81749pt too wide) in paragraph at lines 287--287
+\T5/cmtt/m/n/12 price_null_filled
+ []
+
+
+Overfull \hbox (36.2322pt too wide) in paragraph at lines 289--289
+[]|\T5/cmtt/m/n/12 price_zero_or_negative| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 289--289
+\T5/cmr/m/n/12 tΩnh to°n
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 291--293
+\T5/cmr/m/n/12 ph°p \T5/cmr/bx/n/12 IQR \T5/cmr/m/n/12 (In-terquar-tile
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 293--293
+[]|\T5/cmr/m/n/12 G≠n cÌ ^^_∫
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 293--293
+\T5/cmr/m/n/12 ph•n biªt
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 293--293
+\T5/cmr/m/n/12 th˜Ìng,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 293--293
+\T5/cmr/m/n/12 nh˜ng v®n
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 293--293
+\T5/cmr/m/n/12 la/pent-house
+ []
+
+
+Underfull \hbox (badness 1354) in paragraph at lines 295--295
+[]|\T5/cmr/m/n/12 (Chø °p dˆng cho file t‚m
+ []
+
+
+Underfull \hbox (badness 3713) in paragraph at lines 295--295
+\T5/cmr/m/n/12 ng˜Ông Up-per Bound theo
+ []
+
+
+Underfull \hbox (badness 1845) in paragraph at lines 295--295
+[]|\T5/cmr/m/n/12 Gi˙ l§i, g≠n
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+[]|\T5/cmtt/m/n/12 latitude_null
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 297--297
+\T5/cmr/m/n/12 ho∞c
+ []
+
+
+Overfull \hbox (30.0587pt too wide) in paragraph at lines 299--299
+[]|\T5/cmtt/m/n/12 invalid_neighbourhood| 
+ []
+
+
+Underfull \hbox (badness 5490) in paragraph at lines 299--299
+[]|\T5/cmr/m/n/12 T∂n qu™n (\T5/cmtt/m/n/12 neighbourhood\T5/cmr/m/n/12 )
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 299--299
+\T5/cmr/m/n/12 chi∏u \T5/cmtt/m/n/12 neighbourhoods.csv\T5/cmr/m/n/12 .
+ []
+
+
+Overfull \hbox (5.36473pt too wide) in paragraph at lines 301--301
+[]|\T5/cmtt/m/n/12 invalid_room_type| 
+ []
+
+
+Underfull \hbox (badness 2818) in paragraph at lines 301--301
+\T5/cmr/m/n/12 trong bËn lo§i chu©n: \T5/cmr/m/it/12 En-
+ []
+
+
+Underfull \hbox (badness 1014) in paragraph at lines 303--303
+\T5/cmr/m/n/12 hi∫n th‡ b£n
+ []
+
+
+Overfull \hbox (42.40569pt too wide) in paragraph at lines 305--305
+[]|\T5/cmtt/m/n/12 multipolygon_to_polygon| 
+ []
+
+
+Underfull \hbox (badness 1845) in paragraph at lines 305--305
+[]|\T5/cmr/m/n/12 Gi˙ l§i, g≠n
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 305--305
+\T5/cmr/m/n/12 WARN-ING
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+\T5/cmr/m/n/12 C°c lÈi logic nh˜
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--307
+\T5/cmtt/m/n/12 minimum_nights \T5/cmr/m/n/12 ho∞c
+ []
+
+
+Underfull \hbox (badness 2809) in paragraph at lines 307--307
+[]|\T5/cmr/m/n/12 Lo§i b‰ c°c
+ []
+
+
+Underfull \hbox (badness 1888) in paragraph at lines 307--307
+\T5/cmr/m/n/12 b£n ghi n†y
+ []
+
+
+Overfull \hbox (36.2322pt too wide) in paragraph at lines 309--309
+[]|\T5/cmtt/m/n/12 minimum_nights_outlier
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 309--309
+\T5/cmr/m/n/12 ho∞c
+ []
+
+
+Overfull \hbox (36.2322pt too wide) in paragraph at lines 309--309
+\T5/cmtt/m/n/12 maximum_nights_outlier| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 309--309
+[]|\T5/cmtt/m/n/12 minimum_nights \T5/cmr/m/n/12 ho∞c
+ []
+
+
+Underfull \hbox (badness 3354) in paragraph at lines 309--309
+\T5/cmtt/m/n/12 maximum_nights \T5/cmr/m/n/12 n¨m ngo†i
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 309--309
+\T5/cmr/m/n/12 b°o nh˜ng
+ []
 
 [9]
 
-[10] (./Reports.aux)
+[10]
+LaTeX Font Info:    Font shape `T5/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `T5/cmtt/m/n' tried instead on input line 364.
+
+
+[11]
+
+[12]
+
+[13]
+Underfull \hbox (badness 10000) in paragraph at lines 523--523
+[]\T5/cmr/m/n/12 B£ng 7: |KPI chΩnh cıa Bangkok qua 3 snap-shot (NguÁn:
+ []
+
+
+
+[14]
+Overfull \hbox (18.56067pt too wide) in paragraph at lines 570--579
+ [][] 
+ []
+
+
+
+[15]
+
+[16]
+Overfull \hbox (49.42197pt too wide) in paragraph at lines 658--666
+ [][] 
+ []
+
+
+
+[17]
+
+[18]
+Underfull \hbox (badness 2856) in paragraph at lines 777--777
+[]\T5/cmr/m/n/10.95 Th°ng 3-4 (hoa
+ []
+
+
+Underfull \hbox (badness 1590) in paragraph at lines 778--778
+[]\T5/cmr/m/n/10.95 Rßt m§nh (70%
+ []
+
+
+Underfull \hbox (badness 7081) in paragraph at lines 778--778
+[]\T5/cmr/m/n/10.95 M§nh (53% $\OMS/cmsy/m/n/10.95 !$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 783--783
+[]\T5/cmr/m/n/10.95 Gi° cao, th‡
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 783--783
+[]\T5/cmr/m/n/10.95 Occupancy Ín
+ []
+
+
+Underfull \hbox (badness 3098) in paragraph at lines 783--783
+\T5/cmr/m/n/10.95 ^^_‡nh cao quanh
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 784--784
+[]\T5/cmr/m/n/10.95 Occupancy qu°
+ []
+
+
+Underfull \hbox (badness 1087) in paragraph at lines 784--784
+\T5/cmr/m/n/10.95 thßp, th‡ tr˜Ìng
+ []
+
+
+Underfull \hbox (badness 3590) in paragraph at lines 784--784
+[]\T5/cmr/m/n/10.95 Gi° chø  m˘c
+ []
+
+
+Overfull \hbox (44.98518pt too wide) in paragraph at lines 772--786
+ [][] 
+ []
+
+
+
+[19]
+
+[20]
+
+[21]
+
+[22]
+
+[23]
+Overfull \hbox (0.86118pt too wide) in paragraph at lines 1007--1008
+[]\T5/cmr/bx/n/12 Color-blind friendly\T5/cmr/m/n/12 : S˚ dˆng palette ph•n biªt r„ r†ng (orange-blue cho Bangkok-
+ []
+
+
+
+[24]
+
+[25]
+
+[26]
+
+[27]
+
+[28]
+
+[29] (./Reports.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `Reports.out' has not changed.
-(rerunfilecheck)             Checksum: 4ED2C74D2EB9A158768D49D0A514E15E;4612.
+(rerunfilecheck)             Checksum: ECC33D535614A336AA6CBD7B65113954;12245.
  ) 
 Here is how much of TeX's memory you used:
- 14017 strings out of 474658
- 216937 string characters out of 5755526
- 628849 words of memory out of 5000000
- 36949 multiletter control sequences out of 15000+600000
- 572896 words of font info for 64 fonts, out of 8000000 for 9000
+ 14642 strings out of 474658
+ 223408 string characters out of 5755526
+ 948367 words of memory out of 5000000
+ 37419 multiletter control sequences out of 15000+600000
+ 579526 words of font info for 75 fonts, out of 8000000 for 9000
  264 hyphenation exceptions out of 8191
- 75i,9n,79p,594b,594s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </home/ad/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnti12.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vntt12.pfb>
-Output written on Reports.pdf (10 pages, 124775 bytes).
+ 75i,11n,79p,850b,1441s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </home/ad/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnti12.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vntt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vntt12.pfb>
+Output written on Reports.pdf (29 pages, 269115 bytes).
 PDF statistics:
- 227 PDF objects out of 1000 (max. 8388607)
- 198 compressed objects within 2 object streams
- 47 named destinations out of 1000 (max. 500000)
- 177 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 609 PDF objects out of 1000 (max. 8388607)
+ 542 compressed objects within 6 object streams
+ 194 named destinations out of 1000 (max. 500000)
+ 401 words of extra memory for PDF output out of 10000 (max. 10000000)
 
