@@ -1,0 +1,13 @@
+month,kpi_value,kpi_name,unit,definition
+January,33.43,occ_rate_by_month,%,Occupancy rate by each month
+February,32.77,occ_rate_by_month,%,Occupancy rate by each month
+March,32.7,occ_rate_by_month,%,Occupancy rate by each month
+April,31.76,occ_rate_by_month,%,Occupancy rate by each month
+May,29.55,occ_rate_by_month,%,Occupancy rate by each month
+June,30.78,occ_rate_by_month,%,Occupancy rate by each month
+July,32.98,occ_rate_by_month,%,Occupancy rate by each month
+August,29.95,occ_rate_by_month,%,Occupancy rate by each month
+September,30.65,occ_rate_by_month,%,Occupancy rate by each month
+October,32.21,occ_rate_by_month,%,Occupancy rate by each month
+November,29.74,occ_rate_by_month,%,Occupancy rate by each month
+December,31.57,occ_rate_by_month,%,Occupancy rate by each month

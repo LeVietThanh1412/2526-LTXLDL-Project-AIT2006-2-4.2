@@ -1,0 +1,21 @@
+city,snapshot_date,neighbourhood_group,kpi_value,kpi_name,unit,definition
+Singapore,2024-12-28,Marina South,715.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2024-12-28,Orchard,559.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2024-12-28,Southern Islands,430.5,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2024-12-28,Clementi,327.5,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2024-12-28,Central Water Catchment,300.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-03-21,Marina South,538.5,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-03-21,Orchard,460.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-03-21,Southern Islands,444.5,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-03-21,Clementi,325.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-03-21,Central Water Catchment,297.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-06-25,Marina South,506.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-06-25,Orchard,452.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-06-25,Southern Islands,377.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-06-25,Clementi,325.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-06-25,Central Water Catchment,297.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-09-28,Marina South,745.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-09-28,Southern Islands,656.5,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-09-28,Orchard,582.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-09-28,Singapore River,385.0,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
+Singapore,2025-09-28,Rochor,340.5,top5_neighbourhood_by_price,SGD,Top 5 neighbourhood groups with highest median price
