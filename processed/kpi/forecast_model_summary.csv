@@ -1,0 +1,7 @@
+City,KPI,R2 Score,MAE,RMSE,Trend Slope,Trend Direction
+Bangkok,median_price,0.9087,54.11,57.39,-221.7500,Decreasing
+Bangkok,median_occupancy_rate,1.0000,0.00,0.00,-20.0000,Decreasing
+Singapore,median_price,0.1429,20.88,22.31,8.1500,Increasing
+Singapore,median_occupancy_rate,0.5542,3.33,4.01,4.0000,Increasing
+Taipei,median_price,0.2653,103.44,109.72,-80.7500,Decreasing
+Taipei,median_occupancy_rate,0.0447,11.85,12.57,-3.3300,Decreasing
