@@ -1,0 +1,7 @@
+city,snapshot_date,room_type,count,total,kpi_value,kpi_name,unit,definition
+Taipei,2024-12-31,Entire home/apt,109,144,75.69,room_type_distribution,%,Percentage of each room type in total listings
+Taipei,2024-12-31,Private room,35,144,24.31,room_type_distribution,%,Percentage of each room type in total listings
+Taipei,2025-03-28,Entire home/apt,102,137,74.45,room_type_distribution,%,Percentage of each room type in total listings
+Taipei,2025-03-28,Private room,35,137,25.55,room_type_distribution,%,Percentage of each room type in total listings
+Taipei,2025-06-29,Entire home/apt,104,141,73.76,room_type_distribution,%,Percentage of each room type in total listings
+Taipei,2025-06-29,Private room,37,141,26.24,room_type_distribution,%,Percentage of each room type in total listings

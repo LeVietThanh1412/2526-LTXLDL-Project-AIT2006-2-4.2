@@ -1,0 +1,4 @@
+city,snapshot_date,kpi_value,kpi_name,unit,definition
+Taipei,2024-12-31,2305.5,median_price,TWD,Median price across all listings
+Taipei,2025-03-28,1992.0,median_price,TWD,Median price across all listings
+Taipei,2025-06-29,2144.0,median_price,TWD,Median price across all listings
