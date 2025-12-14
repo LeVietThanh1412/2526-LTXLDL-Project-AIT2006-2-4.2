@@ -890,6 +890,162 @@ File: \texttt{figures/Taipei/taipei\_heatmap\_by\_price.html}
 
 \textbf{Nhận xét:} Taipei có phân bố cân bằng nhất trong 3 thành phố, phản ánh thị trường trưởng thành và hệ thống giao thông tốt.
 
+\subsection{Bản đồ Choropleth theo khu vực (Neighbourhood Choropleth Map)}
+
+\subsubsection{Công cụ: Folium}
+Bổ sung thêm loại trực quan hóa thứ hai sử dụng thư viện Folium của Python để tạo bản đồ choropleth (bản đồ tô màu theo vùng). Khác với Kepler.gl hiển thị từng listing riêng lẻ dưới dạng điểm (point-based heatmap), Folium choropleth hiển thị giá trung vị tổng hợp theo từng \textbf{neighbourhood} (khu vực hành chính) dưới dạng polygon.
+
+\subsubsection{Mục đích và ưu điểm}
+\begin{itemize}
+    \item \textbf{So sánh cấp độ khu vực}: Dễ dàng nhận biết khu vực nào có giá cao/thấp nhất bằng cách nhìn màu sắc của từng polygon.
+    \item \textbf{Phân tích chính sách}: Hữu ích cho nghiên cứu phân bổ nguồn cung và giá cả theo ranh giới hành chính.
+    \item \textbf{Bổ sung Kepler}: Trong khi Kepler tốt cho phân tích mật độ chi tiết (micro-level), Folium choropleth tốt cho phân tích tổng quan theo vùng (macro-level).
+\end{itemize}
+
+\subsubsection{Thiết kế kỹ thuật}
+
+\textbf{Input Data:}
+\begin{itemize}
+    \item \textbf{GeoJSON}: File \texttt{neighbourhoods.geojson} chứa ranh giới địa lý của các khu vực (polygons).
+    \item \textbf{Listings Data}: File \texttt{listings\_gz.csv} chứa thông tin từng listing với cột \texttt{neighbourhood\_cleansed} (tên khu vực).
+    \item \textbf{Join Key}: Thuộc tính \texttt{neighbourhood} trong GeoJSON phải khớp với \texttt{neighbourhood\_cleansed} trong CSV.
+\end{itemize}
+
+\textbf{Data Processing Pipeline:}
+\begin{lstlisting}[language=Python, caption={Xu ly du lieu cho Folium Choropleth}]
+# 1. Load du lieu
+listings_data = pd.read_csv('listings_gz.csv')
+geo_data = json.load(open('neighbourhoods.geojson'))
+
+# 2. Loc du lieu hop le (price > 0, neighbourhood not null)
+valid_listings = listings_data[
+    (listings_data['price'] > 0) & 
+    (listings_data['neighbourhood_cleansed'].notna())
+]
+
+# 3. Tinh median price cho moi neighbourhood
+price_data = valid_listings.groupby('neighbourhood_cleansed').agg({
+    'price': 'median',
+    'listing_id': 'count'  # Dem so listings
+}).reset_index()
+
+# 4. Tao Choropleth layer voi Folium
+folium.Choropleth(
+    geo_data=geo_data,
+    data=price_data,
+    columns=['neighbourhood', 'median_price'],
+    key_on='feature.properties.neighbourhood',  # Join key
+    fill_color='YlOrRd',  # Yellow-Orange-Red gradient
+    fill_opacity=0.7,
+    line_opacity=0.8,
+    legend_name='Median Price'
+).add_to(map_object)
+\end{lstlisting}
+
+\textbf{Color Scheme:}
+\begin{itemize}
+    \item \textbf{YlOrRd} (Yellow-Orange-Red): Bảng màu sequential từ vàng nhạt (giá thấp) đến đỏ đậm (giá cao).
+    \item \textbf{Màu xám}: Khu vực không có dữ liệu (không có listing hoặc listing không hợp lệ).
+    \item \textbf{Opacity}: 70\% để vẫn nhìn thấy nền bản đồ bên dưới.
+\end{itemize}
+
+\textbf{Interactive Features:}
+\begin{itemize}
+    \item \textbf{Tooltip (Hover)}: Hiển thị tên khu vực và giá median khi di chuột qua.
+    \item \textbf{Popup (Click)}: Click vào polygon hiển thị bảng chi tiết:
+    \begin{itemize}
+        \item Tên khu vực
+        \item Giá median (với định dạng số và đơn vị tiền tệ)
+        \item Số lượng listings trong khu vực
+        \item Giải thích về giá median vs. giá trung bình
+    \end{itemize}
+    \item \textbf{Info Box}: Ô thông tin cố định ở góc trên bên trái hiển thị thống kê tổng quan:
+    \begin{itemize}
+        \item Tổng số khu vực trong thành phố
+        \item Số khu vực có dữ liệu giá (và tỷ lệ \%)
+        \item Tổng số listings được phân tích
+        \item Giá thấp nhất, cao nhất, trung bình toàn thành phố
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Xử lý vấn đề dữ liệu}
+
+\textbf{Challenge: Mismatch giữa GeoJSON và CSV}
+\begin{itemize}
+    \item \textbf{Vấn đề ban đầu}: Code version đầu tiên sử dụng cột \texttt{neighbourhood\_group\_cleansed} (khu vực lớn như "Vadhana", "Watthana") nhưng GeoJSON sử dụng key \texttt{neighbourhood} (khu vực nhỏ hơn như "Bang Phlat", "Phaya Thai").
+    \item \textbf{Hậu quả}: 0 khu vực có dữ liệu, bản đồ hoàn toàn màu xám.
+    \item \textbf{Giải pháp}: 
+    \begin{enumerate}
+        \item Kiểm tra cấu trúc GeoJSON bằng Python:
+        \begin{lstlisting}[language=Python]
+data = json.load(open('neighbourhoods.geojson'))
+print(data['features'][0]['properties'])
+# Output: {'neighbourhood': 'Bang Phlat', 'neighbourhood_group': None}
+        \end{lstlisting}
+        \item Sửa code để sử dụng cột \texttt{neighbourhood\_cleansed} thay vì \texttt{neighbourhood\_group\_cleansed}.
+        \item Kết quả: Tất cả 50 khu vực Bangkok đều hiển thị màu sắc chính xác.
+    \end{enumerate}
+\end{itemize}
+
+\textbf{Best Practices đã áp dụng:}
+\begin{itemize}
+    \item \textbf{Data Validation}: In ra số lượng khu vực trong GeoJSON và số khu vực có dữ liệu để kiểm tra.
+    \item \textbf{Error Handling}: Khu vực không có dữ liệu vẫn hiển thị trên bản đồ (màu xám) với popup thông báo "Không có dữ liệu".
+    \item \textbf{Localization}: Toàn bộ text trong bản đồ (title, labels, popup) sử dụng tiếng Việt, không có emoji icons để đảm bảo tính chuyên nghiệp.
+\end{itemize}
+
+\subsubsection{Output Files}
+
+Đã tạo ra 3 file HTML:
+\begin{itemize}
+    \item \texttt{figures/BangKok/bangkok\_choropleth\_price\_map.html}
+    \item \texttt{figures/Singapore/singapore\_choropleth\_price\_map.html}
+    \item \texttt{figures/Taipei/taipei\_choropleth\_price\_map.html}
+\end{itemize}
+
+\textbf{Thống kê Bangkok Choropleth:}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|r|}
+\hline
+\textbf{Chỉ số} & \textbf{Giá trị} \\ \hline
+Tổng số khu vực & 50 \\ \hline
+Khu vực có dữ liệu & 50 (100\%) \\ \hline
+Tổng số listings phân tích & 6,037 \\ \hline
+Giá thấp nhất & 200 THB \\ \hline
+Giá cao nhất & 25,000 THB \\ \hline
+Giá trung bình & 1,567 THB \\ \hline
+\end{tabular}
+\caption{Thống kê Bangkok Choropleth Map (Snapshot: 24 June 2025)}
+\end{table}
+
+\subsubsection{So sánh Kepler vs. Folium}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|p{5cm}|p{5cm}|}
+\hline
+\textbf{Tiêu chí} & \textbf{Kepler.gl Heatmap} & \textbf{Folium Choropleth} \\ \hline
+\textbf{Kiểu dữ liệu} & Point-based (từng listing) & Polygon-based (theo khu vực) \\ \hline
+\textbf{Aggregation} & Tự động tạo heatmap từ mật độ điểm & Manual groupby neighbourhood \\ \hline
+\textbf{Độ chi tiết} & Micro-level (street level) & Macro-level (district level) \\ \hline
+\textbf{Use case} & Tìm hotspot cụ thể, phân tích mật độ & So sánh giá giữa các quận/khu \\ \hline
+\textbf{Performance} & Xử lý được millions points & Giới hạn bởi số polygon (~100) \\ \hline
+\textbf{Customization} & Giới hạn (preset config) & Linh hoạt (HTML/CSS/JS) \\ \hline
+\textbf{Export} & HTML standalone (large file) & HTML standalone (small file) \\ \hline
+\textbf{Ưu điểm} & Đẹp, mượt, 3D buildings & Dễ hiểu, phù hợp báo cáo \\ \hline
+\textbf{Nhược điểm} & Khó custom, cần nhiều RAM & Không hiển thị chi tiết từng listing \\ \hline
+\end{tabular}
+\caption{So sánh hai phương pháp trực quan hóa địa lý}
+\end{table}
+
+\textbf{Kết luận:} Sử dụng cả hai loại bản đồ bổ sung cho nhau:
+\begin{itemize}
+    \item \textbf{Kepler} cho phân tích khám phá (exploratory analysis) và phát hiện pattern chi tiết.
+    \item \textbf{Folium} cho trình bày kết quả (presentation) và ra quyết định cấp cao (high-level decision making).
+\end{itemize}
+
 \subsection{Biểu đồ so sánh giá và occupancy (Comparison Charts)}
 
 \subsubsection{Bangkok vs. Singapore}
