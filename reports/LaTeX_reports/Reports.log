@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2025.10.23)  14 DEC 2025 22:51
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2025.10.23)  15 DEC 2025 23:47
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -966,85 +966,101 @@ Overfull \hbox (44.98518pt too wide) in paragraph at lines 772--786
 [20]
 
 [21]
-Overfull \hbox (81.8996pt too wide) in paragraph at lines 910--911
-[]\T5/cmr/bx/n/12 Listings Data\T5/cmr/m/n/12 : File \T5/cmtt/m/n/12 listings_gz.csv \T5/cmr/m/n/12 chùa thæng tin tøng list-ing vîi cët \T5/cmtt/m/n/12 neighbourhood_cleansed
- []
-
-
-Overfull \hbox (63.02516pt too wide) in paragraph at lines 911--912
-[]\T5/cmr/bx/n/12 Join Key\T5/cmr/m/n/12 : Thuëc t½nh \T5/cmtt/m/n/12 neighbourhood \T5/cmr/m/n/12 trong Geo-J-SON ph£i khîp vîi \T5/cmtt/m/n/12 neighbourhood_cleansed
- []
-
-
 
 [22]
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 915.
+Overfull \hbox (0.49324pt too wide) in paragraph at lines 927--928
+\T5/cmr/m/n/12 Düa tr¶n file \T5/cmtt/m/n/12 processed/kpi/forecast_model_summary.csv \T5/cmr/m/n/12 v  \T5/cmtt/m/n/12 forecast_results.csv\T5/cmr/m/n/12 : 
+ []
+
 
 
 [23]
-Overfull \hbox (13.19978pt too wide) in paragraph at lines 975--976
-[]\T5/cmr/bx/n/12 V§n ^^_· ban ^^_¦u\T5/cmr/m/n/12 : Code ver-sion ^^_¦u ti¶n sû döng cët \T5/cmtt/m/n/12 neighbourhood_group_cleansed
- []
-
-
-Overfull \hbox (23.89796pt too wide) in paragraph at lines 975--976
-\T5/cmr/m/n/12 (khu vüc lîn nh÷ "Vad-hana", "Watthana") nh÷ng Geo-J-SON sû döng key \T5/cmtt/m/n/12 neighbourhood
- []
-
-
-Overfull \hbox (73.83266pt too wide) in paragraph at lines 985--986
-[]\T5/cmr/m/n/12 Sûa code ^^_º sû döng cët \T5/cmtt/m/n/12 neighbourhood_cleansed \T5/cmr/m/n/12 thay v¼ \T5/cmtt/m/n/12 neighbourhood_group_cleansed\T5/cmr/m/n/12 . 
- []
-
-
-Underfull \hbox (badness 1502) in paragraph at lines 1031--1031
-[]\T5/cmr/m/n/10.95 Manual groupby neigh-bour-
- []
-
-
 
 [24]
 
 [25]
 
 [26]
-Overfull \hbox (0.86118pt too wide) in paragraph at lines 1163--1164
+
+[27]
+
+[28]
+Overfull \hbox (81.8996pt too wide) in paragraph at lines 1242--1243
+[]\T5/cmr/bx/n/12 Listings Data\T5/cmr/m/n/12 : File \T5/cmtt/m/n/12 listings_gz.csv \T5/cmr/m/n/12 chùa thæng tin tøng list-ing vîi cët \T5/cmtt/m/n/12 neighbourhood_cleansed
+ []
+
+
+Overfull \hbox (63.02516pt too wide) in paragraph at lines 1243--1244
+[]\T5/cmr/bx/n/12 Join Key\T5/cmr/m/n/12 : Thuëc t½nh \T5/cmtt/m/n/12 neighbourhood \T5/cmr/m/n/12 trong Geo-J-SON ph£i khîp vîi \T5/cmtt/m/n/12 neighbourhood_cleansed
+ []
+
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 1247.
+
+
+[29]
+Overfull \hbox (13.19978pt too wide) in paragraph at lines 1307--1308
+[]\T5/cmr/bx/n/12 V§n ^^_· ban ^^_¦u\T5/cmr/m/n/12 : Code ver-sion ^^_¦u ti¶n sû döng cët \T5/cmtt/m/n/12 neighbourhood_group_cleansed
+ []
+
+
+Overfull \hbox (23.89796pt too wide) in paragraph at lines 1307--1308
+\T5/cmr/m/n/12 (khu vüc lîn nh÷ "Vad-hana", "Watthana") nh÷ng Geo-J-SON sû döng key \T5/cmtt/m/n/12 neighbourhood
+ []
+
+
+Overfull \hbox (73.83266pt too wide) in paragraph at lines 1317--1318
+[]\T5/cmr/m/n/12 Sûa code ^^_º sû döng cët \T5/cmtt/m/n/12 neighbourhood_cleansed \T5/cmr/m/n/12 thay v¼ \T5/cmtt/m/n/12 neighbourhood_group_cleansed\T5/cmr/m/n/12 . 
+ []
+
+
+
+[30]
+Underfull \hbox (badness 1502) in paragraph at lines 1363--1363
+[]\T5/cmr/m/n/10.95 Manual groupby neigh-bour-
+ []
+
+
+
+[31]
+
+[32]
+Overfull \hbox (0.86118pt too wide) in paragraph at lines 1495--1496
 []\T5/cmr/bx/n/12 Color-blind friendly\T5/cmr/m/n/12 : Sû döng palette ph¥n bi»t rã r ng (orange-blue cho Bangkok-
  []
 
 
 
-[27]
+[33]
 
-[28]
+[34]
 
-[29]
+[35]
 
-[30]
+[36]
 
-[31]
+[37]
 
-[32] (./Reports.aux)
+[38] (./Reports.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `Reports.out' has not changed.
-(rerunfilecheck)             Checksum: 18AC680FF7326407055A3D79B40AAAA1;13718.
+(rerunfilecheck)             Checksum: 66E48663FA3C508A0BDE75412889E304;16604.
  ) 
 Here is how much of TeX's memory you used:
- 14718 strings out of 474658
- 224487 string characters out of 5755526
- 947370 words of memory out of 5000000
- 37447 multiletter control sequences out of 15000+600000
- 579526 words of font info for 75 fonts, out of 8000000 for 9000
+ 14788 strings out of 474658
+ 225274 string characters out of 5755526
+ 948380 words of memory out of 5000000
+ 37462 multiletter control sequences out of 15000+600000
+ 580212 words of font info for 77 fonts, out of 8000000 for 9000
  264 hyphenation exceptions out of 8191
  75i,11n,79p,850b,1441s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </home/ad/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnti12.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vntt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vntt12.pfb>
-Output written on Reports.pdf (32 pages, 288077 bytes).
+ </home/ad/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/tcbx1095.600pk> </home/ad/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/tcbx1200.600pk> </home/ad/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1200.600pk></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnbx10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnbx12.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vnti12.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vntt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/vnr/vntt12.pfb>
+Output written on Reports.pdf (38 pages, 309636 bytes).
 PDF statistics:
- 707 PDF objects out of 1000 (max. 8388607)
- 636 compressed objects within 7 object streams
- 242 named destinations out of 1000 (max. 500000)
- 457 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 852 PDF objects out of 1000 (max. 8388607)
+ 771 compressed objects within 8 object streams
+ 295 named destinations out of 1000 (max. 500000)
+ 553 words of extra memory for PDF output out of 10000 (max. 10000000)
 

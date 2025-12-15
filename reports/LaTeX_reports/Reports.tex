@@ -890,6 +890,338 @@ File: \texttt{figures/Taipei/taipei\_heatmap\_by\_price.html}
 
 \textbf{Nhận xét:} Taipei có phân bố cân bằng nhất trong 3 thành phố, phản ánh thị trường trưởng thành và hệ thống giao thông tốt.
 
+\section{Phân tích nâng cao: Dự báo xu hướng (Advanced Analysis: Forecasting)}
+
+\subsection{Tổng quan về mô hình dự báo}
+
+Để dự đoán xu hướng phát triển của thị trường Airbnb tại 3 thành phố, nhóm đã xây dựng mô hình dự báo (forecasting model) dựa trên dữ liệu lịch sử từ các snapshot. Mô hình sử dụng phương pháp hồi quy tuyến tính (Linear Regression) để dự báo 4 KPI chính trong 3-6 tháng tới.
+
+\subsubsection{Các KPI được dự báo}
+\begin{enumerate}
+    \item \textbf{median\_price}: Giá trung vị (USD)
+    \item \textbf{median\_occupancy\_rate}: Tỷ lệ sử dụng phòng trung vị (\%)
+    \item \textbf{pct\_active\_listings}: Tỷ lệ phòng đang hoạt động (\%)
+    \item \textbf{median\_reviews\_per\_month}: Số đánh giá trung bình mỗi tháng
+\end{enumerate}
+
+\subsubsection{Phương pháp và đánh giá mô hình}
+
+\textbf{Thuật toán}: Linear Regression từ scikit-learn
+
+\textbf{Quy trình}:
+\begin{enumerate}
+    \item \textbf{Feature Engineering}: Chuyển đổi snapshot\_date thành số thứ tự (0, 1, 2, ...) để làm biến độc lập.
+    \item \textbf{Training}: Huấn luyện mô hình trên tất cả các snapshot lịch sử.
+    \item \textbf{Prediction}: Dự báo 2 snapshot tương lai (3 tháng và 6 tháng tiếp theo).
+    \item \textbf{Evaluation}: Tính các chỉ số:
+    \begin{itemize}
+        \item \textbf{R² Score}: Đo lường độ phù hợp của mô hình (0-1, càng gần 1 càng tốt)
+        \item \textbf{MAE} (Mean Absolute Error): Sai số tuyệt đối trung bình
+        \item \textbf{RMSE} (Root Mean Squared Error): Căn bậc hai của sai số bình phương trung bình
+        \item \textbf{Trend Slope}: Hệ số góc (dương = tăng, âm = giảm)
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Kết quả dự báo cho Bangkok}
+
+Dựa trên file \texttt{processed/kpi/forecast\_model\_summary.csv} và \texttt{forecast\_results.csv}:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{KPI} & \textbf{R²} & \textbf{MAE} & \textbf{RMSE} & \textbf{Slope} & \textbf{Xu hướng} \\ \hline
+Median Price & 0.909 & 54.11 & 57.39 & -221.75 & Giảm $\searrow$ \\ \hline
+Occupancy Rate & 1.000 & 0.00 & 0.00 & -20.00 & Giảm $\searrow$ \\ \hline
+Active Listings & 0.000 & 0.28 & 0.29 & +0.005 & Tăng $\nearrow$ \\ \hline
+Reviews/Month & 0.519 & 0.01 & 0.01 & -0.015 & Giảm $\searrow$ \\ \hline
+\end{tabular}
+\caption{Chất lượng mô hình dự báo Bangkok}
+\end{table}
+
+\textbf{Phân tích chi tiết:}
+
+\begin{enumerate}
+    \item \textbf{Giá (Median Price)}:
+    \begin{itemize}
+        \item \textbf{R² = 0.909}: Mô hình giải thích được 90.9\% biến thiên của giá - rất tốt!
+        \item \textbf{Slope = -221.75 THB/snapshot}: Giá giảm trung bình 222 THB mỗi 3 tháng.
+        \item \textbf{Dự báo}:
+        \begin{itemize}
+            \item Sep 2025: 1,137 THB (giảm 19\% so với Jun 2025)
+            \item Dec 2025: 916 THB (giảm 34\% so với Dec 2024)
+        \end{itemize}
+        \item \textbf{Giải thích}: Xu hướng giảm giá do cạnh tranh tăng (nguồn cung tăng) và nhu cầu giảm sau COVID.
+    \end{itemize}
+    
+    \item \textbf{Tỷ lệ sử dụng (Occupancy Rate)}:
+    \begin{itemize}
+        \item \textbf{R² = 1.000}: Mô hình hoàn hảo (perfect fit) - quá tốt để tin tưởng!
+        \item \textbf{Slope = -20\%/snapshot}: Giảm 20\% mỗi 3 tháng.
+        \item \textbf{Dự báo}:
+        \begin{itemize}
+            \item Sep 2025: 10\% (giảm 67\% so với Jun)
+            \item Dec 2025: -10\% (giá trị âm, vô lý!)
+        \end{itemize}
+        \item \textbf{Cảnh báo}: R² = 1.0 thường là dấu hiệu overfitting hoặc data leakage. Giá trị dự báo âm cho thấy mô hình tuyến tính không phù hợp với occupancy (có chu kỳ mùa vụ).
+        \item \textbf{Khuyến nghị}: Nên dùng mô hình có tính mùa vụ (ARIMA, Prophet) thay vì Linear Regression.
+    \end{itemize}
+    
+    \item \textbf{Phòng hoạt động (Active Listings)}:
+    \begin{itemize}
+        \item \textbf{R² = 0.000}: Mô hình không giải thích được gì - tuyến tính không phù hợp.
+        \item \textbf{Slope $\approx$ 0}: Hầu như không thay đổi (88.6\% $\rightarrow$ 88.7\%).
+        \item \textbf{Kết luận}: Active listings rate rất ổn định, không cần dự báo.
+    \end{itemize}
+    
+    \item \textbf{Đánh giá (Reviews/Month)}:
+    \begin{itemize}
+        \item \textbf{R² = 0.519}: Mô hình giải thích được 52\% - khá tốt.
+        \item \textbf{Slope = -0.015/snapshot}: Giảm nhẹ 0.015 reviews/month mỗi 3 tháng.
+        \item \textbf{Dự báo}: 0.42 $\rightarrow$ 0.37 (giảm 12\%).
+        \item \textbf{Giải thích}: Khách để lại review ít hơn do thói quen thay đổi hoặc nền tảng thay đổi chính sách review.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Kết quả dự báo cho Singapore}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{KPI} & \textbf{R²} & \textbf{MAE} & \textbf{RMSE} & \textbf{Slope} & \textbf{Xu hướng} \\ \hline
+Median Price & 0.143 & 20.88 & 22.31 & +8.15 & Tăng $\nearrow$ \\ \hline
+Occupancy Rate & 0.554 & 3.33 & 4.01 & +4.00 & Tăng $\nearrow$ \\ \hline
+Active Listings & 0.892 & 0.09 & 0.11 & -0.27 & Giảm $\searrow$ \\ \hline
+Reviews/Month & 0.000 & 0.01 & 0.01 & $\approx$0 & Không đổi \\ \hline
+\end{tabular}
+\caption{Chất lượng mô hình dự báo Singapore}
+\end{table}
+
+\textbf{Phân tích chi tiết:}
+
+\begin{enumerate}
+    \item \textbf{Giá (Median Price)}:
+    \begin{itemize}
+        \item \textbf{R² = 0.143}: Mô hình yếu, chỉ giải thích 14\% biến thiên.
+        \item \textbf{Slope = +8.15 SGD/snapshot}: Giá tăng nhẹ.
+        \item \textbf{Dự báo}: 221 SGD (Sep) $\rightarrow$ 213 SGD (Dec) $\rightarrow$ 213 SGD (Mar 2026).
+        \item \textbf{Giải thích}: Giá Singapore biến động không theo xu hướng tuyến tính rõ ràng, bị ảnh hưởng bởi các sự kiện lớn (F1 Grand Prix tháng 9).
+        \item \textbf{Kết luận}: Không nên tin vào dự báo giá Singapore bằng mô hình tuyến tính đơn giản.
+    \end{itemize}
+    
+    \item \textbf{Tỷ lệ sử dụng (Occupancy Rate)}:
+    \begin{itemize}
+        \item \textbf{R² = 0.554}: Khá tốt (55\%).
+        \item \textbf{Slope = +4\%/snapshot}: Xu hướng tăng nhẹ.
+        \item \textbf{Dự báo}: 23\% (Sep) $\rightarrow$ 25\% (Dec) $\rightarrow$ 29\% (Mar 2026).
+        \item \textbf{Giải thích}: Occupancy Singapore đang cải thiện dần, có thể do chính phủ nới lỏng luật hoặc nhu cầu du lịch phục hồi sau COVID.
+    \end{itemize}
+    
+    \item \textbf{Phòng hoạt động (Active Listings)}:
+    \begin{itemize}
+        \item \textbf{R² = 0.892}: Mô hình rất tốt (89\%).
+        \item \textbf{Slope = -0.27\%/snapshot}: Nguồn cung giảm dần.
+        \item \textbf{Dự báo}: 87.3\% (Sep) $\rightarrow$ 87.0\% (Dec) $\rightarrow$ 86.8\% (Mar 2026).
+        \item \textbf{Giải thích}: Một số host rời khỏi thị trường do occupancy thấp + luật pháp nghiêm ngặt. Đây là tín hiệu tiêu cực cho thị trường Singapore.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Kết quả dự báo cho Taipei}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{KPI} & \textbf{R²} & \textbf{MAE} & \textbf{RMSE} & \textbf{Slope} & \textbf{Xu hướng} \\ \hline
+Median Price & 0.265 & 103.44 & 109.72 & -80.75 & Giảm $\searrow$ \\ \hline
+Occupancy Rate & 0.045 & 11.85 & 12.57 & -3.33 & Giảm $\searrow$ \\ \hline
+Active Listings & 0.177 & 3.38 & 3.59 & +2.04 & Tăng $\nearrow$ \\ \hline
+Reviews/Month & 0.658 & 0.02 & 0.02 & -0.04 & Giảm $\searrow$ \\ \hline
+\end{tabular}
+\caption{Chất lượng mô hình dự báo Taipei}
+\end{table}
+
+\textbf{Phân tích chi tiết:}
+
+\begin{enumerate}
+    \item \textbf{Giá (Median Price)}:
+    \begin{itemize}
+        \item \textbf{R² = 0.265}: Mô hình yếu (27\%).
+        \item \textbf{Slope = -80.75 TWD/snapshot}: Giá giảm 81 TWD mỗi 3 tháng.
+        \item \textbf{Dự báo}: 2,144 TWD (Jun) $\rightarrow$ 1,986 TWD (Sep) $\rightarrow$ 1,905 TWD (Dec).
+        \item \textbf{Giải thích}: Giá Taipei có tính mùa vụ mạnh (cao vào Mar - mùa hoa anh đào), nên mô hình tuyến tính không capture được chu kỳ này.
+    \end{itemize}
+    
+    \item \textbf{Tỷ lệ sử dụng (Occupancy Rate)}:
+    \begin{itemize}
+        \item \textbf{R² = 0.045}: Mô hình rất yếu (4.5\%) - gần như không giải thích được gì.
+        \item \textbf{Slope = -3.33\%/snapshot}: Xu hướng giảm nhẹ.
+        \item \textbf{Dự báo}: 46.7\% (Jun) $\rightarrow$ 52.2\% (Sep) $\rightarrow$ 48.9\% (Dec).
+        \item \textbf{Cảnh báo}: R² quá thấp, không nên tin vào dự báo này. Occupancy Taipei bị ảnh hưởng mạnh bởi mùa vụ (đỉnh Mar, đáy Jun), mô hình tuyến tính không phù hợp.
+    \end{itemize}
+    
+    \item \textbf{Phòng hoạt động (Active Listings)}:
+    \begin{itemize}
+        \item \textbf{R² = 0.177}: Mô hình yếu (18\%).
+        \item \textbf{Slope = +2.04\%/snapshot}: Nguồn cung tăng nhẹ.
+        \item \textbf{Dự báo}: 95\% (Jun) $\rightarrow$ 94.5\% (Sep) $\rightarrow$ 96.6\% (Dec).
+        \item \textbf{Giải thích}: Active listings rate tăng cho thấy thị trường Taipei vẫn đang phát triển, host tích cực tham gia.
+    \end{itemize}
+    
+    \item \textbf{Đánh giá (Reviews/Month)}:
+    \begin{itemize}
+        \item \textbf{R² = 0.658}: Mô hình khá tốt (66\%).
+        \item \textbf{Slope = -0.04/snapshot}: Giảm 0.04 reviews/month mỗi 3 tháng.
+        \item \textbf{Dự báo}: 0.73 $\rightarrow$ 0.71 $\rightarrow$ 0.67 (giảm 8\%).
+        \item \textbf{Giải thích}: Tương tự Bangkok, khách để lại review ít hơn.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{So sánh chất lượng mô hình giữa 3 thành phố}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{KPI} & \textbf{Bangkok R²} & \textbf{Singapore R²} & \textbf{Taipei R²} & \textbf{Tốt nhất} \\ \hline
+Median Price & \textbf{0.909} & 0.143 & 0.265 & Bangkok \\ \hline
+Occupancy Rate & 1.000 (overfitted) & \textbf{0.554} & 0.045 & Singapore \\ \hline
+Active Listings & 0.000 & \textbf{0.892} & 0.177 & Singapore \\ \hline
+Reviews/Month & 0.519 & 0.000 & \textbf{0.658} & Taipei \\ \hline
+\end{tabular}
+\caption{So sánh R² Score giữa 3 thành phố (càng gần 1 càng tốt)}
+\end{table}
+
+\textbf{Nhận xét tổng quan:}
+
+\begin{enumerate}
+    \item \textbf{Bangkok có mô hình giá tốt nhất (R² = 0.909)}: 
+    \begin{itemize}
+        \item Giá Bangkok giảm dần theo xu hướng tuyến tính rõ ràng, dễ dự báo.
+        \item Tuy nhiên, mô hình occupancy overfitted (R² = 1.0) nên không đáng tin.
+    \end{itemize}
+    
+    \item \textbf{Singapore có mô hình Active Listings tốt nhất (R² = 0.892)}:
+    \begin{itemize}
+        \item Nguồn cung giảm dần có xu hướng rõ ràng.
+        \item Mô hình giá rất yếu (R² = 0.143) do biến động bất thường (F1 effect).
+    \end{itemize}
+    
+    \item \textbf{Taipei có mô hình Reviews tốt nhất (R² = 0.658)}:
+    \begin{itemize}
+        \item Các mô hình khác đều yếu do tính mùa vụ mạnh.
+        \item Cần mô hình phức tạp hơn (ARIMA, Prophet) để capture chu kỳ mùa vụ.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Hạn chế của mô hình và đề xuất cải tiến}
+
+\subsubsection{Hạn chế}
+
+\begin{enumerate}
+    \item \textbf{Dữ liệu ít (n=3-4 snapshots)}: 
+    \begin{itemize}
+        \item Bangkok và Taipei chỉ có 3 điểm dữ liệu, Singapore có 4.
+        \item Số lượng mẫu quá ít để huấn luyện mô hình phức tạp → chỉ dùng được Linear Regression đơn giản.
+        \item \textbf{Hậu quả}: Dễ overfitting (Bangkok occupancy R² = 1.0) hoặc underfitting (Taipei occupancy R² = 0.045).
+    \end{itemize}
+    
+    \item \textbf{Không capture được tính mùa vụ}:
+    \begin{itemize}
+        \item Linear Regression giả định xu hướng tuyến tính, không xử lý được chu kỳ (cyclical pattern).
+        \item Bangkok và Taipei có occupancy biến động mạnh theo mùa (hình sin/cos), mô hình tuyến tính cho kết quả sai lệch.
+        \item \textbf{Ví dụ}: Bangkok Dec 2024 (70\%) → Jun 2025 (30\%) → Dự báo Sep 2025 (10\%) → Thực tế Sep có thể tăng lại lên 40-50\% (bắt đầu mùa cao điểm).
+    \end{itemize}
+    
+    \item \textbf{Không xem xét yếu tố ngoại sinh (exogenous factors)}:
+    \begin{itemize}
+        \item Không tính đến sự kiện đặc biệt (F1 Singapore, hoa anh đào Taipei).
+        \item Không tính đến tác động COVID-19, chính sách du lịch, tỷ giá.
+        \item Không tính đến cạnh tranh từ khách sạn, OTAs khác.
+    \end{itemize}
+    
+    \item \textbf{Giá trị dự báo vô lý}:
+    \begin{itemize}
+        \item Bangkok occupancy dự báo âm (-10\%) vào Dec 2025 - điều không thể xảy ra.
+        \item Cho thấy mô hình đang ngoại suy (extrapolate) ra ngoài phạm vi hợp lý.
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{Đề xuất cải tiến}
+
+\begin{enumerate}
+    \item \textbf{Thu thập thêm dữ liệu}:
+    \begin{itemize}
+        \item Cần ít nhất 12--24 tháng dữ liệu liên tục (monthly snapshots) để capture đầy đủ 1--2 chu kỳ mùa vụ.
+        \item Thiết lập automated scraper chạy hàng tháng để xây dựng time-series đầy đủ.
+    \end{itemize}
+    
+    \item \textbf{Sử dụng mô hình time-series chuyên dụng}:
+    \begin{itemize}
+        \item \textbf{ARIMA} (AutoRegressive Integrated Moving Average): Xử lý xu hướng và autocorrelation.
+        \item \textbf{SARIMA} (Seasonal ARIMA): Thêm component mùa vụ.
+        \item \textbf{Prophet} (Facebook): Tự động phát hiện mùa vụ, dễ sử dụng, xử lý tốt missing data.
+        \item \textbf{LSTM/GRU} (Deep Learning): Nếu có đủ dữ liệu (>100 điểm), có thể capture pattern phức tạp hơn.
+    \end{itemize}
+    
+    \item \textbf{Feature Engineering nâng cao}:
+    \begin{itemize}
+        \item Thêm biến mùa vụ: month, quarter, season (Spring/Summer/Fall/Winter).
+        \item Thêm biến sự kiện: binary flag cho các sự kiện lớn (F1 = 1, không F1 = 0).
+        \item Thêm lag features: giá tháng trước, occupancy tháng trước.
+        \item Thêm rolling statistics: median price 3 tháng gần nhất, occupancy trung bình 6 tháng.
+    \end{itemize}
+    
+    \item \textbf{Ensemble methods}:
+    \begin{itemize}
+        \item Kết hợp nhiều mô hình (Linear Regression + ARIMA + Prophet) và lấy trung bình có trọng số.
+        \item Giảm variance và tăng độ robust.
+    \end{itemize}
+    
+    \item \textbf{Validation nghiêm ngặt}:
+    \begin{itemize}
+        \item Sử dụng time-series cross-validation (walk-forward validation) thay vì random split.
+        \item Đánh giá trên nhiều horizon (1 tháng, 3 tháng, 6 tháng) để hiểu độ tin cậy theo thời gian.
+        \item Vẽ confidence interval để biết khoảng dự báo hợp lý thay vì chỉ point estimate.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Kết luận về dự báo}
+
+\textbf{Mô hình hiện tại (Linear Regression) phù hợp cho}:
+\begin{itemize}
+    \item Dự báo giá Bangkok ngắn hạn (3 tháng) - R² = 0.909 rất tốt.
+    \item Dự báo Active Listings Singapore - R² = 0.892 tốt.
+    \item Dự báo Reviews/Month Taipei - R² = 0.658 khá tốt.
+\end{itemize}
+
+\textbf{Mô hình hiện tại KHÔNG phù hợp cho:}
+\begin{itemize}
+    \item Dự báo occupancy rate (bất kỳ thành phố nào) do tính mùa vụ mạnh.
+    \item Dự báo dài hạn ($>$6 tháng) do thiếu dữ liệu và không xem xét chu kỳ.
+    \item Dự báo trong điều kiện bất thường (COVID, sự kiện lớn, thay đổi luật).
+\end{itemize}
+
+\textbf{Khuyến nghị sử dụng}:
+\begin{itemize}
+    \item Chỉ nên sử dụng kết quả dự báo có R² $>$ 0.5 và kiểm tra giá trị dự báo có hợp lý không (không âm, không vượt quá ngưỡng thực tế).
+    \item Coi dự báo là "tham khảo xu hướng" chứ không phải "giá trị chính xác".
+    \item Kết hợp với kiến thức domain (biết mùa cao điểm, sự kiện sắp tới) để điều chỉnh dự báo.
+    \item Cập nhật mô hình thường xuyên khi có snapshot mới để cải thiện độ chính xác.
+\end{itemize}
+
+\textbf{Giá trị của phân tích dự báo}:
+\begin{itemize}
+    \item Mặc dù có nhiều hạn chế, mô hình đã giúp xác định được xu hướng chung: giá Bangkok giảm, occupancy Singapore cải thiện, nguồn cung Singapore giảm.
+    \item Cung cấp baseline để so sánh với các mô hình phức tạp hơn trong tương lai.
+    \item Minh họa tầm quan trọng của việc thu thập dữ liệu liên tục và sử dụng đúng loại mô hình cho từng KPI.
+\end{itemize}
+
 \subsection{Bản đồ Choropleth theo khu vực (Neighbourhood Choropleth Map)}
 
 \subsubsection{Công cụ: Folium}

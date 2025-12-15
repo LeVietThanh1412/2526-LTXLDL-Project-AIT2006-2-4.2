@@ -132,7 +132,7 @@ raw/
 │   └── occupancy_forecast_comparison.pdf # Dự báo tỷ lệ sử dụng
 │
 ├── reports/                 # Báo cáo và kết quả phân tích
-│   ├── LaTeX_reqort/       # Báo cáo LaTeX (Reports.pdf)
+│   ├── LaTeX_report/       # Báo cáo LaTeX (Reports.pdf)
 │   ├── bangkok_singapore_comparison.csv
 │   ├── bangkok_taipei_comparison.csv
 │   ├── qa_summary.csv      # Tổng kết chất lượng dữ liệu Bangkok
@@ -417,7 +417,7 @@ Sau khi chạy thành công, dự án sẽ tạo ra:
 - **figures/**: 2 file PDF dự báo (price, occupancy)
 
 ### 3. Báo cáo
-- **reports/LaTeX_reqort/Reports.pdf**: Báo cáo tổng hợp chi tiết
+- **reports/LaTeX_report/Reports.pdf**: Báo cáo tổng hợp chi tiết
 - **reports/**: 5 file CSV tổng kết (3 QA summaries + 2 comparisons)
 
 ---
