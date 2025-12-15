@@ -1,9 +1,9 @@
-PWD /media/ad/NewVolume1/LeVietThanh1412-Product/2526-LTXLDL-Project-AIT2006-2-4.2/reports/LaTeX_reqort
+PWD /media/ad/NewVolume1/LeVietThanh1412-Product/2526-LTXLDL-Project-AIT2006-2-4.2/reports/LaTeX_reports
 INPUT /etc/texmf/web2c/texmf.cnf
 INPUT /usr/share/texmf/web2c/texmf.cnf
 INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
 INPUT /var/lib/texmf/web2c/pdftex/pdflatex.fmt
-INPUT /media/ad/NewVolume1/LeVietThanh1412-Product/2526-LTXLDL-Project-AIT2006-2-4.2/reports/LaTeX_reqort/Reports.tex
+INPUT /media/ad/NewVolume1/LeVietThanh1412-Product/2526-LTXLDL-Project-AIT2006-2-4.2/reports/LaTeX_reports/Reports.tex
 OUTPUT Reports.log
 INPUT /usr/share/texlive/texmf-dist/tex/latex/base/article.cls
 INPUT /usr/share/texlive/texmf-dist/tex/latex/base/article.cls
@@ -184,6 +184,10 @@ INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/vntex/vnr/vnbx12.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/vntex/vnr/vnbx12.tfm
+INPUT /usr/share/texlive/texmf-dist/tex/latex/vntex/t5cmtt.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/vntex/t5cmtt.fd
+INPUT /usr/share/texlive/texmf-dist/tex/latex/vntex/t5cmtt.fd
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/vntex/vnr/vntt12.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/tcrm1200.tfm
 INPUT /var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/vntex/vnr/vnr17.tfm
@@ -203,10 +207,6 @@ INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmex10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm
 OUTPUT Reports.toc
-INPUT /usr/share/texlive/texmf-dist/tex/latex/vntex/t5cmtt.fd
-INPUT /usr/share/texlive/texmf-dist/tex/latex/vntex/t5cmtt.fd
-INPUT /usr/share/texlive/texmf-dist/tex/latex/vntex/t5cmtt.fd
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/vntex/vnr/vntt12.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/vntex/vnr/vnr8.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/vntex/vnr/vnr6.tfm
 INPUT /usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
