@@ -1,6 +1,7 @@
 \documentclass[a4paper,12pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T5]{fontenc}
+\usepackage{lmodern}
 \usepackage{vietnam}
 \usepackage{amsmath}
 \usepackage{graphicx}
@@ -13,6 +14,16 @@
 \usepackage{longtable}
 \usepackage{caption}
 \usepackage{subcaption}
+\usepackage{url}
+
+% Allow line breaks in \texttt
+\renewcommand{\texttt}[1]{%
+  \begingroup
+  \ttfamily
+  \hyphenchar\font=`\-
+  #1%
+  \endgroup
+}
 
 \geometry{
     a4paper,
@@ -115,7 +126,8 @@ Bộ dữ liệu gốc cho mỗi thành phố và mỗi mốc thời gian bao g�
 \begin{enumerate}
     \item \textbf{listings.csv} - File tóm tắt thông tin listing
     \begin{itemize}
-        \item \textbf{Cấu trúc}: Khoảng 18 cột chính bao gồm \texttt{id}, \texttt{name}, \texttt{host\_id}, \texttt{host\_name}, \texttt{neighbourhood}, \texttt{latitude}, \texttt{longitude}, \texttt{room\_type}, \texttt{price}, \texttt{minimum\_nights}, \texttt{number\_of\_reviews}, \texttt{last\_review}, \texttt{reviews\_per\_month}, \texttt{calculated\_host\_listings\_count}, \texttt{availability\_365}.
+        \item \textbf{Cấu trúc}: Khoảng 18 cột chính bao gồm \texttt{id}, \texttt{name}, \texttt{host\_id}, \texttt{host\_name}, \texttt{neighbourhood}, \texttt{latitude}, \texttt{longitude}, \texttt{room\_type}, \texttt{price}, \texttt{minimum\_nights}, \texttt{number\_of\_reviews}, \texttt{last\_review}, \texttt{reviews\_per\_month}, \texttt{calculated\_host\_}
+        \texttt{listings\_count}, \texttt{availability\_365}.
         \item \textbf{Kích thước}: Bangkok có khoảng 24,000-28,000 dòng tùy snapshot, Singapore khoảng 3,500 dòng, Taipei khoảng 6,000 dòng.
         \item \textbf{Mục đích sử dụng}: Dùng cho phân tích tổng quan nhanh, tính toán KPI cơ bản như giá trung vị, phân bố loại phòng, tỷ lệ listing hoạt động. File này được xử lý bằng các notebook trong thư mục \texttt{src/<City>/<Date>/}.
         \item \textbf{Điểm mạnh}: Nhẹ, dễ xử lý, chứa đủ thông tin cơ bản cho hầu hết các phân tích thống kê và trực quan hóa.
@@ -123,10 +135,11 @@ Bộ dữ liệu gốc cho mỗi thành phố và mỗi mốc thời gian bao g�
 
     \item \textbf{listings.csv.gz} - File chi tiết listing đầy đủ (nén)
     \begin{itemize}
-        \item \textbf{Cấu trúc}: Hơn 70 cột chi tiết bao gồm mô tả đầy đủ (\texttt{description}, \texttt{neighborhood\_overview}), danh sách tiện nghi chi tiết (\texttt{amenities}), URL hình ảnh (\texttt{picture\_url}, \texttt{xl\_picture\_url}), các điểm đánh giá riêng lẻ (\texttt{review\_scores\_rating}, \texttt{review\_scores\_accuracy}, \texttt{review\_scores\_cleanliness}, \texttt{review\_scores\_checkin}, \texttt{review\_scores\_communication}, \texttt{review\_scores\_location}, \texttt{review\_scores\_value}), thông tin chủ nhà chi tiết (\texttt{host\_about}, \texttt{host\_response\_time}, \texttt{host\_response\_rate}, \texttt{host\_is\_superhost}).
+        \item \textbf{Cấu trúc}: Hơn 70 cột chi tiết bao gồm mô tả đầy đủ (\texttt{description}, \texttt{neighborhood\_overview}), danh sách tiện nghi chi tiết (\texttt{amenities}), URL hình ảnh (\texttt{picture\_url}, \texttt{xl\_picture\_url}), các điểm đánh giá riêng lẻ (\texttt{review\_scores\_rating}, \texttt{review\_scores\_accuracy}, \texttt{review\_scores\_}
+        \texttt{cleanliness}, \texttt{review\_scores\_checkin}, \texttt{review\_scores\_communication}, \texttt{review\_scores\_location}, \texttt{review\_scores\_value}), thông tin chủ nhà chi tiết (\texttt{host\_about}, \texttt{host\_response\_time}, \texttt{host\_response\_rate}, \texttt{host\_is\_superhost}).
         \item \textbf{Kích thước}: File nén, sau giải nén có kích thước lớn gấp nhiều lần file tóm tắt.
         \item \textbf{Mục đích sử dụng}: Phân tích chất lượng dịch vụ chi tiết, nghiên cứu về tiện nghi, phân tích sentiment từ mô tả, đánh giá uy tín chủ nhà. Tuy nhiên trong dự án này, file này gặp vấn đề lớn về chất lượng dữ liệu (xem phần QA).
-        \item \textbf{Vấn đề}: Tỷ lệ lỗi \texttt{invalid\_neighbourhood} rất cao (57-86\% tùy thành phố) do không đồng bộ với bảng tham chiếu \texttt{neighbourhoods.csv}, làm giảm mạnh số lượng bản ghi khả dụng cho phân tích.
+        \item \textbf{Vấn đề}: Tỷ lệ lỗi \texttt{invalid{\_}neighbourhood} rất cao (57-86\% tùy thành phố) do không đồng bộ với bảng tham chiếu \texttt{neighbourhoods.csv}, làm giảm mạnh số lượng bản ghi khả dụng cho phân tích.
     \end{itemize}
     
     \item \textbf{reviews.csv} - File tóm tắt đánh giá
@@ -155,7 +168,7 @@ Bộ dữ liệu gốc cho mỗi thành phố và mỗi mốc thời gian bao g�
     \item \textbf{neighbourhoods.csv} - Bảng danh sách quận/huyện chuẩn
     \begin{itemize}
         \item \textbf{Cấu trúc}: 1 cột duy nhất chứa tên các đơn vị hành chính. Bangkok có 50 quận, Singapore có 55 khu vực, Taipei có 12 quận.
-        \item \textbf{Mục đích sử dụng}: Bảng tham chiếu (reference table) để kiểm tra tính hợp lệ của trường \texttt{neighbourhood} trong các file listing. Nếu tên quận không khớp với bảng này, bản ghi sẽ bị gắn cờ \texttt{invalid\_neighbourhood}.
+        \item \textbf{Mục đích sử dụng}: Bảng tham chiếu (reference table) để kiểm tra tính hợp lệ của trường \texttt{neighbourhood} trong các file listing. Nếu tên quận không khớp với bảng này, bản ghi sẽ bị gắn cờ \texttt{invalid{\_}neighbourhood}.
         \item \textbf{Chất lượng}: 100\% sạch cho cả 3 thành phố.
     \end{itemize}
 
@@ -283,16 +296,16 @@ Mỗi bản ghi được gán thêm hai trường: \texttt{qa\_flag} (PASS/WARNI
 
 \subsection{Các quy tắc kiểm tra chi tiết (Validation Rules)}
 
-\begin{longtable}{|p{3.5cm}|p{5.5cm}|p{2.5cm}|p{2.5cm}|}
+\begin{longtable}{|p{3.2cm}|p{5.2cm}|p{3.5cm}|p{1.8cm}|}
 \hline
 \textbf{Lỗi (Reason Code)} & \textbf{Điều kiện phát hiện} & \textbf{Hành động} & \textbf{Cờ} \\ \hline
 \endhead
 
-\texttt{price\_null} & Trường \texttt{price} ban đầu bị thiếu (null hoặc NaN). & Điền bằng median theo \texttt{room\_type}. Đổi tên thành \texttt{price\_null\_filled} sau khi xử lý. & WARNING \\ \hline
+\texttt{price\_null} & Trường \texttt{price} ban đầu bị thiếu (null hoặc NaN). & Điền bằng median theo \texttt{room\_type}. Đổi tên thành \texttt{price\_null\_}\break\texttt{filled} sau khi xử lý. & WARNING \\ \hline
 
-\texttt{price\_zero\_or\_negative} & Giá $\le 0$ (vô lý về mặt kinh tế). & Loại bỏ khỏi tính toán KPI. & FAIL \\ \hline
+\texttt{price\_zero\_or\_}\break\texttt{negative} & Giá $\le 0$ (vô lý về mặt kinh tế). & Loại bỏ khỏi tính toán KPI. & FAIL \\ \hline
 
-\texttt{price\_outlier} & Giá vượt ngưỡng theo phương pháp \textbf{IQR} (Interquartile Range):
+\texttt{price\_outlier} & Giá vượt ngưỡng theo phương pháp \textbf{IQR} (Inter\-quartile Range):
 \newline $\text{Upper Bound} = Q3 + 1.5 \times \text{IQR}$
 \newline Trong đó $\text{IQR} = Q3 - Q1$. & Gắn cờ để phân biệt với giá thông thường, nhưng vẫn giữ lại trong phân tích (vì có thể là villa/penthouse thật). & WARNING \\ \hline
 
@@ -300,17 +313,17 @@ Mỗi bản ghi được gán thêm hai trường: \texttt{qa\_flag} (PASS/WARNI
 
 \texttt{latitude\_null} hoặc \texttt{longitude\_null} & Tọa độ địa lý bị thiếu. Không thể định vị listing trên bản đồ. & Loại bỏ hoàn toàn. & FAIL \\ \hline
 
-\texttt{invalid\_neighbourhood} & Tên quận (\texttt{neighbourhood}) không nằm trong bảng tham chiếu \texttt{neighbourhoods.csv}. Có thể do lỗi đánh máy, không đồng bộ dữ liệu, hoặc Inside Airbnb cập nhật không thống nhất. & Loại bỏ khỏi các phân tích liên quan đến địa lý. & FAIL \\ \hline
+\texttt{invalid\_}\break\texttt{neighbourhood} & Tên quận (\texttt{neigh\-bour\-hood}) không nằm trong bảng tham chiếu \texttt{neigh\-bour\-hoods.csv}. Có thể do lỗi đánh máy, không đồng bộ dữ liệu, hoặc Inside Airbnb cập nhật không thống nhất. & Loại bỏ khỏi các phân tích liên quan đến địa lý. & FAIL \\ \hline
 
-\texttt{invalid\_room\_type} & Loại phòng không thuộc một trong bốn loại chuẩn: \textit{Entire home/apt}, \textit{Private room}, \textit{Shared room}, \textit{Hotel room}. & Loại bỏ. & FAIL \\ \hline
+\texttt{invalid\_room\_}\break\texttt{type} & Loại phòng không thuộc một trong bốn loại chuẩn: \textit{Entire home/apt}, \textit{Private room}, \textit{Shared room}, \textit{Hotel room}. & Loại bỏ. & FAIL \\ \hline
 
-\texttt{geometry\_invalid} & (Chỉ cho file GeoJSON) Đa giác ranh giới quận có lỗi hình học (ví dụ: tự cắt chính nó, tọa độ không hợp lệ). Kiểm tra bằng \texttt{geopandas.is\_valid}. & Loại bỏ khỏi hiển thị bản đồ. & FAIL \\ \hline
+\texttt{geometry\_}\break\texttt{invalid} & (Chỉ cho file GeoJSON) Đa giác ranh giới quận có lỗi hình học (ví dụ: tự cắt chính nó, tọa độ không hợp lệ). Kiểm tra bằng \texttt{geo\-pandas.is\_}\break\texttt{valid}. & Loại bỏ khỏi hiển thị bản đồ. & FAIL \\ \hline
 
-\texttt{multipolygon\_to\_polygon} & (Chỉ cho file GeoJSON) Quận có ranh giới phức tạp (MultiPolygon) được đơn giản hóa thành Polygon đơn để tăng tốc render. & Giữ lại, gắn WARNING để ghi chú đã đơn giản hóa. & WARNING \\ \hline
+\texttt{multipolygon\_}\break\texttt{to\_polygon} & (Chỉ cho file GeoJSON) Quận có ranh giới phức tạp (Multi\-Polygon) được đơn giản hóa thành Polygon đơn để tăng tốc render. & Giữ lại, gắn WARNING để ghi chú đã đơn giản hóa. & WARNING \\ \hline
 
-\texttt{logical\_error} & (Chỉ cho file \texttt{calendar.csv}) Các lỗi logic như \texttt{minimum\_nights} hoặc \texttt{maximum\_nights} vượt ngưỡng hợp lý (ví dụ > 1000 đêm). & Loại bỏ các bản ghi này khỏi tính toán occupancy. & FAIL \\ \hline
+\texttt{logical\_error} & (Chỉ cho file \texttt{calendar.csv}) Các lỗi logic như \texttt{mini\-mum\_nights} hoặc \texttt{maxi\-mum\_nights} vượt ngưỡng hợp lý (ví dụ > 1000 đêm). & Loại bỏ các bản ghi này khỏi tính toán occupancy. & FAIL \\ \hline
 
-\texttt{minimum\_nights\_outlier} hoặc \texttt{maximum\_nights\_outlier} & \texttt{minimum\_nights} hoặc \texttt{maximum\_nights} nằm ngoài khoảng IQR nhưng vẫn trong phạm vi hợp lý (ví dụ 90-365 đêm). & Gắn cờ cảnh báo nhưng giữ lại. & WARNING \\ \hline
+\texttt{minimum\_}\break\texttt{nights\_outlier} hoặc \texttt{maximum\_}\break\texttt{nights\_outlier} & \texttt{minimum\_}\break\texttt{nights} hoặc \texttt{maxi\-mum\_nights} nằm ngoài khoảng IQR nhưng vẫn trong phạm vi hợp lý (ví dụ 90-365 đêm). & Gắn cờ cảnh báo nhưng giữ lại. & WARNING \\ \hline
 
 \end{longtable}
 
@@ -378,7 +391,7 @@ Dựa trên file \texttt{reports/qa\_summary.csv}, chất lượng dữ liệu B
     
     \item \textbf{File chi tiết \texttt{listings\_gz.csv}}: 
     \begin{itemize}
-        \item \textbf{Vấn đề nghiêm trọng}: 78.09\% FAIL, chủ yếu do \texttt{invalid\_neighbourhood} (57.59\% - 15,865 listings). Nguyên nhân: File chi tiết sử dụng tên quận không chuẩn hóa (ví dụ có dấu cách thừa, chữ hoa/thường không nhất quán) không khớp với \texttt{neighbourhoods.csv}.
+        \item \textbf{Vấn đề nghiêm trọng}: 78.09\% FAIL, chủ yếu do \texttt{invalid{\_}neighbourhood} (57.59\% - 15,865 listings). Nguyên nhân: File chi tiết sử dụng tên quận không chuẩn hóa (ví dụ có dấu cách thừa, chữ hoa/thường không nhất quán) không khớp với \texttt{neighbourhoods.csv}.
         \item \textbf{Hệ quả}: Chỉ còn 15.74\% (4,336 listings) khả dụng cho phân tích chi tiết về tiện nghi và điểm đánh giá. Do đó, dự án chủ yếu dựa vào file tóm tắt cho các KPI chính.
     \end{itemize}
     
@@ -470,7 +483,7 @@ Hệ thống sinh ra các file báo cáo chi tiết sau cho mỗi thành phố:
         \item \textit{Ý nghĩa}: Đo lường nguồn cung thực tế của thị trường, loại bỏ các listing "ma" (không hoạt động).
     \end{itemize}
     
-    \item \textbf{top5\_neighbourhoods.csv}: Top 5 quận có số lượng listing hoặc giá cao nhất.
+    \item \textbf{top5{\_}neighbourhoods.csv}: Top 5 quận có số lượng listing hoặc giá cao nhất.
     \begin{itemize}
         \item \textit{Ý nghĩa}: Xác định các điểm nóng du lịch (Hotspots).
     \end{itemize}
@@ -1578,7 +1591,7 @@ Dựa trên việc phân tích 10 snapshot dữ liệu từ 3 thành phố (Bang
     \item \textbf{File chi tiết bị lỗi \texttt{invalid\_neighbourhood} nghiêm trọng}
     \begin{itemize}
         \item Bangkok: 57-78\% FAIL, Taipei: 82-97\% FAIL. Chỉ còn 100-4,000 bản ghi khả dụng so với 24,000-6,000 ban đầu.
-        \item Nguyên nhân: Inside Airbnb không đồng bộ giữa file \texttt{listings\_gz.csv} và \texttt{neighbourhoods.csv}. Tên quận có dấu cách thừa, chữ hoa/thường không nhất quán, hoặc sử dụng tên tiếng địa phương khác với bảng chuẩn.
+        \item Nguyên nhân: Inside Airbnb không đồng bộ giữa file \texttt{listings{\_}gz.csv} và \texttt{neighbourhoods.csv}. Tên quận có dấu cách thừa, chữ hoa/thường không nhất quán, hoặc sử dụng tên tiếng địa phương khác với bảng chuẩn.
         \item \textbf{Hệ quả}: Không thể phân tích chi tiết về tiện nghi, điểm đánh giá theo quận cho Bangkok và Taipei.
         \item \textbf{Giải pháp}: Áp dụng fuzzy matching (ví dụ: Levenshtein distance) để khớp tên quận gần đúng thay vì exact match.
     \end{itemize}

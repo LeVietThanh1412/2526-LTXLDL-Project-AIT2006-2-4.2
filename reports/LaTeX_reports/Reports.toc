@@ -65,5 +65,5 @@
 \contentsline {subsection}{\numberline {9.3}Đề xuất và Hướng phát triển (Recommendations)}{36}{subsection.9.3}%
 \contentsline {subsubsection}{\numberline {9.3.1}Cho nhà đầu tư Airbnb}{36}{subsubsection.9.3.1}%
 \contentsline {subsubsection}{\numberline {9.3.2}Cho nhà nghiên cứu tiếp theo}{37}{subsubsection.9.3.2}%
-\contentsline {subsubsection}{\numberline {9.3.3}Cho chính phủ/cơ quan quản lý}{38}{subsubsection.9.3.3}%
+\contentsline {subsubsection}{\numberline {9.3.3}Cho chính phủ/cơ quan quản lý}{37}{subsubsection.9.3.3}%
 \contentsline {subsection}{\numberline {9.4}Kết luận cuối cùng}{38}{subsection.9.4}%
